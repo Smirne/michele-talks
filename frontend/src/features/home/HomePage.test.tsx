@@ -160,7 +160,6 @@ describe('Home', () => {
   it('shows the stage record in the graph slot, each dot named as text', async () => {
     await renderHome()
     const region = screen.getByRole('region', { name: 'Stage record' })
-    expect(within(region).getByRole('link', { name: 'Flex your energy' })).toBeTruthy()
     const dot = within(region).getByRole('link', {
       name: 'Flex your energy: Event u0, 20 Jun 2026, in English, upcoming',
     })

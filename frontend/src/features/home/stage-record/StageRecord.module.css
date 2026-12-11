@@ -41,18 +41,19 @@
   list-style: none;
   border-bottom: 3px solid var(--ink);
   background:
-    linear-gradient(var(--ink), var(--ink)) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(to right, var(--ink) 0 2px, transparent 2px) 0 0 / calc(100% / var(--years))
+      100%,
     linear-gradient(
         to right,
         color-mix(in srgb, var(--ink) 15%, transparent) 0 1px,
         transparent 1px
       )
-      0 0 / calc(100% / 8) 100%;
+      0 0 / calc(100% / (var(--years) * 4)) 100%;
 }
 
 .years {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(var(--years), 1fr);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
@@ -159,7 +160,9 @@
 }
 
 .cell:hover .tip,
-.cell:focus-within .tip {
+.cell:focus-within .tip,
+.cities:hover .tip,
+.cities:focus .tip {
   display: block;
 }
 
@@ -177,4 +180,12 @@
   .legend {
     --dot: 14px;
   }
+}
+
+/* "N cities": dotted underline says there is more on hover or focus. */
+.cities {
+  position: relative;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
 }

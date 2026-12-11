@@ -35,16 +35,39 @@ describe('buildStageStrip', () => {
     expect(buildStageStrip([], [], now)).toBeNull()
   })
 
-  it('shows two years by month; earlier appearances count in the totals only', () => {
+  it('starts in 2025 and runs to the last appearance; earlier and upcoming ones are not counted', () => {
     const r = buildStageStrip(
       [talk('a')],
-      [at('old', '2015-04-18'), at('x', '2025-02-01', { talk: 'a' })],
+      [
+        at('old', '2015-04-18'),
+        at('x', '2025-02-01', { talk: 'a' }),
+        at('next', '2027-03-09', { talk: 'a' }),
+      ],
       now
     )
     expect(r?.startYear).toBe(2025)
-    expect(r?.dots.map((d) => [d.id, d.column])).toEqual([['x', 1]])
-    expect(r?.total).toBe(2)
-    expect(r?.firstYear).toBe(2015)
+    expect(r?.months).toBe(36)
+    expect(r?.dots.map((d) => [d.id, d.column])).toEqual([
+      ['x', 1],
+      ['next', 26],
+    ])
+    expect(r?.total).toBe(1)
+    expect(r?.firstYear).toBe(2025)
+  })
+
+  it('names talks short, and by the title used at the event', () => {
+    const r = buildStageStrip(
+      [talk('a', { title: 'From Kubernetes to Kilowatts: Shipping a Platform' })],
+      [
+        at('x', '2025-02-01', { talk: 'a' }),
+        at('y', '2025-03-01', { talk: 'a', sessionTitle: 'Da Kubernetes al kilowatt: le CER' }),
+      ],
+      now
+    )
+    const titleOf = (id: string) => r?.dots.find((d) => d.id === id)?.talk?.title
+    expect(titleOf('x')).toBe('From Kubernetes to Kilowatts')
+    expect(titleOf('y')).toBe('Da Kubernetes al kilowatt')
+    expect(r?.top?.title).toBe('From Kubernetes to Kilowatts')
   })
 
   it('stacks same-month dots by date and marks upcoming ones', () => {
@@ -90,7 +113,7 @@ describe('buildStageStrip', () => {
       ],
       now
     )
-    expect(r?.cities).toBe(2)
+    expect(r?.cities).toEqual(['Milan', 'Rome'])
     expect(r?.top).toBeNull()
   })
 })

@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { formatDate } from '@/components/content'
 import type { Appearance, Talk } from '@/content/schema'
 import { t } from '@/i18n/t'
-import { buildStageStrip, MONTHS_SHOWN, type StripDot } from './stage-record'
+import { buildStageStrip, type StripDot } from './stage-record'
 import styles from './StageRecord.module.css'
 
 type Props = {
@@ -18,14 +18,10 @@ const dotClass = (language: Appearance['language'], upcoming: boolean) =>
     .join(' ')
 
 /** Tooltip side: open to the right near the left edge, to the left near the right edge. */
-const tipSide = (column: number) =>
-  column < MONTHS_SHOWN / 4
-    ? styles.tipStart
-    : column >= (MONTHS_SHOWN * 3) / 4
-      ? styles.tipEnd
-      : ''
+const tipSide = (column: number, months: number) =>
+  column < months / 4 ? styles.tipStart : column >= (months * 3) / 4 ? styles.tipEnd : ''
 
-const Dot = ({ dot, height }: { dot: StripDot; height: number }) => {
+const Dot = ({ dot, height, months }: { dot: StripDot; height: number; months: number }) => {
   const details = t(dot.upcoming ? 'home.stage.dotUpcoming' : 'home.stage.dot', {
     event: dot.event,
     date: formatDate(dot.date),
@@ -35,7 +31,7 @@ const Dot = ({ dot, height }: { dot: StripDot; height: number }) => {
     dot.talk === null ? details : t('home.stage.dotTalk', { talk: dot.talk.title, details })
   const tip = (
     <span
-      className={[styles.tip, tipSide(dot.column)].filter(Boolean).join(' ')}
+      className={[styles.tip, tipSide(dot.column, months)].filter(Boolean).join(' ')}
       aria-hidden="true"
     >
       {dot.talk !== null && <strong className={styles.tipTalk}>{dot.talk.title}</strong>}
@@ -71,8 +67,12 @@ const Dot = ({ dot, height }: { dot: StripDot; height: number }) => {
 export const StageRecord = ({ talks, appearances, now }: Props) => {
   const strip = buildStageStrip(talks, appearances, now)
   if (strip === null) return null
-  const years = [strip.startYear, strip.startYear + 1]
-  const gridStyle = { '--months': MONTHS_SHOWN, '--height': strip.height } as CSSProperties
+  const years = Array.from({ length: strip.months / 12 }, (_, i) => strip.startYear + i)
+  const gridStyle = {
+    '--months': strip.months,
+    '--years': years.length,
+    '--height': strip.height,
+  } as CSSProperties
 
   return (
     <section className={styles.record} aria-labelledby="stage-record">
@@ -80,11 +80,19 @@ export const StageRecord = ({ talks, appearances, now }: Props) => {
         {t('home.stage.title')}
       </h2>
       <p className={styles.summary}>
-        {t('home.stage.summary', {
-          total: strip.total,
-          cities: strip.cities,
-          firstYear: strip.firstYear,
-        })}
+        {t('home.stage.summaryStart', { total: strip.total })}
+        {/* The cities as a tooltip: on hover, and on keyboard focus for the description. */}
+        <span className={styles.cities} tabIndex={0} aria-describedby="stage-cities">
+          {t('home.stage.cities', { count: strip.cities.length })}
+          <span
+            id="stage-cities"
+            role="tooltip"
+            className={[styles.tip, styles.tipStart].join(' ')}
+          >
+            {strip.cities.join(', ')}
+          </span>
+        </span>
+        {t('home.stage.summaryEnd', { firstYear: strip.firstYear })}
         {strip.top !== null && (
           <>
             {' '}
@@ -102,11 +110,11 @@ export const StageRecord = ({ talks, appearances, now }: Props) => {
           className={styles.strip}
           aria-label={t('home.stage.strip', {
             from: String(years[0]),
-            to: String(years[1]),
+            to: String(years[years.length - 1]),
           })}
         >
           {strip.dots.map((dot) => (
-            <Dot key={dot.id} dot={dot} height={strip.height} />
+            <Dot key={dot.id} dot={dot} height={strip.height} months={strip.months} />
           ))}
         </ul>
         <div className={styles.years} aria-hidden="true">
