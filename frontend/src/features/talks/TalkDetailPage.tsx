@@ -37,9 +37,7 @@ export const TalkDetailView = ({
     now
   )
   const italianOnly = talk.languages.every((l) => l === 'it')
-  // A title an appearance row below already shows is not repeated under "Also given as".
-  const rowTitles = new Set([...upcoming, ...past].flatMap((a) => a.sessionTitle ?? []))
-  const alsoGivenAs = (talk.alsoGivenAs ?? []).filter((a) => !rowTitles.has(a.title))
+  const alsoGivenAs = talk.alsoGivenAs ?? []
   const groups = [
     { id: 'upcoming', title: t('talks.detail.upcoming'), rows: upcoming },
     { id: 'past', title: t('talks.detail.past'), rows: past },
@@ -103,7 +101,7 @@ export const TalkDetailView = ({
         )}
 
         {alsoGivenAs.length > 0 && (
-          // Collapsed: other titles of this talk that no appearance row below shows.
+          // Collapsed: the talk's other official titles; rows below may repeat them, hence closed.
           <details className={styles.section}>
             <summary className={styles.summary}>
               {t('talks.detail.alsoGivenAs', { count: alsoGivenAs.length })}

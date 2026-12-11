@@ -133,30 +133,6 @@ describe('TalkDetailView', () => {
     expect(screen.queryByText('Also given as')).toBeNull()
   })
 
-  it('leaves out of "Also given as" a title an appearance row already shows', async () => {
-    await renderWithRouter(
-      <TalkDetailView
-        talk={{ ...talk, alsoGivenAs: [{ title: 'Titolo usato', language: 'it' }] }}
-        now={NOW}
-        appearances={[
-          {
-            id: 'conf',
-            event: 'Conf',
-            date: '2026-01-10',
-            city: 'Milan',
-            country: 'Italy',
-            online: false,
-            language: 'it',
-            talk: talk.slug,
-            sessionTitle: 'Titolo usato',
-          },
-        ]}
-      />
-    )
-    expect(screen.queryByText(/Also given as/)).toBeNull()
-    expect(screen.getByRole('link', { name: 'Titolo usato' })).toBeTruthy()
-  })
-
   it('shows only the groups that have entries, and a message when there are none', async () => {
     const { unmount } = await renderWithRouter(
       <TalkDetailView talk={talk} now={NOW} appearances={[appearance('p', '2026-01-10')]} />
