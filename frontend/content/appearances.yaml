@@ -163,6 +163,8 @@
   cards:
     - { src: media/cards/better-software-2026-1.webp }
   talk: clean-code-for-clean-energy
+  resources:
+    - { type: slides, language: it, url: 'https://speakerdeck.com/smirne/clean-code-clean-energy' }
 
 - id: voxxed-days-ticino-2015
   event: Voxxed Days Ticino 2015
