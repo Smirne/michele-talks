@@ -6,6 +6,12 @@ photoAlt: Portrait of Michele Giacobazzi
 bioShort: "A Java developer at heart, Michele Giacobazzi is CTO and co-founder of WellD. He works on cloud-native systems on Kubernetes, with a particular eye on JVM and container optimisation, and is bringing AI agents into his teams, always with quality and craftsmanship in mind."
 
 # Official bios, as supplied by the speaker. Profile shows en.extended; Home uses bioShort.
+# Phrases of bios.en.extended that Profile highlights, written exactly as in the bio.
+bioHighlights:
+  - CTO and co-founder of WellD
+  - tech lead of SPARklE
+  - won the Devoxx Belgium 2026 Robot Games
+
 bios:
   en:
     short:

@@ -34,6 +34,8 @@ export const profileSchema = z.object({
   photoDownload: nonEmpty,
   bioShort: nonEmpty,
   bios: z.object({ en: bioVersions, it: bioVersions }),
+  /** Phrases of the English extended bio that Profile highlights. Copy bio stays plain. */
+  bioHighlights: z.array(nonEmpty).optional(),
   topics: z.array(nonEmpty).min(1, 'needs at least one topic'),
   email: z.email('must be a valid email address'),
   profiles: z.array(z.object({ label: nonEmpty, url: httpUrl })),

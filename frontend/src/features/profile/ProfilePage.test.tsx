@@ -28,6 +28,16 @@ const profile: Profile = {
 }
 
 describe('Profile', () => {
+  it('highlights the bio phrases named in the content, keeping the text whole', async () => {
+    await renderWithRouter(
+      <ProfileView profile={{ ...profile, bioHighlights: ['Second', 'Third paragraph'] }} />
+    )
+    const marks = [...document.querySelectorAll('mark')].map((m) => m.textContent)
+    expect(marks).toEqual(['Second', 'Third paragraph'])
+    const texts = [...document.querySelectorAll('p')].map((p) => p.textContent)
+    expect(texts).toContain('Second paragraph.')
+  })
+
   it('shows the name as the h1', async () => {
     await renderWithRouter(<ProfileView profile={profile} />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Ada Lovelace')

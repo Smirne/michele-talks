@@ -48,6 +48,13 @@ describe('loadContent', () => {
     )
   })
 
+  it('finds every bio highlight of the real content in the English extended bio', () => {
+    const { profile } = loadContent(path.resolve(import.meta.dirname, '../content'))
+    const bio = profile.bios.en.extended.join(' ')
+    expect(profile.bioHighlights?.length).toBeGreaterThan(0)
+    for (const phrase of profile.bioHighlights ?? []) expect(bio).toContain(phrase)
+  })
+
   it('resolves cards of the real content to files under media/cards', () => {
     const { appearances } = loadContent(path.resolve(import.meta.dirname, '../content'))
     const withCards = appearances.filter((a) => a.cards !== undefined)
