@@ -1,0 +1,123 @@
+import { describe, expect, it } from 'vitest'
+import type { Appearance, Talk } from '@/content/schema'
+import { buildStageStrip } from './stage-record'
+
+const talk = (slug: string, extra: Partial<Talk> = {}): Talk => ({
+  slug,
+  title: `Title ${slug}`,
+  summary: 'S.',
+  abstract: ['A.'],
+  durationMinutes: 30,
+  level: 'beginner',
+  format: 'talk',
+  languages: ['en'],
+  topics: [],
+  hidden: false,
+  offered: true,
+  ...extra,
+})
+
+const at = (id: string, date: string, extra: Partial<Appearance> = {}): Appearance => ({
+  id,
+  event: id,
+  date,
+  city: 'Milan',
+  country: 'Italy',
+  online: false,
+  language: 'it',
+  ...extra,
+})
+
+const now = new Date('2026-06-01T12:00:00')
+
+describe('buildStageStrip', () => {
+  it('returns null with no appearances', () => {
+    expect(buildStageStrip([], [], now)).toBeNull()
+  })
+
+  it('shows the 24 months up to the last appearance; totals count given ones since 2025', () => {
+    const r = buildStageStrip(
+      [talk('a')],
+      [
+        at('old', '2015-04-18'),
+        at('early', '2025-02-01', { talk: 'a' }),
+        at('x', '2025-06-01', { talk: 'a' }),
+        at('next', '2027-03-09', { talk: 'a' }),
+      ],
+      now
+    )
+    expect(r?.years).toEqual([
+      { year: 2025, startColumn: 0, months: 9 },
+      { year: 2026, startColumn: 9, months: 12 },
+      { year: 2027, startColumn: 21, months: 3 },
+    ])
+    expect(r?.dots.map((d) => [d.id, d.column])).toEqual([
+      ['x', 2],
+      ['next', 23],
+    ])
+    expect(r?.total).toBe(2)
+    expect(r?.firstYear).toBe(2025)
+  })
+
+  it('names talks short, and by the title used at the event', () => {
+    const r = buildStageStrip(
+      [talk('a', { title: 'From Kubernetes to Kilowatts: Shipping a Platform' })],
+      [
+        at('x', '2025-02-01', { talk: 'a' }),
+        at('y', '2025-03-01', { talk: 'a', sessionTitle: 'Da Kubernetes al kilowatt: le CER' }),
+      ],
+      now
+    )
+    const titleOf = (id: string) => r?.dots.find((d) => d.id === id)?.talk?.title
+    expect(titleOf('x')).toBe('From Kubernetes to Kilowatts')
+    expect(titleOf('y')).toBe('Da Kubernetes al kilowatt')
+    expect(r?.top?.title).toBe('From Kubernetes to Kilowatts')
+  })
+
+  it('stacks same-month dots by date and marks upcoming ones', () => {
+    const r = buildStageStrip(
+      [],
+      [at('b', '2026-10-20'), at('a', '2026-10-01', { language: 'en' }), at('c', '2026-01-05')],
+      now
+    )
+    expect(r?.dots.map((d) => [d.id, d.column, d.stack, d.upcoming])).toEqual([
+      ['c', 14, 0, false],
+      ['a', 23, 0, true],
+      ['b', 23, 1, true],
+    ])
+    expect(r?.height).toBe(2)
+  })
+
+  it('names the most given published talk, ignoring hidden talks', () => {
+    const r = buildStageStrip(
+      [talk('a'), talk('b'), talk('h', { hidden: true })],
+      [
+        at('h1', '2026-01-01', { talk: 'h' }),
+        at('h2', '2026-01-02', { talk: 'h' }),
+        at('h3', '2026-01-03', { talk: 'h' }),
+        at('a1', '2025-01-01', { talk: 'a' }),
+        at('b1', '2025-02-01', { talk: 'b' }),
+        at('b2', '2026-02-01', { talk: 'b' }),
+      ],
+      now
+    )
+    expect(r?.top).toEqual({ slug: 'b', title: 'Title b', count: 2 })
+    const talkOf = (id: string) => r?.dots.find((d) => d.id === id)?.talk
+    expect(talkOf('b1')).toEqual({ slug: 'b', title: 'Title b' })
+    expect(talkOf('h1')).toBeNull()
+  })
+
+  it('counts distinct cities, online not a city', () => {
+    const r = buildStageStrip(
+      [],
+      [
+        at('1', '2026-01-01'),
+        at('2', '2026-02-01', { city: 'Rome' }),
+        { ...at('3', '2026-03-02'), online: true, city: undefined, country: undefined },
+      ],
+      now
+    )
+    expect(r?.cities).toEqual(['Milan', 'Rome'])
+    expect(r?.top).toBeNull()
+  })
+})

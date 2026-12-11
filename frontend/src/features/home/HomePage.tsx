@@ -1,12 +1,12 @@
 import defaultContent from 'virtual:content'
 import { AppearanceRow, ButtonLink, LanguageBadge } from '@/components/content'
-import { GraphPlaceholder } from '@/components/graph-placeholder'
 import { PageHeader } from '@/components/layout'
 import { ProfilePhoto } from '@/components/profile-photo'
 import type { Content } from '@/content/schema'
 import { t } from '@/i18n/t'
 import { splitAppearances } from '@/lib/schedule'
 import styles from './HomePage.module.css'
+import { StageRecord } from './stage-record'
 
 const TEASER_COUNT = 3
 
@@ -17,8 +17,9 @@ type Props = {
 }
 
 /**
- * Home as a sticker collage. DOM order is the mobile order: intro, upcoming, invite, browse the
- * talks, graph. At 861px and up the invite takes the right column and stays in view (sticky).
+ * Home as a sticker collage. DOM order is the mobile order: intro, upcoming, invite, talks
+ * graph, browse the talks. At 861px and up the invite and the graph take the right column and
+ * stay in view together (sticky).
  */
 export const HomeView = ({ now = new Date(), content = defaultContent }: Props) => {
   const { profile, talks, appearances } = content
@@ -76,19 +77,25 @@ export const HomeView = ({ now = new Date(), content = defaultContent }: Props) 
           </section>
         )}
 
-        <section className={[styles.slot, styles.invite].join(' ')}>
-          <p className={styles.label}>{t('home.contact.label')}</p>
-          <div>
-            <h2 className={styles.heading}>{t('home.contact.title')}</h2>
-            <p className={styles.text}>{t('home.contact.body')}</p>
-            <div className={styles.actions}>
-              <ButtonLink to="/contact">{t('home.contact.cta')}</ButtonLink>
-              <ButtonLink variant="secondary" href={`mailto:${profile.email}`}>
-                {profile.email}
-              </ButtonLink>
+        <div className={styles.side}>
+          <section className={[styles.slot, styles.invite].join(' ')}>
+            <p className={styles.label}>{t('home.contact.label')}</p>
+            <div>
+              <h2 className={styles.heading}>{t('home.contact.title')}</h2>
+              <p className={styles.text}>{t('home.contact.body')}</p>
+              <div className={styles.actions}>
+                <ButtonLink to="/contact">{t('home.contact.cta')}</ButtonLink>
+                <ButtonLink variant="secondary" href={`mailto:${profile.email}`}>
+                  {profile.email}
+                </ButtonLink>
+              </div>
             </div>
+          </section>
+          <div className={styles.graph}>
+            {/* SPIKE: replaces GraphPlaceholder (spec 006); the placeholder component is kept until the decision. */}
+            <StageRecord talks={talks} appearances={appearances} now={now} />
           </div>
-        </section>
+        </div>
 
         <section className={[styles.slot, styles.featured].join(' ')}>
           <p className={styles.label}>{t('home.talks.label')}</p>
@@ -100,9 +107,6 @@ export const HomeView = ({ now = new Date(), content = defaultContent }: Props) 
             <ButtonLink to="/talks">{t('home.talks.cta')}</ButtonLink>
           </div>
         </section>
-        <div className={styles.graph}>
-          <GraphPlaceholder />
-        </div>
       </div>
     </>
   )
