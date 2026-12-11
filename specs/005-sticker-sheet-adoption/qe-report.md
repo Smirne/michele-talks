@@ -42,3 +42,10 @@ Environment faults: none.
 Tests added: none (existing e2e and unit suites cover the ACs).
 
 owasp-reviewer: not needed (static site, no auth, input or new runtime dependencies; one external link carries rel=noopener noreferrer).
+
+## AC-5.6 release review (owner)
+verified by: Michele Giacobazzi, 2026-12-11 — confirmed the rights to the stage photos and pictures:
+- Talks and the Devoxx row: Devoxx Belgium (BeJUG), CC BY-NC-ND 4.0 — credited with links, shown whole.
+- On stage: Cloud Day 2026 by Luigi Di Stefano (coworker) — credited.
+- Contact: Codemotion Tech Lead Summit 2026, from the organisers — use confirmed, no credit line.
+

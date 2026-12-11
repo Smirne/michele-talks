@@ -167,5 +167,5 @@ None. Resolved by the owner on 2026-11-22:
   where an appearance without a social card may show a photo through `cards`.
 - 2026-11-23 credits (AC-5.6): the Devoxx photos are CC BY-NC-ND 4.0 by Devoxx Belgium (BeJUG,
   Flickr) — credited with links to the photo and the licence, and shown whole and only resized
-  (no crop, as the licence forbids derivatives). Cloud Day: Luigi Di Stefano. Codemotion: pending,
-  the owner is asking the organisers.
+  (no crop, as the licence forbids derivatives). Cloud Day: Luigi Di Stefano. Codemotion: the owner
+  confirmed on 2026-12-11 that it may be used (from the organisers); no credit line is shown.

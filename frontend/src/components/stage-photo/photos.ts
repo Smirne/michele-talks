@@ -13,10 +13,7 @@ export const devoxxCredit = (photoId: string): Credit => ({
   licenceUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
 })
 
-/**
- * Stage photos by page. The Codemotion credit is not known yet (the owner is asking the
- * organisers): add it here when he has it.
- */
+/** Stage photos by page. Codemotion's photo is used with the organisers' OK; no credit line. */
 export const STAGE_PHOTOS: Record<'talks' | 'history' | 'contact', StagePhotoEntry> = {
   // CC BY-NC-ND: shown whole and only resized, never cropped.
   talks: { src: devoxx, credit: devoxxCredit('55580685219'), fit: 'whole' },
