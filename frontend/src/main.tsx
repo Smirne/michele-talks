@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { inject } from '@vercel/analytics'
 import '@fontsource/dela-gothic-one/latin-400'
 import '@fontsource/figtree/latin-400'
 import '@fontsource/figtree/latin-600'
@@ -11,6 +12,8 @@ import { installStaleChunkReload } from './lib/stale-chunk-reload'
 import './styles/global.css'
 
 installStaleChunkReload()
+// Vercel Web Analytics: cookieless page views, no consent banner needed.
+inject()
 
 const rootElement = document.getElementById('root')
 
