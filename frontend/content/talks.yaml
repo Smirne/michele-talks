@@ -21,7 +21,7 @@
       startup from 34 to 23 seconds on one CPU, and we measured what that bought and what it
       cost in image size and memory per replica.
     - Real production numbers, the mistakes included, and a live demo.
-  durationMinutes: 35
+  durationMinutes: { min: 30, max: 45 }
   level: [beginner, intermediate]
   format: talk
   note: Length and technical depth adapt to the event, from an overview for energy-sector managers to a deep dive for developers.
@@ -78,7 +78,7 @@
       application code was under 1% of the bytes shipped, and what changing that did and did
       not save. Reservation versus use, explained without Kubernetes jargon.
     - With a full live demo.
-  durationMinutes: 35
+  durationMinutes: { min: 30, max: 45 }
   level: beginner
   format: talk
   languages: [en, it]
