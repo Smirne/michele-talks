@@ -1,7 +1,8 @@
 ---
 id: 005
 slug: sticker-sheet-adoption
-status: in-progress
+status: done
+done: 2026-12-11
 rigor: mvp
 created: 2026-11-22
 approved: 2026-11-22
@@ -120,7 +121,7 @@ that I recognise the event and see the speaker was a billed speaker.
   placeholder image and keeps its layout.
 - AC-7.5: Given the cards in the owner's pics.zip of 2026-11-22, when the feature is done, then
   each is attached to its appearance: Voxxed Days Ticino 2025 workshop day, JUG Milano 2026,
-  DevFest Milano 2026 (2), ContainerDay 2026 (2), Green Software Italia meetup (2), Codemotion
+  DevFest Milano 2026 (2), ContainerDay 2026 (2), Green Software Italia meetup (3), Codemotion
   Tech Lead Summit, Cloud Day 2026 (2), Better Software 2026, Coffeetech, Crafted Software.
 
 ### US-8: Two missing meetups
@@ -169,3 +170,9 @@ None. Resolved by the owner on 2026-11-22:
   Flickr) — credited with links to the photo and the licence, and shown whole and only resized
   (no crop, as the licence forbids derivatives). Cloud Day: Luigi Di Stefano. Codemotion: the owner
   confirmed on 2026-12-11 that it may be used (from the organisers); no credit line is shown.
+- 2026-12-11 (owner, on the built PR): Contact gets a third box, "Book a call", linking to the
+  owner's Google Calendar booking page (`bookingUrl` in profile.yaml, new tab); its photo is re-cut
+  from the 1600px original, tighter on him. Profile highlights three bio phrases (`bioHighlights`;
+  Copy bio stays plain). Slides, video, event and talk links open in a new tab, announced as such.
+  WeAreDevelopers (a frame from the video) and AEIT (the conference cover) get pictures. Launch
+  basics: meta description, share card, icons, robots.txt, sitemap, Vercel Web Analytics.

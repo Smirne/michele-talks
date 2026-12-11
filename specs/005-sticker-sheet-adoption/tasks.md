@@ -1,7 +1,7 @@
 ---
 spec: 005
 generated: 2026-11-22
-synced: 2026-11-23  # re-synced after the owner's Contact amendment (US-3, AC-5.2)
+synced: 2026-12-11  # re-synced after the owner's 2026-12-11 amendments (no task change)
 ---
 
 # Tasks: Sticker Sheet look, designer feedback and stage material
@@ -100,6 +100,6 @@ merge or cherry-pick that branch — its stylesheet is an override layer the spe
 - [x] T11: End-to-end and accessibility sweep — refs: AC-1.2, AC-1.3, AC-1.4, AC-2.2, AC-4.2, AC-7.2 — deps: T9, T10
   - touch: `frontend/e2e/*.e2e.ts`
   - done when: e2e covers every page at 375px and 1280px with no horizontal scroll, and an axe colour-contrast audit (`@axe-core/playwright`) passes on every page; `mise run frontend:e2e` is green.
-- [ ] T12: All gates green, spec status → done — refs: all — deps: T11
+- [x] T12: All gates green, spec status → done — refs: all ACs — deps: T11
   - touch: `specs/005-sticker-sheet-adoption/*`, `.forge/runs/*`
   - done when: lint (0 warnings), unit, e2e, build and the security floor pass in CI; the owner has confirmed the rights and credits of the three stage photos (AC-5.6), recorded in `qe-report.md`; QE-light PASS; `/wellforge:done 005` closes it.
