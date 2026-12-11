@@ -1,8 +1,11 @@
 import type { Appearance, Talk } from '@/content/schema'
 import { isUpcoming } from '@/lib/schedule'
 
-/** The strip and the totals start here: before 2025 there is a single talk (the owner's call). */
+/** The totals start here: before 2025 there is a single talk (the owner's call). */
 export const FROM_YEAR = 2025
+
+/** The strip: the 24 months up to the last appearance (or this month), cadence at a glance. */
+export const MONTHS_SHOWN = 24
 
 /** The short name of a talk: its title before the first colon. */
 export const shortTitle = (title: string): string => title.split(':')[0]?.trim() ?? title
@@ -22,10 +25,11 @@ export type StripDot = {
   stack: number
 }
 
+export type YearSpan = { year: number; startColumn: number; months: number }
+
 export type StageStrip = {
-  startYear: number
-  /** Whole calendar years from `startYear` to the last appearance (or this year), by month. */
-  months: number
+  /** The calendar years the 24 columns cover, each with its first column and month count. */
+  years: YearSpan[]
   dots: StripDot[]
   /** Tallest stack, at least 1: the strip's height in dots. */
   height: number
@@ -39,11 +43,13 @@ export type StageStrip = {
 
 const yearOf = (iso: string) => Number(iso.slice(0, 4))
 const monthOf = (iso: string) => Number(iso.slice(5, 7)) - 1
+/** Months since year 0, so two dates subtract to a month distance. */
+const monthIndex = (iso: string) => yearOf(iso) * 12 + monthOf(iso)
 
 /**
- * The stage strip: every appearance since `FROM_YEAR` as a dot in its month, stacked when a
- * month has several, plus the totals an organiser asks first. Totals count appearances already
- * given, not upcoming ones.
+ * The stage strip: every appearance of the last 24 months as a dot in its month, stacked when
+ * a month has several, plus the totals an organiser asks first. Totals count appearances given
+ * since `FROM_YEAR`, not upcoming ones.
  */
 export const buildStageStrip = (
   talks: readonly Talk[],
@@ -52,9 +58,18 @@ export const buildStageStrip = (
 ): StageStrip | null => {
   if (appearances.length === 0) return null
   const sorted = [...appearances].sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0))
-  const lastYear = Math.max(now.getFullYear(), yearOf(sorted[sorted.length - 1]?.date ?? ''))
-  const startYear = FROM_YEAR
-  const months = (lastYear - startYear + 1) * 12
+  const endIndex = Math.max(
+    now.getFullYear() * 12 + now.getMonth(),
+    monthIndex(sorted[sorted.length - 1]?.date ?? '')
+  )
+  const startIndex = endIndex - MONTHS_SHOWN + 1
+  const years: YearSpan[] = []
+  for (let i = startIndex; i <= endIndex; i++) {
+    const year = Math.floor(i / 12)
+    const last = years[years.length - 1]
+    if (last?.year === year) last.months += 1
+    else years.push({ year, startColumn: i - startIndex, months: 1 })
+  }
 
   const shown = new Map(talks.filter((t) => !t.hidden).map((t) => [t.slug, t.title]))
   const talkOf = (slug: string | undefined, sessionTitle: string | undefined) => {
@@ -65,9 +80,9 @@ export const buildStageStrip = (
   }
   const perColumn = new Map<number, number>()
   const dots: StripDot[] = sorted
-    .filter((a) => yearOf(a.date) >= startYear)
+    .filter((a) => monthIndex(a.date) >= startIndex)
     .map((a) => {
-      const column = (yearOf(a.date) - startYear) * 12 + monthOf(a.date)
+      const column = monthIndex(a.date) - startIndex
       const stack = perColumn.get(column) ?? 0
       perColumn.set(column, stack + 1)
       return {
@@ -82,7 +97,7 @@ export const buildStageStrip = (
       }
     })
 
-  const given = sorted.filter((a) => yearOf(a.date) >= startYear && !isUpcoming(a.date, now))
+  const given = sorted.filter((a) => yearOf(a.date) >= FROM_YEAR && !isUpcoming(a.date, now))
   const counts = new Map<string, { count: number; latest: string }>()
   for (const a of given) {
     if (a.talk === undefined || !shown.has(a.talk)) continue
@@ -94,12 +109,11 @@ export const buildStageStrip = (
 
   const cities = new Set(given.flatMap((a) => (a.city === undefined ? [] : [a.city])))
   return {
-    startYear,
-    months,
+    years,
     dots,
     height: Math.max(1, ...perColumn.values()),
     total: given.length,
-    firstYear: startYear,
+    firstYear: FROM_YEAR,
     cities: [...cities],
     top:
       best === undefined

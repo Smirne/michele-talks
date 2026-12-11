@@ -35,23 +35,27 @@ describe('buildStageStrip', () => {
     expect(buildStageStrip([], [], now)).toBeNull()
   })
 
-  it('starts in 2025 and runs to the last appearance; earlier and upcoming ones are not counted', () => {
+  it('shows the 24 months up to the last appearance; totals count given ones since 2025', () => {
     const r = buildStageStrip(
       [talk('a')],
       [
         at('old', '2015-04-18'),
-        at('x', '2025-02-01', { talk: 'a' }),
+        at('early', '2025-02-01', { talk: 'a' }),
+        at('x', '2025-06-01', { talk: 'a' }),
         at('next', '2027-03-09', { talk: 'a' }),
       ],
       now
     )
-    expect(r?.startYear).toBe(2025)
-    expect(r?.months).toBe(36)
-    expect(r?.dots.map((d) => [d.id, d.column])).toEqual([
-      ['x', 1],
-      ['next', 26],
+    expect(r?.years).toEqual([
+      { year: 2025, startColumn: 0, months: 9 },
+      { year: 2026, startColumn: 9, months: 12 },
+      { year: 2027, startColumn: 21, months: 3 },
     ])
-    expect(r?.total).toBe(1)
+    expect(r?.dots.map((d) => [d.id, d.column])).toEqual([
+      ['x', 2],
+      ['next', 23],
+    ])
+    expect(r?.total).toBe(2)
     expect(r?.firstYear).toBe(2025)
   })
 
@@ -77,9 +81,9 @@ describe('buildStageStrip', () => {
       now
     )
     expect(r?.dots.map((d) => [d.id, d.column, d.stack, d.upcoming])).toEqual([
-      ['c', 12, 0, false],
-      ['a', 21, 0, true],
-      ['b', 21, 1, true],
+      ['c', 14, 0, false],
+      ['a', 23, 0, true],
+      ['b', 23, 1, true],
     ])
     expect(r?.height).toBe(2)
   })

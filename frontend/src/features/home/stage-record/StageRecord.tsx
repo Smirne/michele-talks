@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { formatDate } from '@/components/content'
 import type { Appearance, Talk } from '@/content/schema'
 import { t } from '@/i18n/t'
-import { buildStageStrip, type StripDot } from './stage-record'
+import { buildStageStrip, MONTHS_SHOWN, type StripDot } from './stage-record'
 import styles from './StageRecord.module.css'
 
 type Props = {
@@ -67,12 +67,8 @@ const Dot = ({ dot, height, months }: { dot: StripDot; height: number; months: n
 export const StageRecord = ({ talks, appearances, now }: Props) => {
   const strip = buildStageStrip(talks, appearances, now)
   if (strip === null) return null
-  const years = Array.from({ length: strip.months / 12 }, (_, i) => strip.startYear + i)
-  const gridStyle = {
-    '--months': strip.months,
-    '--years': years.length,
-    '--height': strip.height,
-  } as CSSProperties
+  const { years } = strip
+  const gridStyle = { '--months': MONTHS_SHOWN, '--height': strip.height } as CSSProperties
 
   return (
     <section className={styles.record} aria-labelledby="stage-record">
@@ -109,17 +105,32 @@ export const StageRecord = ({ talks, appearances, now }: Props) => {
         <ul
           className={styles.strip}
           aria-label={t('home.stage.strip', {
-            from: String(years[0]),
-            to: String(years[years.length - 1]),
+            from: String(years[0]?.year),
+            to: String(years[years.length - 1]?.year),
           })}
         >
+          {years.slice(1).map((y) => (
+            <li
+              key={y.year}
+              aria-hidden="true"
+              className={styles.yearLine}
+              style={{ gridColumn: y.startColumn + 1, gridRow: '1 / -1' }}
+            />
+          ))}
           {strip.dots.map((dot) => (
-            <Dot key={dot.id} dot={dot} height={strip.height} months={strip.months} />
+            <Dot key={dot.id} dot={dot} height={strip.height} months={MONTHS_SHOWN} />
           ))}
         </ul>
         <div className={styles.years} aria-hidden="true">
-          {years.map((year) => (
-            <span key={year}>{year}</span>
+          {years.map((y) => (
+            <span
+              key={y.year}
+              className={y.startColumn > 0 ? styles.yearStart : undefined}
+              style={{ gridColumn: `${String(y.startColumn + 1)} / span ${String(y.months)}` }}
+            >
+              {/* A year with under three months shown has no room for its label. */}
+              {y.months >= 3 ? y.year : ''}
+            </span>
           ))}
         </div>
       </div>
