@@ -54,6 +54,11 @@
   online: false
   language: it
   note: 'Invited talk: an introduction to SPARklE and DANTE.'
+  cards:
+    - {
+        src: media/cards/aeit-conference-2026-1.webp,
+        alt: 'AEIT Conference 2026 cover: Rome landmarks above the organiser and IEEE sponsor logos',
+      }
 
 - id: devoxx-belgium-2026
   event: 'Devoxx Belgium 2026: Robot Games finalists session'

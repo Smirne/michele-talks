@@ -59,9 +59,10 @@ describe('loadContent', () => {
         ['crafted-software', 1],
         ['devoxx-belgium-2026', 1],
         ['wearedevelopers-world-congress-2026', 1],
+        ['aeit-conference-2026', 1],
       ])
     )
-    expect(withCards).toHaveLength(12)
+    expect(withCards).toHaveLength(13)
   })
 
   it('fails when a content file is missing', () => {
