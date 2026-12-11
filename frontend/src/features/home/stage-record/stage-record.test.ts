@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Appearance, Talk } from '@/content/schema'
-import { buildStageRecord } from './stage-record'
+import { buildStageStrip } from './stage-record'
 
 const talk = (slug: string, extra: Partial<Talk> = {}): Talk => ({
   slug,
@@ -30,58 +30,64 @@ const at = (id: string, date: string, extra: Partial<Appearance> = {}): Appearan
 
 const now = new Date('2026-06-01T12:00:00')
 
-describe('buildStageRecord', () => {
+describe('buildStageStrip', () => {
   it('returns null with no appearances', () => {
-    expect(buildStageRecord([], [], now)).toBeNull()
+    expect(buildStageStrip([], [], now)).toBeNull()
   })
 
-  it('shows two years by quarter and counts earlier appearances apart', () => {
-    const r = buildStageRecord(
+  it('shows two years by month; earlier appearances count in the totals only', () => {
+    const r = buildStageStrip(
       [talk('a')],
       [at('old', '2015-04-18'), at('x', '2025-02-01', { talk: 'a' })],
       now
     )
-    expect(r?.columns).toHaveLength(8)
-    expect(r?.columns[0]).toEqual({ year: 2025, quarter: 1 })
-    expect(r?.earlier).toBe(1)
-    expect(r?.firstYear).toBe(2015)
+    expect(r?.startYear).toBe(2025)
+    expect(r?.dots.map((d) => [d.id, d.column])).toEqual([['x', 1]])
     expect(r?.total).toBe(2)
+    expect(r?.firstYear).toBe(2015)
   })
 
-  it('puts the most given talk first and other sessions last, stacking same-quarter dots', () => {
-    const r = buildStageRecord(
+  it('stacks same-month dots by date and marks upcoming ones', () => {
+    const r = buildStageStrip(
+      [],
+      [at('b', '2026-10-20'), at('a', '2026-10-01', { language: 'en' }), at('c', '2026-01-05')],
+      now
+    )
+    expect(r?.dots.map((d) => [d.id, d.column, d.stack, d.upcoming])).toEqual([
+      ['c', 12, 0, false],
+      ['a', 21, 0, true],
+      ['b', 21, 1, true],
+    ])
+    expect(r?.height).toBe(2)
+  })
+
+  it('names the most given published talk, ignoring hidden talks', () => {
+    const r = buildStageStrip(
       [talk('a'), talk('b'), talk('h', { hidden: true })],
       [
-        at('o', '2026-01-05'),
-        at('h1', '2026-01-06', { talk: 'h' }),
-        at('b1', '2025-03-01', { talk: 'b' }),
-        at('b2', '2026-10-01', { talk: 'b' }),
-        at('b3', '2026-11-01', { talk: 'b', language: 'en' }),
-        at('a1', '2026-02-01', { talk: 'a' }),
+        at('h1', '2026-01-01', { talk: 'h' }),
+        at('h2', '2026-01-02', { talk: 'h' }),
+        at('h3', '2026-01-03', { talk: 'h' }),
+        at('a1', '2025-01-01', { talk: 'a' }),
+        at('b1', '2025-02-01', { talk: 'b' }),
+        at('b2', '2026-02-01', { talk: 'b' }),
       ],
       now
     )
-    expect(r?.rows.map((row) => row.slug)).toEqual(['b', 'a', null])
-    expect(r?.rows[2]?.dots.map((d) => d.id)).toEqual(['o', 'h1'])
-    const b = r?.rows[0]?.dots ?? []
-    expect(b.map((d) => [d.column, d.stack, d.upcoming])).toEqual([
-      [0, 0, false],
-      [7, 0, true],
-      [7, 1, true],
-    ])
+    expect(r?.top).toEqual({ slug: 'b', title: 'Title b', count: 2 })
   })
 
   it('counts distinct cities, online not a city', () => {
-    const r = buildStageRecord(
+    const r = buildStageStrip(
       [],
       [
         at('1', '2026-01-01'),
-        at('2', '2026-02-01'),
-        at('3', '2026-03-01', { city: 'Rome' }),
-        { ...at('4', '2026-03-02'), online: true, city: undefined, country: undefined },
+        at('2', '2026-02-01', { city: 'Rome' }),
+        { ...at('3', '2026-03-02'), online: true, city: undefined, country: undefined },
       ],
       now
     )
     expect(r?.cities).toBe(2)
+    expect(r?.top).toBeNull()
   })
 })

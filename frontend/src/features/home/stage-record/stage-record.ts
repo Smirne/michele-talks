@@ -1,105 +1,89 @@
 import type { Appearance, Talk } from '@/content/schema'
 import { isUpcoming } from '@/lib/schedule'
 
-/** Two calendar years, by quarter: enough to show cadence and repeats, small enough for 375px. */
-export const YEARS_SHOWN = 2
-const QUARTERS = 4
+/** Two calendar years, by month: cadence at a glance, small enough for one Home sticker. */
+export const MONTHS_SHOWN = 24
 
-export type StageColumn = { year: number; quarter: number }
-
-export type StageDot = {
+export type StripDot = {
   id: string
   event: string
   date: string
   language: Appearance['language']
   upcoming: boolean
-  /** 0-based quarter column inside the window. */
+  /** 0-based month column inside the window. */
   column: number
-  /** 0-based position in the column's stack (same row, same quarter, by date). */
+  /** 0-based height in the column's stack (same month, by date), from the bottom. */
   stack: number
 }
 
-export type StageRow = {
-  /** Talk slug, or `null` for sessions that are not a catalogue talk (panels, tables, one-offs). */
-  slug: string | null
-  title: string | null
-  dots: StageDot[]
-}
-
-export type StageRecord = {
-  columns: StageColumn[]
-  rows: StageRow[]
+export type StageStrip = {
+  startYear: number
+  dots: StripDot[]
+  /** Tallest stack, at least 1: the strip's height in dots. */
+  height: number
   total: number
-  /** Appearances dated before the window. */
-  earlier: number
   firstYear: number
   cities: number
+  /** The published talk given most often (all time), ties to the most recent. */
+  top: { slug: string; title: string; count: number } | null
 }
 
 const yearOf = (iso: string) => Number(iso.slice(0, 4))
-const quarterOf = (iso: string) => Math.floor((Number(iso.slice(5, 7)) - 1) / 3)
+const monthOf = (iso: string) => Number(iso.slice(5, 7)) - 1
 
 /**
- * The stage record: every appearance of the last two calendar years, one row per catalogue
- * talk (most given first), one column per quarter. Appearances of hidden or unknown talks,
- * and those with no talk, share a last "other sessions" row.
+ * The stage strip: every appearance of the last two calendar years as a dot in its month,
+ * stacked when a month has several, plus the totals an organiser asks first.
  */
-export const buildStageRecord = (
+export const buildStageStrip = (
   talks: readonly Talk[],
   appearances: readonly Appearance[],
   now: Date
-): StageRecord | null => {
+): StageStrip | null => {
   if (appearances.length === 0) return null
-  const dates = appearances.map((a) => a.date).sort()
-  const lastYear = Math.max(now.getFullYear(), yearOf(dates[dates.length - 1] ?? ''))
-  const startYear = lastYear - YEARS_SHOWN + 1
-  const columns: StageColumn[] = Array.from({ length: YEARS_SHOWN * QUARTERS }, (_, i) => ({
-    year: startYear + Math.floor(i / QUARTERS),
-    quarter: (i % QUARTERS) + 1,
-  }))
+  const sorted = [...appearances].sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0))
+  const lastYear = Math.max(now.getFullYear(), yearOf(sorted[sorted.length - 1]?.date ?? ''))
+  const startYear = lastYear - MONTHS_SHOWN / 12 + 1
+
+  const perColumn = new Map<number, number>()
+  const dots: StripDot[] = sorted
+    .filter((a) => yearOf(a.date) >= startYear)
+    .map((a) => {
+      const column = (yearOf(a.date) - startYear) * 12 + monthOf(a.date)
+      const stack = perColumn.get(column) ?? 0
+      perColumn.set(column, stack + 1)
+      return {
+        id: a.id,
+        event: a.event,
+        date: a.date,
+        language: a.language,
+        upcoming: isUpcoming(a.date, now),
+        column,
+        stack,
+      }
+    })
 
   const shown = new Map(talks.filter((t) => !t.hidden).map((t) => [t.slug, t.title]))
-  const inWindow = appearances
-    .filter((a) => yearOf(a.date) >= startYear)
-    .sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0))
-
-  const groups = new Map<string | null, StageDot[]>()
-  for (const a of inWindow) {
-    const slug = a.talk !== undefined && shown.has(a.talk) ? a.talk : null
-    const column = (yearOf(a.date) - startYear) * QUARTERS + quarterOf(a.date)
-    const dots = groups.get(slug) ?? []
-    dots.push({
-      id: a.id,
-      event: a.event,
-      date: a.date,
-      language: a.language,
-      upcoming: isUpcoming(a.date, now),
-      column,
-      stack: dots.filter((d) => d.column === column).length,
-    })
-    groups.set(slug, dots)
+  const counts = new Map<string, { count: number; latest: string }>()
+  for (const a of sorted) {
+    if (a.talk === undefined || !shown.has(a.talk)) continue
+    counts.set(a.talk, { count: (counts.get(a.talk)?.count ?? 0) + 1, latest: a.date })
   }
-
-  const latest = (dots: StageDot[]) => dots[dots.length - 1]?.date ?? ''
-  const rows: StageRow[] = [...groups.entries()]
-    .map(([slug, dots]) => ({
-      slug,
-      title: slug === null ? null : (shown.get(slug) ?? null),
-      dots,
-    }))
-    .sort((x, y) => {
-      if (x.slug === null) return 1
-      if (y.slug === null) return -1
-      return y.dots.length - x.dots.length || (latest(y.dots) > latest(x.dots) ? 1 : -1)
-    })
+  const best = [...counts.entries()].sort(
+    ([, x], [, y]) => y.count - x.count || (y.latest > x.latest ? 1 : -1)
+  )[0]
 
   const cities = new Set(appearances.flatMap((a) => (a.city === undefined ? [] : [a.city])))
   return {
-    columns,
-    rows,
+    startYear,
+    dots,
+    height: Math.max(1, ...perColumn.values()),
     total: appearances.length,
-    earlier: appearances.length - inWindow.length,
-    firstYear: yearOf(dates[0] ?? ''),
+    firstYear: yearOf(sorted[0]?.date ?? ''),
     cities: cities.size,
+    top:
+      best === undefined
+        ? null
+        : { slug: best[0], title: shown.get(best[0]) ?? best[0], count: best[1].count },
   }
 }

@@ -35,11 +35,21 @@ a glance — and is it worth shipping in v1, or should the placeholder be remove
 
 ## Findings
 
-**Answer: yes. Recommendation: ship in v1** — the "stage record" below, replacing the
+**Answer: yes. Recommendation: ship in v1, the compact "stage strip"**, replacing the
 placeholder. It answers what an organiser checks first: *is this speaker active, which talk
-is battle-tested, in which language.* At a glance the current content says: 14 appearances
-in 6 cities since 2015, *From Kubernetes to Kilowatts* given 6 times (5 in Italian, 1 in
-English), a clear ramp-up in Q4 2026.
+has been given most, in which language.* With the current content it says: 14 appearances
+in 6 cities since 2015, *From Kubernetes to Kilowatts* given 6 times, and most appearances
+in Q4 2026.
+
+### Iterations
+
+1. **Stage record** (talk swimlanes × quarters, lettered dots): read well, but was **755px
+   tall at 1280 and 971px at 375**. The owner's review: "nice but very big, not a fit for
+   the Home page". Kept in history at commit `3ced7cd`. If wanted, the On stage page could
+   use it later.
+2. **Stage strip** (built): one strip of the last two years, one small dot per appearance
+   stacked by month, plus one summary sentence naming the most given talk. **305px tall at
+   1280, 323px at 375**, about the height of the other Home stickers.
 
 ### Directions considered (desk-checked against the real content)
 
@@ -47,51 +57,50 @@ English), a clear ramp-up in Q4 2026.
 |---|---|---|
 | Topics↔talks network | Dropped | 7 visible talks, ~30 topics, only 3 topics shared by 2 talks: mostly disconnected stars. Needs a layout library or hand placement; hard to make accessible; says "topics", which the Talks page already lists. |
 | Map of appearances | Dropped | 7 of 14 appearances are in Milan, so dots pile on one point; needs a basemap asset (weight, licence) and still says little beyond "Northern Italy". |
-| **Stage record** (talk swimlanes × quarters) | **Built** | Shows repetition, recency and language together; plain HTML lists + CSS grid; the markup is its own text alternative. |
+| Stage record (talk swimlanes × quarters) | Built, then cut to the strip | Most informative, but too big for a Home slot (see Iterations). |
+| **Stage strip** (one strip × months) | **Recommended** | Shows cadence, recency and language; the most given talk is named in words; plain HTML list + CSS grid. |
 
 ### What was built
 
-- `frontend/src/features/home/stage-record/`: `buildStageRecord()` (pure, 4 unit tests) and
+- `frontend/src/features/home/stage-record/`: `buildStageStrip()` (pure, 5 unit tests) and
   `StageRecord` (component + CSS module). Home renders it in the existing `graph` slot.
-- Rows = talks, most given first; hidden talks and no-talk sessions share an "Other
-  sessions" row. Columns = quarters of the last two calendar years; dots in one quarter
-  stack. Dot colour **and** a letter code give the language (pink EN, teal IT); upcoming
-  appearances are dashed. Earlier appearances are counted in a footnote ("Plus 1 earlier,
-  back to 2015").
-- Accessibility: a `section` labelled by its heading; rows and dots are real lists; each
-  dot carries "Event, date, in Language[, upcoming]" as visually hidden text (and `title`
-  for mouse users); talk titles link to the talk page; axis and legend are `aria-hidden`
-  because each dot already says the same in words.
-- Layout: a container query puts the title beside its track at ≥560px of card width,
-  above it below that. No horizontal scroll at 375px (checked).
+- 24 month columns (two calendar years), dots stacked from the bottom; faint quarter
+  guides, a solid line between years. Language is given by **shape and colour** (English a
+  pink circle, Italian a teal square); upcoming appearances have a dashed outline. The
+  summary counts all appearances (since 2015) and links the talk given most.
+- Accessibility: a `section` labelled by its heading; the dots are a labelled list
+  ("Appearances in 2025 and 2026, one dot each, by month"), each dot carrying "Event,
+  date, in Language[, upcoming]" as visually hidden text (and `title` for mouse users);
+  years and legend are `aria-hidden` because each dot says the same in words.
+- Dots are 10px in a narrow card and 14px at ≥560px of card width (container query). No
+  horizontal scroll at 375px or 1280px (checked).
 - Screenshots: [375px](stage-record-375.png), [1280px](stage-record-1280.png).
 
 ### Cost
 
-- **No new dependency.** Bundle vs the base commit: Home chunk JS 3.27 → 7.09 kB
-  (1.21 → 2.60 kB gzip), Home CSS 3.07 → 5.01 kB (0.97 → 1.46 kB gzip), main chunk
-  +2.3 kB raw (+0.25 kB gzip, the strings). About +2.2 kB gzip in all.
+- **No new dependency.** Bundle vs the base commit: Home chunk JS 1.21 → 2.38 kB gzip,
+  Home CSS 0.97 → 1.29 kB gzip, main chunk +0.2 kB gzip (the strings). About +1.7 kB gzip
+  in all.
 
 ### Gates (advisory) and security floor
 
 - `mise run frontend:lint` (eslint `--max-warnings 0`): pass, 0 warnings. `tsc -b --noEmit`: clean.
-- `mise run frontend:test`: 252/252 pass (22 files; 4 new model tests, 2 Home tests updated).
+- `mise run frontend:test`: 253/253 pass (5 new model tests, 2 Home tests updated).
 - `mise run frontend:build`: pass. `mise run frontend:e2e` (axe contrast sweep, no
   horizontal scroll, at 375 and 1280): 76/76 pass.
 - Secret scan (`gitleaks` over full history + new files): no leaks.
-- Critical-CVE audit: **tripped on a pre-existing advisory** — `cross-spawn` 7.0.x via
+- Critical-CVE audit: **tripped on a pre-existing advisory**: `cross-spawn` 7.0.x via
   `eslint` (dev only, GHSA-ghv9-86vm-4v8m, command injection on Windows batch files). Not
   introduced by the spike; cleared with a lockfile-only `pnpm up cross-spawn` (→ 7.1.2,
   inside eslint's `^7.0.6` range; also cleared the 2 highs). Committed separately as
   `chore(deps)`. 1 low remains.
 
-### Open points if promoted (`// SPIKE:` and cut corners)
+### Open points if promoted
 
 - `GraphPlaceholder` component and its `home.graph.*` strings are still in the tree,
-  unused; delete on promotion.
-- The window is fixed at two calendar years; when the record grows, consider "last 8
-  quarters" or a link to On stage per row.
-- Long talk titles make the 1280px rows tall; a short title field in content would help.
-- A row's count is in-window only; the 2015 talk (no longer offered) shows in the footnote,
-  not as a row. Fine for now; revisit if older history is added.
+  unused; delete on promotion. Rename the `stage-record` folder/component to match "strip".
+- The window is fixed at two calendar years; appearances before it are only counted in the
+  summary.
+- At 375px the 10px dashed "upcoming" outline is hard to tell from a solid one; check it
+  once an upcoming appearance exists.
 - No Italian strings (site is English-only).

@@ -1,4 +1,4 @@
-/* Stage record (spike 006): a white sticker; rows are talks, columns are quarters. */
+/* Stage strip (spike 006): a compact white sticker; one dot per appearance, by month. */
 .record {
   container-type: inline-size;
   padding: var(--space-3);
@@ -6,8 +6,7 @@
   border-radius: var(--radius);
   background: var(--white);
   box-shadow: var(--shadow-hard);
-  --label: 0px;
-  --cols: 8;
+  --dot: 10px;
 }
 
 .title {
@@ -20,100 +19,27 @@
   margin: 0 0 var(--space-2);
 }
 
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 13px;
-}
-
-.legendItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-right: var(--space-1);
-  white-space: nowrap;
+.link {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .chart {
   display: grid;
-  gap: var(--space-1);
+  gap: 4px;
 }
 
-.axis {
+/* Month columns, stacked from the bottom; faint guides every quarter, a solid one between
+   the years. */
+.strip {
   display: grid;
-  gap: 2px;
-  padding-left: var(--label);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.years,
-.quarters {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  text-align: center;
-}
-
-.years > span {
-  grid-column: span 4;
-  border-bottom: 2px solid var(--ink);
-}
-
-.years > span + span {
-  border-left: 2px solid var(--ink);
-}
-
-.quarters {
-  color: var(--muted);
-}
-
-.rows {
-  display: grid;
-  gap: var(--space-2);
+  grid-template-columns: repeat(var(--months), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--height), var(--dot));
+  gap: 3px 0;
   margin: 0;
-  padding: 0;
+  padding: 6px 0;
   list-style: none;
-}
-
-.row {
-  display: grid;
-  gap: 6px;
-  align-items: center;
-}
-
-.rowTitle {
-  margin: 0;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.link {
-  color: var(--ink);
-}
-
-.count {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-/* One grid column per quarter; dots of the same quarter stack. Faint guides mark quarters,
-   a solid rule splits the years. */
-.track {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  grid-auto-rows: 30px;
-  gap: 4px 0;
-  min-height: 30px;
-  margin: 0;
-  padding: 4px 0;
-  list-style: none;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
   background:
     linear-gradient(var(--ink), var(--ink)) 50% 0 / 2px 100% no-repeat,
     linear-gradient(
@@ -121,44 +47,56 @@
         color-mix(in srgb, var(--ink) 15%, transparent) 0 1px,
         transparent 1px
       )
-      0 0 / calc(100% / var(--cols)) 100%;
+      0 0 / calc(100% / 8) 100%;
+}
+
+.years {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
 }
 
 .dot {
-  display: inline-grid;
-  place-items: center;
+  display: inline-block;
   justify-self: center;
-  width: 28px;
-  height: 28px;
+  width: var(--dot);
+  height: var(--dot);
   border: 2px solid var(--ink);
-  border-radius: 50%;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
 }
 
+/* Language by shape and colour: English a pink circle, Italian a teal square. */
 .en {
+  border-radius: 50%;
   background: var(--pink);
-  color: var(--ink);
 }
 
 .it {
+  border-radius: 2px;
   background: var(--signal);
-  color: var(--white);
 }
 
 .upcoming {
   border-style: dashed;
   background: var(--white);
-  color: var(--ink);
 }
 
-.earlier {
-  margin: var(--space-2) 0 0;
-  color: var(--muted);
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-2);
+  margin: var(--space-1) 0 0;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .srOnly {
@@ -170,14 +108,9 @@
   white-space: nowrap;
 }
 
-/* Wide enough: the talk title sits left of its track, the axis lines up with the tracks. */
 @container (min-width: 560px) {
-  .chart {
-    --label: 34%;
-  }
-
-  .row {
-    grid-template-columns: calc(var(--label) - var(--space-2)) 1fr;
-    gap: var(--space-2);
+  .chart,
+  .legend {
+    --dot: 14px;
   }
 }

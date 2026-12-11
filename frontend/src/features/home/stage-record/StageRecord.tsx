@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router'
+import type { CSSProperties } from 'react'
 import { formatDate } from '@/components/content'
 import type { Appearance, Talk } from '@/content/schema'
 import { t } from '@/i18n/t'
-import { buildStageRecord, type StageDot } from './stage-record'
+import { buildStageStrip, MONTHS_SHOWN, type StripDot } from './stage-record'
 import styles from './StageRecord.module.css'
 
 type Props = {
@@ -16,7 +17,7 @@ const dotClass = (language: Appearance['language'], upcoming: boolean) =>
     .filter(Boolean)
     .join(' ')
 
-const Dot = ({ dot }: { dot: StageDot }) => {
+const Dot = ({ dot, height }: { dot: StripDot; height: number }) => {
   const label = t(dot.upcoming ? 'home.stage.dotUpcoming' : 'home.stage.dot', {
     event: dot.event,
     date: formatDate(dot.date),
@@ -25,25 +26,24 @@ const Dot = ({ dot }: { dot: StageDot }) => {
   return (
     <li
       className={dotClass(dot.language, dot.upcoming)}
-      style={{ gridColumn: dot.column + 1, gridRow: dot.stack + 1 }}
+      style={{ gridColumn: dot.column + 1, gridRow: height - dot.stack }}
       title={label}
     >
-      <span aria-hidden="true">{dot.language.toUpperCase()}</span>
       <span className={styles.srOnly}>{label}</span>
     </li>
   )
 }
 
 /**
- * The talks graph (spike 006): a stage record. One row per talk, one dot per appearance, by
- * quarter over the last two years. The markup is the text alternative: rows and dots are
- * lists, each dot carries its event, date and language as text. No chart library.
+ * The talks graph (spike 006), Home size: one strip of the last two years, a dot per
+ * appearance stacked by month (shape and colour give the language), and the totals an
+ * organiser asks first. The dots are a list whose items name event, date and language.
  */
 export const StageRecord = ({ talks, appearances, now }: Props) => {
-  const record = buildStageRecord(talks, appearances, now)
-  if (record === null) return null
-  const { columns, rows } = record
-  const years = [...new Set(columns.map((c) => c.year))]
+  const strip = buildStageStrip(talks, appearances, now)
+  if (strip === null) return null
+  const years = [strip.startYear, strip.startYear + 1]
+  const gridStyle = { '--months': MONTHS_SHOWN, '--height': strip.height } as CSSProperties
 
   return (
     <section className={styles.record} aria-labelledby="stage-record">
@@ -52,18 +52,48 @@ export const StageRecord = ({ talks, appearances, now }: Props) => {
       </h2>
       <p className={styles.summary}>
         {t('home.stage.summary', {
-          total: record.total,
-          cities: record.cities,
-          firstYear: record.firstYear,
+          total: strip.total,
+          cities: strip.cities,
+          firstYear: strip.firstYear,
         })}
+        {strip.top !== null && (
+          <>
+            {' '}
+            {t('home.stage.top')}{' '}
+            <Link to="/talks/$slug" params={{ slug: strip.top.slug }} className={styles.link}>
+              {strip.top.title}
+            </Link>
+            {t('home.stage.topCount', { count: strip.top.count })}
+          </>
+        )}
       </p>
+
+      <div className={styles.chart} style={gridStyle}>
+        <ul
+          className={styles.strip}
+          aria-label={t('home.stage.strip', {
+            from: String(years[0]),
+            to: String(years[1]),
+          })}
+        >
+          {strip.dots.map((dot) => (
+            <Dot key={dot.id} dot={dot} height={strip.height} />
+          ))}
+        </ul>
+        <div className={styles.years} aria-hidden="true">
+          {years.map((year) => (
+            <span key={year}>{year}</span>
+          ))}
+        </div>
+      </div>
+
       <p className={styles.legend} aria-hidden="true">
         <span className={styles.legendItem}>
-          <span className={dotClass('en', false)}>{'en'.toUpperCase()}</span>
+          <span className={dotClass('en', false)} />
           {t('content.language.en')}
         </span>
         <span className={styles.legendItem}>
-          <span className={dotClass('it', false)}>{'it'.toUpperCase()}</span>
+          <span className={dotClass('it', false)} />
           {t('content.language.it')}
         </span>
         <span className={styles.legendItem}>
@@ -71,56 +101,6 @@ export const StageRecord = ({ talks, appearances, now }: Props) => {
           {t('home.stage.legend.upcoming')}
         </span>
       </p>
-
-      <div className={styles.chart}>
-        <div className={styles.axis} aria-hidden="true">
-          <div className={styles.years}>
-            {years.map((year) => (
-              <span key={year}>{year}</span>
-            ))}
-          </div>
-          <div className={styles.quarters}>
-            {columns.map((c) => (
-              <span key={`${String(c.year)}-${String(c.quarter)}`}>
-                {t('home.stage.quarter', { n: c.quarter })}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <ul className={styles.rows}>
-          {rows.map((row) => (
-            <li key={row.slug ?? 'other'} className={styles.row}>
-              <p className={styles.rowTitle}>
-                {row.slug !== null && row.title !== null ? (
-                  <Link to="/talks/$slug" params={{ slug: row.slug }} className={styles.link}>
-                    {row.title}
-                  </Link>
-                ) : (
-                  <span>{t('home.stage.other')}</span>
-                )}{' '}
-                <span className={styles.count} aria-hidden="true">
-                  {t('home.stage.count', { count: row.dots.length })}
-                </span>
-                <span className={styles.srOnly}>
-                  {t('home.stage.countLabel', { count: row.dots.length })}
-                </span>
-              </p>
-              <ul className={styles.track}>
-                {row.dots.map((dot) => (
-                  <Dot key={dot.id} dot={dot} />
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {record.earlier > 0 && (
-        <p className={styles.earlier}>
-          {t('home.stage.earlier', { count: record.earlier, firstYear: record.firstYear })}
-        </p>
-      )}
     </section>
   )
 }
