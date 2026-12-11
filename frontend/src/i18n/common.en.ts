@@ -20,6 +20,7 @@ export const commonStrings = {
       notFound: 'D, the WellD mascot, searching with a magnifying glass',
     },
   },
+  newTab: '{label} (opens in a new tab)',
   credit: {
     photo: 'Photo:',
     separator: ' · ',

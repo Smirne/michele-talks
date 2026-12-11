@@ -220,9 +220,10 @@ describe('offered: false and new fields (002)', () => {
         appearances={[]}
       />
     )
-    const link = screen.getByRole('link', { name: 'Training page' })
+    const link = screen.getByRole('link', { name: 'Training page (opens in a new tab)' })
     expect(link.getAttribute('href')).toBe('https://example.org/training')
-    expect(link.getAttribute('rel')).toBe('noopener')
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+    expect(link.getAttribute('target')).toBe('_blank')
     const abstract = screen.getByRole('heading', { name: 'Abstract' })
     expect(abstract.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
@@ -283,7 +284,9 @@ describe('talk page aside, topics and layout (003)', () => {
     const recording = within(aside()).getByRole('link', { name: /^Recording/ })
     expect(recording.textContent).toBe('Recording (IT), Event new')
     expect(recording.getAttribute('href')).toBe('https://v/new')
-    expect(recording.getAttribute('aria-label')).toBe('Recording (IT), Event new, in Italian')
+    expect(recording.getAttribute('aria-label')).toBe(
+      'Recording (IT), Event new, in Italian (opens in a new tab)'
+    )
     const slides = within(aside()).getByRole('link', { name: /^Slides/ })
     expect(slides.textContent).toBe('Slides (IT), Event new')
     expect(slides.getAttribute('href')).toBe('https://s/new')

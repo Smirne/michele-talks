@@ -117,9 +117,9 @@ describe('HistoryView', () => {
     )
     expect(screen.getByText('Facilitator, working table')).toBeTruthy()
     expect(screen.getByText('Other title')).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'Event page' }).getAttribute('href')).toBe(
-      'https://example.com/event'
-    )
+    expect(
+      screen.getByRole('link', { name: 'Event page (opens in a new tab)' }).getAttribute('href')
+    ).toBe('https://example.com/event')
   })
 
   it('links an appearance with a talk to its detail using the catalogue title', async () => {

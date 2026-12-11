@@ -77,7 +77,9 @@ describe('ResourceLink', () => {
     const link = screen.getByRole('link', { name: /Slides \(IT\)/ })
     expect(link.textContent).toBe('Slides (IT)')
     expect(link.getAttribute('href')).toBe('https://x.test/s')
-    expect(link.getAttribute('aria-label')).toBe('Slides (IT), Italian')
+    expect(link.getAttribute('aria-label')).toBe('Slides (IT), Italian (opens in a new tab)')
+    expect(link.getAttribute('target')).toBe('_blank')
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer')
   })
 })
 
@@ -169,7 +171,7 @@ describe('AppearanceRow', () => {
       )
     )
     expect(screen.getByText('Video selection, not a live slot.')).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'Event page' }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: 'Event page (opens in a new tab)' }).getAttribute('href')).toBe(
       'https://event.test/page'
     )
     expect(screen.getByRole('link', { name: /Slides \(IT\)/ })).toBeTruthy()

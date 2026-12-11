@@ -5,6 +5,7 @@ import { formatCoHosts, formatDate } from './format'
 import { LanguageBadge } from './LanguageBadge'
 import { ResourceLink } from './ResourceLink'
 import type { Appearance } from './types'
+import { NEW_TAB } from './new-tab'
 import styles from './AppearanceRow.module.css'
 
 type Props = {
@@ -59,7 +60,13 @@ export const AppearanceRow = ({ appearance: a, talkTitle }: Props) => {
           <ul className={styles.links}>
             {a.eventUrl !== undefined && (
               <li>
-                <a href={a.eventUrl} className={styles.link} lang="en">
+                <a
+                  href={a.eventUrl}
+                  className={styles.link}
+                  lang="en"
+                  {...NEW_TAB}
+                  aria-label={t('common.newTab', { label: t('content.appearance.eventPage') })}
+                >
                   {t('content.appearance.eventPage')}
                 </a>
               </li>

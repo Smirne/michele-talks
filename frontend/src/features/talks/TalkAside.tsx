@@ -1,4 +1,4 @@
-import { ButtonLink } from '@/components/content'
+import { ButtonLink, NEW_TAB } from '@/components/content'
 import type { Appearance, Talk } from '@/content/schema'
 import { t } from '@/i18n/t'
 import { type ResourcePick, pickTalkResources } from './pick-talk-resources'
@@ -15,13 +15,13 @@ const PickLink = ({ kind, pick }: { kind: 'recording' | 'slides'; pick: Resource
         hrefLang={pick.language}
         lang="en"
         className={styles.link}
-        aria-label={t(
-          kind === 'recording' ? 'talks.aside.recordingAria' : 'talks.aside.slidesAria',
-          {
+        {...NEW_TAB}
+        aria-label={t('common.newTab', {
+          label: t(kind === 'recording' ? 'talks.aside.recordingAria' : 'talks.aside.slidesAria', {
             ...vars,
             languageName: t(`content.language.${pick.language}` as const),
-          }
-        )}
+          }),
+        })}
       >
         {t(kind === 'recording' ? 'talks.aside.recording' : 'talks.aside.slides', vars)}
       </a>

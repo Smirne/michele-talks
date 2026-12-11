@@ -1,5 +1,6 @@
 import { t } from '@/i18n/t'
 import type { Appearance } from './types'
+import { NEW_TAB } from './new-tab'
 import styles from './ResourceLink.module.css'
 
 type Resource = NonNullable<Appearance['resources']>[number]
@@ -14,10 +15,13 @@ export const ResourceLink = ({ resource }: { resource: Resource }) => {
       hrefLang={resource.language}
       lang="en"
       className={styles.link}
-      aria-label={t('content.resource.ariaLabel', {
-        type,
-        language,
-        languageName: t(`content.language.${resource.language}` as const),
+      {...NEW_TAB}
+      aria-label={t('common.newTab', {
+        label: t('content.resource.ariaLabel', {
+          type,
+          language,
+          languageName: t(`content.language.${resource.language}` as const),
+        }),
       })}
     >
       {t('content.resource.label', { type, language })}
