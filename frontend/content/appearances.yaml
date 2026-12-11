@@ -178,6 +178,10 @@
         src: media/cards/better-software-2026-2.webp,
         alt: 'Michele Giacobazzi on stage at Better Software 2026, next to his slide "Possibili approcci"',
       }
+    - {
+        src: media/cards/better-software-2026-3.webp,
+        alt: 'The room at Better Software 2026 during the talk, with the "Perché le CER?" chart on both screens',
+      }
   talk: clean-code-for-clean-energy
   sessionTitle: 'Clean Code, Clean Energy: costruire software sostenibile per la transizione energetica'
   eventUrl: 'https://www.bettersoftware.it/talk/clean-code-clean-energy-costruire-software-sostenibile-per-la-transizione-energetica/'
