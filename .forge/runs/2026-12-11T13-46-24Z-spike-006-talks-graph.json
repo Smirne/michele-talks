@@ -1,0 +1,26 @@
+{
+  "schema": "wellforge-run/v3",
+  "run_id": "2026-12-11T13-46-24Z-spike-006-talks-graph",
+  "command": "spike",
+  "feature": "006-talks-graph",
+  "rigor": "spike",
+  "rigor_recorded": "spike",
+  "terse": true,
+  "control_run_id": null,
+  "plugin_version": "2.66.0",
+  "started": "2026-12-11T13:46:24Z",
+  "finished": "2026-12-11T13:51:56Z",
+  "agents": [],
+  "gates": {
+    "lint": "pass (0 warnings)",
+    "typecheck": "pass",
+    "unit": "pass (252/252)",
+    "build": "pass",
+    "e2e": "pass (76/76, axe contrast + reflow at 375/1280)",
+    "secret_scan": "pass (gitleaks, no leaks)",
+    "critical_cve_audit": "tripped on pre-existing eslint>cross-spawn; fixed by lockfile bump to 7.1.2; now 1 low"
+  },
+  "result": "completed: recommend ship in v1 (stage record)",
+  "tokens": null,
+  "cost": null
+}

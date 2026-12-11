@@ -1,12 +1,12 @@
 import defaultContent from 'virtual:content'
 import { AppearanceRow, ButtonLink, LanguageBadge } from '@/components/content'
-import { GraphPlaceholder } from '@/components/graph-placeholder'
 import { PageHeader } from '@/components/layout'
 import { ProfilePhoto } from '@/components/profile-photo'
 import type { Content } from '@/content/schema'
 import { t } from '@/i18n/t'
 import { splitAppearances } from '@/lib/schedule'
 import styles from './HomePage.module.css'
+import { StageRecord } from './stage-record'
 
 const TEASER_COUNT = 3
 
@@ -101,7 +101,8 @@ export const HomeView = ({ now = new Date(), content = defaultContent }: Props) 
           </div>
         </section>
         <div className={styles.graph}>
-          <GraphPlaceholder />
+          {/* SPIKE: replaces GraphPlaceholder (spec 006); the placeholder component is kept until the decision. */}
+          <StageRecord talks={talks} appearances={appearances} now={now} />
         </div>
       </div>
     </>

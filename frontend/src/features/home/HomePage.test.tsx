@@ -157,10 +157,11 @@ describe('Home', () => {
     expect(screen.queryByRole('region', { name: /^(Next|Recently)$/ })).toBeNull()
   })
 
-  it('reserves a labelled region for the future graph', async () => {
+  it('shows the stage record in the graph slot, each dot named as text', async () => {
     await renderHome()
-    const region = screen.getByRole('region', { name: 'Reserved area for the future talks graph' })
-    expect(within(region).getByText('Talks graph goes here (future feature).')).toBeTruthy()
+    const region = screen.getByRole('region', { name: 'Stage record' })
+    expect(within(region).getByRole('link', { name: 'Flex your energy' })).toBeTruthy()
+    expect(within(region).getByText('Event u0, 20 Jun 2026, in English, upcoming')).toBeTruthy()
   })
 
   it('counts only offered talks', async () => {
@@ -181,7 +182,7 @@ describe('Home', () => {
       nextRegion(),
       at(screen.getByRole('heading', { name: 'Invite me to speak' })),
       at(screen.getByRole('heading', { name: 'Browse the talks' })),
-      screen.getByRole('region', { name: 'Reserved area for the future talks graph' }),
+      screen.getByRole('region', { name: 'Stage record' }),
     ]
     sections.forEach((el, i) => {
       const next = sections[i + 1]

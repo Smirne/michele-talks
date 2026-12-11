@@ -27,4 +27,17 @@ export const homeStrings = {
     body: 'Talks graph goes here (future feature).',
     region: 'Reserved area for the future talks graph',
   },
+  stage: {
+    title: 'Stage record',
+    summary:
+      '{total} appearances in {cities} cities since {firstYear}. One dot per appearance, by quarter; the talks given most come first.',
+    other: 'Other sessions',
+    count: '×{count}',
+    countLabel: '{count} appearances',
+    dot: '{event}, {date}, in {language}',
+    dotUpcoming: '{event}, {date}, in {language}, upcoming',
+    quarter: 'Q{n}',
+    earlier: 'Plus {count} earlier, back to {firstYear}.',
+    legend: { upcoming: 'Upcoming' },
+  },
 } as const
