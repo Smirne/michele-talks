@@ -166,6 +166,22 @@
   resources:
     - { type: slides, language: it, url: 'https://speakerdeck.com/smirne/clean-code-clean-energy' }
 
+- id: voxxed-days-ticino-2027
+  event: Voxxed Days Ticino 2027
+  date: 2027-02-19
+  city: Lugano
+  country: Switzerland
+  online: false
+  language: en
+
+- id: voxxed-days-zurich-2027
+  event: Voxxed Days Zurich 2027
+  date: 2027-03-09
+  city: Zurich
+  country: Switzerland
+  online: false
+  language: en
+
 - id: voxxed-days-ticino-2015
   event: Voxxed Days Ticino 2015
   date: 2015-04-18
