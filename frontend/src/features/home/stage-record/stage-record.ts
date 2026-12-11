@@ -56,8 +56,12 @@ export const buildStageStrip = (
   appearances: readonly Appearance[],
   now: Date
 ): StageStrip | null => {
-  if (appearances.length === 0) return null
-  const sorted = [...appearances].sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0))
+  // Talks only: a facilitated session (a working table) is on On stage, not in this record.
+  const talkAppearances = appearances.filter((a) => a.facilitation !== true)
+  if (talkAppearances.length === 0) return null
+  const sorted = [...talkAppearances].sort((x, y) =>
+    x.date < y.date ? -1 : x.date > y.date ? 1 : 0
+  )
   const endIndex = Math.max(
     now.getFullYear() * 12 + now.getMonth(),
     monthIndex(sorted[sorted.length - 1]?.date ?? '')

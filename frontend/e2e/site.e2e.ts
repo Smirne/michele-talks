@@ -49,13 +49,10 @@ test.describe('talk content update (002)', () => {
     await ready(page, '/talks/from-kubernetes-to-kilowatts')
     await expect(page.getByText(/Length and technical depth adapt to the event/)).toBeVisible()
     await expect(page.getByText('Beginner–Intermediate')).toBeVisible()
-    const also = page
-      .getByRole('heading', { name: 'Also given as' })
-      .locator('xpath=following-sibling::ul[1]')
     await expect(
-      also.getByText(
-        'Flex your Energy: Building a Cloud-Native Platform for Renewable Energy Communities'
-      )
+      page.getByRole('link', {
+        name: 'Flex your Energy: Building a Cloud-Native Platform for Renewable Energy Communities',
+      })
     ).toBeVisible()
   })
 

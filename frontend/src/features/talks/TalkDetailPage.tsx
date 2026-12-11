@@ -37,6 +37,7 @@ export const TalkDetailView = ({
     now
   )
   const italianOnly = talk.languages.every((l) => l === 'it')
+  const alsoGivenAs = talk.alsoGivenAs ?? []
   const groups = [
     { id: 'upcoming', title: t('talks.detail.upcoming'), rows: upcoming },
     { id: 'past', title: t('talks.detail.past'), rows: past },
@@ -99,17 +100,20 @@ export const TalkDetailView = ({
           </section>
         )}
 
-        {talk.alsoGivenAs !== undefined && talk.alsoGivenAs.length > 0 && (
-          <section className={styles.section}>
-            <h2 className={styles.sectionHeading}>{t('talks.detail.alsoGivenAs')}</h2>
+        {alsoGivenAs.length > 0 && (
+          // Collapsed: the talk's other official titles; rows below may repeat them, hence closed.
+          <details className={styles.section}>
+            <summary className={styles.summary}>
+              {t('talks.detail.alsoGivenAs', { count: alsoGivenAs.length })}
+            </summary>
             <ul className={styles.also}>
-              {talk.alsoGivenAs.map((a) => (
+              {alsoGivenAs.map((a) => (
                 <li key={`${a.language}-${a.title}`}>
                   <LanguageBadge language={a.language} /> <span lang={a.language}>{a.title}</span>
                 </li>
               ))}
             </ul>
-          </section>
+          </details>
         )}
 
         {groups.length === 0 ? (
