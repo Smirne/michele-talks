@@ -60,11 +60,11 @@ describe('loadContent', () => {
     const withCards = appearances.filter((a) => a.cards !== undefined)
     expect(withCards.map((a) => [a.id, a.cards?.length])).toEqual(
       expect.arrayContaining([
-        ['devfest-milano-2026', 2],
-        ['cloud-day-2026', 2],
+        ['devfest-milano-2026', 4],
+        ['cloud-day-2026', 3],
         ['coffeetech', 1],
         ['crafted-software', 1],
-        ['devoxx-belgium-2026', 1],
+        ['devoxx-belgium-2026', 2],
         ['wearedevelopers-world-congress-2026', 1],
         ['aeit-conference-2026', 1],
         ['voxxed-days-ticino-2015', 1],

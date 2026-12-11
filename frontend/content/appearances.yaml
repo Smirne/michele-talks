@@ -79,6 +79,17 @@
             licenceUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
           },
       }
+    - {
+        src: media/cards/devoxx-belgium-2026-2.webp,
+        alt: 'Michele Giacobazzi on the Devoxx Belgium 2026 stage at the Robot Games',
+        credit:
+          {
+            by: Devoxx Belgium (BeJUG),
+            url: 'https://www.flickr.com/photos/bejug/55580633743/',
+            licence: CC BY-NC-ND 4.0,
+            licenceUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+          },
+      }
   talk: agents-built-the-graphics
   sessionTitle: Devoxx After Dark
   note: 4-minute live demo of Devoxx After Dark, winner of the Robot Games.
@@ -96,6 +107,14 @@
   cards:
     - { src: media/cards/devfest-milano-2026-1.webp }
     - { src: media/cards/devfest-milano-2026-2.webp }
+    - {
+        src: media/cards/devfest-milano-2026-3.webp,
+        alt: 'Michele Giacobazzi presenting at DevFest Milano 2026, his slide on the screen behind him',
+      }
+    - {
+        src: media/cards/devfest-milano-2026-4.webp,
+        alt: 'Michele Giacobazzi speaking at DevFest Milano 2026, microphone in hand',
+      }
   talk: before-delegating-to-agents
   eventUrl: 'https://2026.devfestmilano.it/it/agenda/'
   resources:
@@ -158,6 +177,10 @@
   cards:
     - { src: media/cards/cloud-day-2026-1.webp }
     - { src: media/cards/cloud-day-2026-2.webp }
+    - {
+        src: media/cards/cloud-day-2026-3.webp,
+        alt: 'Michele Giacobazzi and his co-speaker on the Cloud Day 2026 stage, under the talk title',
+      }
   talk: from-kubernetes-to-kilowatts
   sessionTitle: 'Da Kubernetes al kilowatt: architettura cloud-native per le CER'
   note: Recorded; the video will be published on Improove Play.
