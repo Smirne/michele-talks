@@ -67,9 +67,12 @@ describe('loadContent', () => {
         ['devoxx-belgium-2026', 1],
         ['wearedevelopers-world-congress-2026', 1],
         ['aeit-conference-2026', 1],
+        ['voxxed-days-ticino-2015', 1],
+        ['voxxed-days-ticino-2027', 1],
+        ['voxxed-days-zurich-2027', 1],
       ])
     )
-    expect(withCards).toHaveLength(13)
+    expect(withCards).toHaveLength(16)
   })
 
   it('fails when a content file is missing', () => {
