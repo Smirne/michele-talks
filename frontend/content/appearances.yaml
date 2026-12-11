@@ -29,6 +29,11 @@
   talk: from-kubernetes-to-kilowatts
   sessionTitle: 'Flex your Energy: Building a Cloud-Native Platform for Renewable Energy Communities'
   note: Video selection for the virtual stage, not a live slot. The recording needs a WeAreDevelopers login.
+  cards:
+    - {
+        src: media/cards/wearedevelopers-world-congress-2026-1.webp,
+        alt: 'Michele Giacobazzi on camera beside his slide on distribution challenges and peak demand',
+      }
   resources:
     - {
         type: slides,
