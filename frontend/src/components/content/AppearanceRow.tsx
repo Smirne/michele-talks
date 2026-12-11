@@ -33,22 +33,15 @@ export const AppearanceRow = ({ appearance: a, talkTitle }: Props) => {
       </time>
       <div className={styles.main}>
         <p className={styles.event}>{a.event}</p>
-        {a.talk !== undefined && (
+        {/* The title used at that event links to the catalogue talk it was a version of. */}
+        {a.talk !== undefined ? (
           <p className={styles.talk}>
             <Link to="/talks/$slug" params={{ slug: a.talk }} className={styles.link}>
-              {talkTitle ?? a.sessionTitle ?? a.event}
+              {a.sessionTitle ?? talkTitle ?? a.event}
             </Link>
           </p>
-        )}
-        {a.sessionTitle !== undefined && (
-          <p className={styles.session}>
-            {a.talk !== undefined && (
-              <span className={styles.label} lang="en">
-                {t('content.appearance.presentedAs')}{' '}
-              </span>
-            )}
-            {a.sessionTitle}
-          </p>
+        ) : (
+          a.sessionTitle !== undefined && <p className={styles.session}>{a.sessionTitle}</p>
         )}
         {a.coHosts !== undefined && (
           <p className={styles.session} lang="en">

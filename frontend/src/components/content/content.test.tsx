@@ -132,7 +132,7 @@ describe('AppearanceRow', () => {
     expect(within(row).getByText('EN')).toBeTruthy()
   })
 
-  it('links to the catalogue talk and shows the session title next to it', async () => {
+  it('shows the title used at the event, linking to the catalogue talk', async () => {
     await renderWithRouter(
       inList(
         <AppearanceRow
@@ -141,9 +141,9 @@ describe('AppearanceRow', () => {
         />
       )
     )
-    const link = screen.getByRole('link', { name: 'Flex your energy' })
+    const link = screen.getByRole('link', { name: 'Scaling smart energy' })
     expect(link.getAttribute('href')).toBe('/talks/flex-your-energy')
-    expect(screen.getByText(/Scaling smart energy/)).toBeTruthy()
+    expect(screen.queryByText('Flex your energy')).toBeNull()
   })
 
   it('shows the session title as plain text when there is no catalogue talk', async () => {

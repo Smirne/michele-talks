@@ -26,7 +26,6 @@ export const contentStrings = {
   appearance: {
     online: 'Online',
     place: '{city}, {country}',
-    presentedAs: 'Presented as',
     eventPage: 'Event page',
   },
   card: {

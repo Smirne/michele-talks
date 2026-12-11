@@ -46,10 +46,6 @@
   color: var(--muted);
 }
 
-.label {
-  font-family: var(--font-mono);
-  font-size: 13px;
-}
 
 .links {
   display: flex;
