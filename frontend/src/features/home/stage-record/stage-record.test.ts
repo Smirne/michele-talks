@@ -75,6 +75,9 @@ describe('buildStageStrip', () => {
       now
     )
     expect(r?.top).toEqual({ slug: 'b', title: 'Title b', count: 2 })
+    const talkOf = (id: string) => r?.dots.find((d) => d.id === id)?.talk
+    expect(talkOf('b1')).toEqual({ slug: 'b', title: 'Title b' })
+    expect(talkOf('h1')).toBeNull()
   })
 
   it('counts distinct cities, online not a city', () => {

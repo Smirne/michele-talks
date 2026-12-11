@@ -50,6 +50,12 @@ in Q4 2026.
 2. **Stage strip** (built): one strip of the last two years, one small dot per appearance
    stacked by month, plus one summary sentence naming the most given talk. **305px tall at
    1280, 323px at 375**, about the height of the other Home stickers.
+3. **Placement + links** (owner review: "strip fits, maybe on the right after the invite";
+   "keep the tooltip / link to the talk"). On desktop the strip sits under "Invite me to
+   speak" in the right column, and the two stay in view together (sticky). On mobile it
+   follows the invite, before "Browse the talks". Every dot of a catalogue talk links to
+   that talk's page. Every dot shows an ink sticker tooltip (talk title, event · date) on
+   hover **and** on keyboard focus.
 
 ### Directions considered (desk-checked against the real content)
 
@@ -71,15 +77,18 @@ in Q4 2026.
 - Accessibility: a `section` labelled by its heading; the dots are a labelled list
   ("Appearances in 2025 and 2026, one dot each, by month"), each dot carrying "Event,
   date, in Language[, upcoming]" as visually hidden text (and `title` for mouse users);
-  years and legend are `aria-hidden` because each dot says the same in words.
+  years and legend are `aria-hidden` because each dot says the same in words. A dot of a
+  catalogue talk is a link named "Talk: event, date, in Language"; the visual tooltip is
+  `aria-hidden` (it repeats the link name).
 - Dots are 10px in a narrow card and 14px at ≥560px of card width (container query). No
   horizontal scroll at 375px or 1280px (checked).
-- Screenshots: [375px](stage-record-375.png), [1280px](stage-record-1280.png).
+- Screenshots (tooltip open): [375px](stage-record-375.png),
+  [1280px](stage-record-1280.png); placement: [Home at 1280px](home-1280.png).
 
 ### Cost
 
-- **No new dependency.** Bundle vs the base commit: Home chunk JS 1.21 → 2.38 kB gzip,
-  Home CSS 0.97 → 1.29 kB gzip, main chunk +0.2 kB gzip (the strings). About +1.7 kB gzip
+- **No new dependency.** Bundle vs the base commit: Home chunk JS 1.21 → 2.66 kB gzip,
+  Home CSS 0.97 → 1.55 kB gzip, main chunk +0.2 kB gzip (the strings). About +2.2 kB gzip
   in all.
 
 ### Gates (advisory) and security floor
@@ -101,6 +110,12 @@ in Q4 2026.
   unused; delete on promotion. Rename the `stage-record` folder/component to match "strip".
 - The window is fixed at two calendar years; appearances before it are only counted in the
   summary.
+- Dot links are 10–14px (a 5px invisible pad helps pointers): below WCAG 2.5.8's 24px
+  target size. The axe sweep only checks contrast, so it does not catch this. Fix on
+  promotion, e.g. bigger dots on touch or a "jump to On stage" link per month.
+- The tooltip covers the dots stacked above the one you hover (Oct 2026 has 5).
+- Mobile order changed: the graph now comes before "Browse the talks" (DOM order = visual
+  order). Swap back if the talks link should come first on mobile.
 - At 375px the 10px dashed "upcoming" outline is hard to tell from a solid one; check it
   once an upcoming appearance exists.
 - No Italian strings (site is English-only).

@@ -99,6 +99,70 @@
   white-space: nowrap;
 }
 
+/* A grid cell holding one dot and its tooltip. */
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.dotLink {
+  position: relative;
+}
+
+/* A bigger pointer target than the dot itself. */
+.dotLink::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+
+.dotLink:hover {
+  transform: scale(1.25);
+}
+
+/* Tooltip: an ink sticker above the dot, on hover and on keyboard focus. */
+.tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 2;
+  display: none;
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--mint);
+  box-shadow: 3px 3px 0 var(--pink);
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: left;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tipStart {
+  left: 0;
+  transform: none;
+}
+
+.tipEnd {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.tipTalk {
+  display: block;
+  color: var(--white);
+}
+
+.cell:hover .tip,
+.cell:focus-within .tip {
+  display: block;
+}
+
 .srOnly {
   position: absolute;
   width: 1px;

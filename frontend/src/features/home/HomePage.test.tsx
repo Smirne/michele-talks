@@ -161,7 +161,11 @@ describe('Home', () => {
     await renderHome()
     const region = screen.getByRole('region', { name: 'Stage record' })
     expect(within(region).getByRole('link', { name: 'Flex your energy' })).toBeTruthy()
-    expect(within(region).getByText('Event u0, 20 Jun 2026, in English, upcoming')).toBeTruthy()
+    const dot = within(region).getByRole('link', {
+      name: 'Flex your energy: Event u0, 20 Jun 2026, in English, upcoming',
+    })
+    expect(dot.getAttribute('href')).toBe('/talks/flex-your-energy')
+    expect(within(region).getByText('Event p1, 10 Jan 2026, in English')).toBeTruthy()
   })
 
   it('counts only offered talks', async () => {
@@ -174,15 +178,15 @@ describe('Home', () => {
     expect(screen.getByText(/1 talks/)).toBeTruthy()
   })
 
-  it('orders the content intro, upcoming, invite, browse link, graph', async () => {
+  it('orders the content intro, upcoming, invite, graph, browse link', async () => {
     await renderHome()
     const at = (el: HTMLElement) => el.closest('section') as HTMLElement
     const sections = [
       at(screen.getByRole('heading', { name: 'Ada Lovelace' })),
       nextRegion(),
       at(screen.getByRole('heading', { name: 'Invite me to speak' })),
-      at(screen.getByRole('heading', { name: 'Browse the talks' })),
       screen.getByRole('region', { name: 'Stage record' }),
+      at(screen.getByRole('heading', { name: 'Browse the talks' })),
     ]
     sections.forEach((el, i) => {
       const next = sections[i + 1]

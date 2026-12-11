@@ -10,6 +10,8 @@ export type StripDot = {
   date: string
   language: Appearance['language']
   upcoming: boolean
+  /** The published catalogue talk given, if any (hidden talks are not linked). */
+  talk: { slug: string; title: string } | null
   /** 0-based month column inside the window. */
   column: number
   /** 0-based height in the column's stack (same month, by date), from the bottom. */
@@ -45,6 +47,11 @@ export const buildStageStrip = (
   const lastYear = Math.max(now.getFullYear(), yearOf(sorted[sorted.length - 1]?.date ?? ''))
   const startYear = lastYear - MONTHS_SHOWN / 12 + 1
 
+  const shown = new Map(talks.filter((t) => !t.hidden).map((t) => [t.slug, t.title]))
+  const talkOf = (slug: string | undefined) => {
+    const title = slug === undefined ? undefined : shown.get(slug)
+    return slug === undefined || title === undefined ? null : { slug, title }
+  }
   const perColumn = new Map<number, number>()
   const dots: StripDot[] = sorted
     .filter((a) => yearOf(a.date) >= startYear)
@@ -58,12 +65,12 @@ export const buildStageStrip = (
         date: a.date,
         language: a.language,
         upcoming: isUpcoming(a.date, now),
+        talk: talkOf(a.talk),
         column,
         stack,
       }
     })
 
-  const shown = new Map(talks.filter((t) => !t.hidden).map((t) => [t.slug, t.title]))
   const counts = new Map<string, { count: number; latest: string }>()
   for (const a of sorted) {
     if (a.talk === undefined || !shown.has(a.talk)) continue

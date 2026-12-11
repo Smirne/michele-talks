@@ -1,14 +1,14 @@
-/* Home: a sticker collage. Left column: intro, upcoming, browse link, graph; right column:
-   the sticky invite. Below 861px one column: intro, upcoming, invite, browse link, graph. */
+/* Home: a sticker collage. Left column: intro, upcoming, browse link; right column: the
+   invite and the talks graph, sticky together. Below 861px one column: intro, upcoming,
+   invite, graph, browse link. */
 .board {
   display: grid;
   grid-template-columns: 7fr 5fr;
   grid-template-areas:
-    'intro invite'
-    'next invite'
-    'talks invite'
-    'graph invite';
-  grid-template-rows: auto auto auto 1fr;
+    'intro side'
+    'next side'
+    'talks side';
+  grid-template-rows: auto auto 1fr;
   align-items: start;
   gap: var(--space-3);
 }
@@ -86,24 +86,32 @@
   color: var(--ink);
 }
 
+/* Right column: the invite, then the talks graph. */
+.side {
+  display: grid;
+  grid-area: side;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
 /* Invite me: the ink sticker, D at its corner. */
 .invite {
-  grid-area: invite;
   background: var(--ink);
   color: var(--mint);
   box-shadow: 5px 5px 0 var(--white);
 }
 
-/* The invite stays in view beside the left column while the page scrolls (desktop only). */
+/* The invite and the graph stay in view beside the left column while the page scrolls
+   (desktop only). */
 @media (min-width: 861px) {
-  .invite {
+  .side {
     position: sticky;
     top: var(--space-3);
   }
 }
 
 .graph {
-  grid-area: graph;
   min-width: 0;
 }
 
@@ -158,7 +166,7 @@
 @media (max-width: 860px) {
   .board {
     grid-template-columns: 1fr;
-    grid-template-areas: 'intro' 'next' 'invite' 'talks' 'graph';
+    grid-template-areas: 'intro' 'next' 'side' 'talks';
     grid-template-rows: none;
   }
 

@@ -17,19 +17,48 @@ const dotClass = (language: Appearance['language'], upcoming: boolean) =>
     .filter(Boolean)
     .join(' ')
 
+/** Tooltip side: open to the right near the left edge, to the left near the right edge. */
+const tipSide = (column: number) =>
+  column < MONTHS_SHOWN / 4
+    ? styles.tipStart
+    : column >= (MONTHS_SHOWN * 3) / 4
+      ? styles.tipEnd
+      : ''
+
 const Dot = ({ dot, height }: { dot: StripDot; height: number }) => {
-  const label = t(dot.upcoming ? 'home.stage.dotUpcoming' : 'home.stage.dot', {
+  const details = t(dot.upcoming ? 'home.stage.dotUpcoming' : 'home.stage.dot', {
     event: dot.event,
     date: formatDate(dot.date),
     language: t(`content.language.${dot.language}`),
   })
-  return (
-    <li
-      className={dotClass(dot.language, dot.upcoming)}
-      style={{ gridColumn: dot.column + 1, gridRow: height - dot.stack }}
-      title={label}
+  const label =
+    dot.talk === null ? details : t('home.stage.dotTalk', { talk: dot.talk.title, details })
+  const tip = (
+    <span
+      className={[styles.tip, tipSide(dot.column)].filter(Boolean).join(' ')}
+      aria-hidden="true"
     >
-      <span className={styles.srOnly}>{label}</span>
+      {dot.talk !== null && <strong className={styles.tipTalk}>{dot.talk.title}</strong>}
+      {t('home.stage.tip', { event: dot.event, date: formatDate(dot.date) })}
+    </span>
+  )
+  return (
+    <li className={styles.cell} style={{ gridColumn: dot.column + 1, gridRow: height - dot.stack }}>
+      {dot.talk === null ? (
+        <span className={dotClass(dot.language, dot.upcoming)}>
+          <span className={styles.srOnly}>{label}</span>
+        </span>
+      ) : (
+        // SPIKE: 10–14px link targets are below WCAG 2.5.8's 24px; the ::after pad helps pointers.
+        <Link
+          to="/talks/$slug"
+          params={{ slug: dot.talk.slug }}
+          className={[dotClass(dot.language, dot.upcoming), styles.dotLink].join(' ')}
+        >
+          <span className={styles.srOnly}>{label}</span>
+        </Link>
+      )}
+      {tip}
     </li>
   )
 }
