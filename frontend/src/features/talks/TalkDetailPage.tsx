@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import {
   AppearanceRow,
   LanguageBadge,
+  NEW_TAB,
   TopicTags,
   formatCoHosts,
   formatDuration,
@@ -84,7 +85,12 @@ export const TalkDetailView = ({
             <ul className={styles.also}>
               {talk.links.map((l) => (
                 <li key={l.url}>
-                  <a href={l.url} rel="noopener" className={styles.link}>
+                  <a
+                    href={l.url}
+                    className={styles.link}
+                    {...NEW_TAB}
+                    aria-label={t('common.newTab', { label: l.label })}
+                  >
                     {l.label}
                   </a>
                 </li>

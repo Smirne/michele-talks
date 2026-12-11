@@ -9,6 +9,8 @@
   country: Italy
   online: false
   language: it
+  cards:
+    - { src: media/cards/jug-milano-2026-1.webp }
   talk: from-kubernetes-to-kilowatts
   sessionTitle: 'Scaling smart energy: building a cloud-native platform for renewable communities'
   resources:
@@ -27,6 +29,11 @@
   talk: from-kubernetes-to-kilowatts
   sessionTitle: 'Flex your Energy: Building a Cloud-Native Platform for Renewable Energy Communities'
   note: Video selection for the virtual stage, not a live slot. The recording needs a WeAreDevelopers login.
+  cards:
+    - {
+        src: media/cards/wearedevelopers-world-congress-2026-1.webp,
+        alt: 'Michele Giacobazzi on camera beside his slide on distribution challenges and peak demand',
+      }
   resources:
     - {
         type: slides,
@@ -47,6 +54,11 @@
   online: false
   language: it
   note: 'Invited talk: an introduction to SPARklE and DANTE.'
+  cards:
+    - {
+        src: media/cards/aeit-conference-2026-1.webp,
+        alt: 'AEIT Conference 2026 cover: Rome landmarks above the organiser and IEEE sponsor logos',
+      }
 
 - id: devoxx-belgium-2026
   event: 'Devoxx Belgium 2026: Robot Games finalists session'
@@ -55,6 +67,18 @@
   country: Belgium
   online: false
   language: en
+  cards:
+    - {
+        src: media/cards/devoxx-belgium-2026-1.webp,
+        alt: 'Michele Giacobazzi with the other Robot Games finalists on the Devoxx Belgium 2026 stage',
+        credit:
+          {
+            by: Devoxx Belgium (BeJUG),
+            url: 'https://www.flickr.com/photos/bejug/55580685219/',
+            licence: CC BY-NC-ND 4.0,
+            licenceUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
+          },
+      }
   talk: agents-built-the-graphics
   sessionTitle: Devoxx After Dark
   note: 4-minute live demo of Devoxx After Dark, winner of the Robot Games.
@@ -69,6 +93,9 @@
   country: Italy
   online: false
   language: en
+  cards:
+    - { src: media/cards/devfest-milano-2026-1.webp }
+    - { src: media/cards/devfest-milano-2026-2.webp }
   talk: before-delegating-to-agents
   eventUrl: 'https://2026.devfestmilano.it/it/agenda/'
   resources:
@@ -85,6 +112,9 @@
   country: Italy
   online: false
   language: it
+  cards:
+    - { src: media/cards/containerday-2026-1.webp }
+    - { src: media/cards/containerday-2026-2.webp }
   talk: from-kubernetes-to-kilowatts
   sessionTitle: 'Da Kubernetes al Kilowatt: GitOps e PostgreSQL RLS per le Comunità Energetiche Rinnovabili'
   eventUrl: 'https://www.containerday.it/talk/da-kubernetes-al-kilowatt-gitops-e-postgresql-rls-per-le-comunita-energetiche-rinnovabili/'
@@ -98,6 +128,10 @@
   country: Italy
   online: false
   language: it
+  cards:
+    - { src: media/cards/green-software-italia-sustainability-month-2026-1.webp }
+    - { src: media/cards/green-software-italia-sustainability-month-2026-2.webp }
+    - { src: media/cards/green-software-italia-sustainability-month-2026-3.webp }
   talk: from-kubernetes-to-kilowatts
   sessionTitle: "SPARklE – Gestione intelligente dell'energia"
 
@@ -108,6 +142,8 @@
   country: Italy
   online: false
   language: it
+  cards:
+    - { src: media/cards/codemotion-tech-lead-summit-2026-1.webp }
   note: Facilitator of a working table.
   eventUrl: 'https://conferences.codemotion.com/milan/tech-lead-summit/'
 
@@ -118,7 +154,11 @@
   country: Italy
   online: false
   language: it
+  cards:
+    - { src: media/cards/cloud-day-2026-1.webp }
+    - { src: media/cards/cloud-day-2026-2.webp }
   talk: from-kubernetes-to-kilowatts
+  sessionTitle: 'Da Kubernetes al kilowatt: architettura cloud-native per le CER'
   note: Recorded; the video will be published on Improove Play.
   eventUrl: 'https://sessionize.com/cloud-day-2026/'
   resources:
@@ -131,7 +171,29 @@
   country: Italy
   online: false
   language: it
+  cards:
+    - { src: media/cards/better-software-2026-1.webp }
   talk: clean-code-for-clean-energy
+  sessionTitle: 'Clean Code, Clean Energy: costruire software sostenibile per la transizione energetica'
+  eventUrl: 'https://www.bettersoftware.it/talk/clean-code-clean-energy-costruire-software-sostenibile-per-la-transizione-energetica/'
+  resources:
+    - { type: slides, language: it, url: 'https://speakerdeck.com/smirne/clean-code-clean-energy' }
+
+- id: voxxed-days-ticino-2027
+  event: Voxxed Days Ticino 2027
+  date: 2027-02-19
+  city: Lugano
+  country: Switzerland
+  online: false
+  language: en
+
+- id: voxxed-days-zurich-2027
+  event: Voxxed Days Zurich 2027
+  date: 2027-03-09
+  city: Zurich
+  country: Switzerland
+  online: false
+  language: en
 
 - id: voxxed-days-ticino-2015
   event: Voxxed Days Ticino 2015
@@ -156,7 +218,35 @@
   country: Switzerland
   online: false
   language: it
+  cards:
+    - { src: media/cards/voxxed-days-ticino-2025-workshop-day-1.webp }
   talk: lego4scrum
   coHosts: [Matteo Codogno]
   note: Full-day workshop.
   eventUrl: 'https://sessionize.com/s/matteocodogno/lego4scrum/141346'
+
+- id: coffeetech
+  event: Coffeetech
+  date: 2025-11-14
+  city: Genova
+  country: Italy
+  online: false
+  language: it
+  cards:
+    - { src: media/cards/coffeetech-1.webp }
+  sessionTitle: 'Filiere energetiche rinnovabili: il progetto SPARklE per le Comunità di Energia Aggregate'
+  coHosts: [Roberto Catanzariti]
+  note: A domain talk on renewable energy communities and flexibility, with little technical content.
+
+- id: crafted-software
+  event: 'Crafted Software meetup — TCP Night: Lightning talks'
+  date: 2025-11-27
+  city: Milan
+  country: Italy
+  online: false
+  language: it
+  cards:
+    - { src: media/cards/crafted-software-1.webp }
+  talk: from-kubernetes-to-kilowatts
+  sessionTitle: 'SPARklE – Gestione intelligente dell''energia'
+  note: A very early, lightning-talk version of this talk.

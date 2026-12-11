@@ -34,8 +34,12 @@ export const profileSchema = z.object({
   photoDownload: nonEmpty,
   bioShort: nonEmpty,
   bios: z.object({ en: bioVersions, it: bioVersions }),
+  /** Phrases of the English extended bio that Profile highlights. Copy bio stays plain. */
+  bioHighlights: z.array(nonEmpty).optional(),
   topics: z.array(nonEmpty).min(1, 'needs at least one topic'),
   email: z.email('must be a valid email address'),
+  /** A booking page where organisers pick a time for a call (Contact). */
+  bookingUrl: httpUrl.optional(),
   profiles: z.array(z.object({ label: nonEmpty, url: httpUrl })),
 })
 
@@ -45,6 +49,15 @@ const levelOrder = ['beginner', 'intermediate', 'advanced'] as const
 const positiveInt = z.number().int().positive()
 
 const coHosts = z.array(nonEmpty).min(1, 'needs at least one name')
+
+/** Who took a photo, and under which licence when it is not the owner's own. */
+export const creditSchema = z.object({
+  by: nonEmpty,
+  url: httpUrl.optional(),
+  licence: nonEmpty.optional(),
+  licenceUrl: httpUrl.optional(),
+})
+export type Credit = z.infer<typeof creditSchema>
 
 export const talkSchema = z.object({
   slug: kebab,
@@ -94,6 +107,11 @@ export const appearanceSchema = z
     note: nonEmpty.optional(),
     coHosts: coHosts.optional(),
     eventUrl: httpUrl.optional(),
+    /** Social cards of the event; `src` is relative to the content folder, like `profile.photo`. */
+    cards: z
+      .array(z.object({ src: nonEmpty, alt: nonEmpty.optional(), credit: creditSchema.optional() }))
+      .min(1)
+      .optional(),
     resources: z
       .array(z.object({ type: z.enum(['slides', 'video'], 'unknown type'), url: httpUrl, language }))
       .optional(),
@@ -111,7 +129,14 @@ export const appearanceSchema = z
 /** The profile as written in `profile.yaml`. */
 export type RawProfile = z.infer<typeof profileSchema>
 export type Talk = z.infer<typeof talkSchema>
-export type Appearance = z.infer<typeof appearanceSchema>
+/** An appearance as written in `appearances.yaml`: card `src` is still a path. */
+export type RawAppearance = z.infer<typeof appearanceSchema>
+
+/** A social card as the app sees it: `url` is the fingerprinted asset. */
+export type Card = { url: string; alt?: string | undefined; credit?: Credit | undefined }
+
+/** An appearance as the app sees it: `cards` carry resolved urls. */
+export type Appearance = Omit<RawAppearance, 'cards'> & { cards?: Card[] }
 
 export type PhotoDownload = { url: string; format: 'JPG'; width: number; height: number }
 
@@ -122,7 +147,7 @@ export type Profile = Omit<RawProfile, 'photoDownload'> & { photoDownload: Photo
 export type ValidContent = {
   profile: RawProfile
   talks: Talk[]
-  appearances: Appearance[]
+  appearances: RawAppearance[]
 }
 
 /** Published content: `profile.photoDownload` is the resolved download (url, format, pixel size). */

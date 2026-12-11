@@ -28,6 +28,16 @@ const profile: Profile = {
 }
 
 describe('Profile', () => {
+  it('highlights the bio phrases named in the content, keeping the text whole', async () => {
+    await renderWithRouter(
+      <ProfileView profile={{ ...profile, bioHighlights: ['Second', 'Third paragraph'] }} />
+    )
+    const marks = [...document.querySelectorAll('mark')].map((m) => m.textContent)
+    expect(marks).toEqual(['Second', 'Third paragraph'])
+    const texts = [...document.querySelectorAll('p')].map((p) => p.textContent)
+    expect(texts).toContain('Second paragraph.')
+  })
+
   it('shows the name as the h1', async () => {
     await renderWithRouter(<ProfileView profile={profile} />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Ada Lovelace')
@@ -179,11 +189,9 @@ describe('Profile', () => {
       expect(link.hasAttribute('aria-label')).toBe(false)
     })
 
-    it('shows D with its alt text in the band', async () => {
+    it('shows no mascot in the band', async () => {
       await renderWithRouter(<ProfileView profile={profile} />)
-      expect(
-        within(band()).getByRole('img', { name: 'D, the WellD mascot, with a documents icon' })
-      ).toBeTruthy()
+      expect(within(band()).queryByRole('img', { name: /mascot/ })).toBeNull()
     })
   })
 })

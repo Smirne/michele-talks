@@ -4,7 +4,6 @@
   gap: var(--space-6);
   align-items: start;
   padding-top: var(--space-3);
-  border-top: 4px solid var(--ink);
 }
 
 .text {
@@ -50,4 +49,14 @@
   .photo {
     max-width: 280px;
   }
+}
+
+/* Highlighted phrases in the bio: a pink marker stroke, wrapping cleanly across lines. */
+.mark {
+  background: var(--pink);
+  color: var(--ink);
+  padding: 0 0.2em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }

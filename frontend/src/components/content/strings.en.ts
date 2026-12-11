@@ -26,8 +26,15 @@ export const contentStrings = {
   appearance: {
     online: 'Online',
     place: '{city}, {country}',
-    presentedAs: 'Presented as',
     eventPage: 'Event page',
+  },
+  card: {
+    alt: 'Social card for {event}',
+    dialog: 'Pictures from {event}',
+    close: 'Close',
+    previous: 'Previous picture',
+    next: 'Next picture',
+    position: '{n} of {total}',
   },
   resource: {
     slides: 'Slides',
