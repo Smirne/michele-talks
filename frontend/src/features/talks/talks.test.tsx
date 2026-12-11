@@ -103,7 +103,7 @@ describe('TalkDetailView', () => {
     expect(screen.getByRole('link', { name: 'All talks' }).getAttribute('href')).toBe('/talks')
   })
 
-  it('shows "Also given as" with each title and its language badge, absent when none', async () => {
+  it('shows "Also given as" collapsed, with each title and its language badge, absent when none', async () => {
     const { unmount } = await renderWithRouter(
       <TalkDetailView
         talk={{
@@ -117,8 +117,9 @@ describe('TalkDetailView', () => {
         appearances={[]}
       />
     )
-    const heading = screen.getByRole('heading', { name: 'Also given as' })
-    const list = heading.nextElementSibling as HTMLElement
+    const summary = screen.getByText('Also given as (2)')
+    expect(summary.closest('details')?.open).toBe(false)
+    const list = summary.nextElementSibling as HTMLElement
     const items = within(list).getAllByRole('listitem')
     expect(items.map((li) => li.textContent)).toEqual([
       expect.stringContaining('Un altro titolo'),
@@ -130,6 +131,30 @@ describe('TalkDetailView', () => {
     unmount()
     await renderWithRouter(<TalkDetailView talk={talk} now={NOW} appearances={[]} />)
     expect(screen.queryByText('Also given as')).toBeNull()
+  })
+
+  it('leaves out of "Also given as" a title an appearance row already shows', async () => {
+    await renderWithRouter(
+      <TalkDetailView
+        talk={{ ...talk, alsoGivenAs: [{ title: 'Titolo usato', language: 'it' }] }}
+        now={NOW}
+        appearances={[
+          {
+            id: 'conf',
+            event: 'Conf',
+            date: '2026-01-10',
+            city: 'Milan',
+            country: 'Italy',
+            online: false,
+            language: 'it',
+            talk: talk.slug,
+            sessionTitle: 'Titolo usato',
+          },
+        ]}
+      />
+    )
+    expect(screen.queryByText(/Also given as/)).toBeNull()
+    expect(screen.getByRole('link', { name: 'Titolo usato' })).toBeTruthy()
   })
 
   it('shows only the groups that have entries, and a message when there are none', async () => {

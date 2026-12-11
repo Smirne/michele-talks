@@ -144,6 +144,7 @@
   language: it
   cards:
     - { src: media/cards/codemotion-tech-lead-summit-2026-1.webp }
+  facilitation: true
   note: Facilitator of a working table.
   eventUrl: 'https://conferences.codemotion.com/milan/tech-lead-summit/'
 

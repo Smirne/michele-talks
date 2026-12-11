@@ -49,7 +49,11 @@
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
-  text-align: center;
+}
+
+/* Year labels sit just right of the guide where their year starts. */
+.years > span {
+  padding-left: 6px;
 }
 
 .dot {

@@ -120,4 +120,15 @@ describe('buildStageStrip', () => {
     expect(r?.cities).toEqual(['Milan', 'Rome'])
     expect(r?.top).toBeNull()
   })
+
+  it('leaves facilitated sessions out of the strip and the totals', () => {
+    const r = buildStageStrip(
+      [],
+      [at('talk', '2026-01-10'), at('table', '2026-02-10', { facilitation: true, city: 'Rome' })],
+      now
+    )
+    expect(r?.dots.map((d) => d.id)).toEqual(['talk'])
+    expect(r?.total).toBe(1)
+    expect(r?.cities).toEqual(['Milan'])
+  })
 })

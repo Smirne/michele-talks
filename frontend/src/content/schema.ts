@@ -104,6 +104,9 @@ export const appearanceSchema = z
     language,
     talk: kebab.optional(),
     sessionTitle: nonEmpty.optional(),
+    /** A facilitated session (a working table), not a talk: On stage lists it, the Home stage
+     * record does not count it. */
+    facilitation: z.boolean().optional(),
     note: nonEmpty.optional(),
     coHosts: coHosts.optional(),
     eventUrl: httpUrl.optional(),
