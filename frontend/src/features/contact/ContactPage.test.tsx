@@ -71,4 +71,17 @@ describe('Contact header', () => {
     await renderWithRouter(<ContactView profile={profile} />)
     expect(screen.getAllByRole('img', { name: /Codemotion Tech Lead Summit 2026/ })).toHaveLength(1)
   })
+
+  it('offers a call booking link that opens in a new tab, when the profile has one', async () => {
+    await renderWithRouter(
+      <ContactView profile={{ ...profile, bookingUrl: 'https://cal.example/book' }} />
+    )
+    const region = screen.getByRole('region', { name: 'Book a call' })
+    const link = within(region).getByRole('link', {
+      name: 'Schedule a call with me (opens in a new tab)',
+    })
+    expect(link.getAttribute('href')).toBe('https://cal.example/book')
+    expect(link.getAttribute('target')).toBe('_blank')
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+  })
 })

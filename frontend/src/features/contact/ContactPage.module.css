@@ -51,3 +51,8 @@
 .contacts a {
   color: var(--ink);
 }
+
+.callText {
+  max-width: 60ch;
+  margin: 0;
+}

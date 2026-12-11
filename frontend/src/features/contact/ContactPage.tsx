@@ -1,4 +1,5 @@
 import defaultContent from 'virtual:content'
+import { ButtonLink } from '@/components/content'
 import { PageHeader } from '@/components/layout'
 import { STAGE_PHOTOS, StagePhoto } from '@/components/stage-photo'
 import type { Profile } from '@/content/schema'
@@ -21,6 +22,23 @@ export const ContactView = ({ profile }: { profile: Profile }) => (
           {profile.email}
         </a>
       </section>
+      {profile.bookingUrl !== undefined && (
+        <section className={styles.row} aria-labelledby="contact-call">
+          <h2 id="contact-call" className={styles.heading}>
+            {t('contact.call')}
+          </h2>
+          <p className={styles.callText}>{t('contact.callText')}</p>
+          <div>
+            <ButtonLink
+              href={profile.bookingUrl}
+              newTab
+              ariaLabel={t('common.newTab', { label: t('contact.callButton') })}
+            >
+              {t('contact.callButton')}
+            </ButtonLink>
+          </div>
+        </section>
+      )}
       <section className={styles.row} aria-labelledby="contact-profiles">
         <h2 id="contact-profiles" className={styles.heading}>
           {t('contact.profiles')}

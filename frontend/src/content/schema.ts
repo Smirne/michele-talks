@@ -38,6 +38,8 @@ export const profileSchema = z.object({
   bioHighlights: z.array(nonEmpty).optional(),
   topics: z.array(nonEmpty).min(1, 'needs at least one topic'),
   email: z.email('must be a valid email address'),
+  /** A booking page where organisers pick a time for a call (Contact). */
+  bookingUrl: httpUrl.optional(),
   profiles: z.array(z.object({ label: nonEmpty, url: httpUrl })),
 })
 

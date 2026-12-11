@@ -41,6 +41,8 @@ topics:
   - 'Green software: reservation versus use, resource efficiency'
 
 email: michele.giacobazzi@welld.ch
+# Google Calendar booking page, shown on Contact.
+bookingUrl: 'https://calendar.app.google/1ensnDphw7LgaRBE7'
 
 profiles:
   - { label: LinkedIn, url: 'https://www.linkedin.com/in/michelegiacobazzi/' }
