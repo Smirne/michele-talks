@@ -19,35 +19,69 @@ jobs:
   # project — the default — had no secret scan in CI at all.
   linear-history:
     name: linear history (no merge commits)
-    uses: matteocodogno/wellforge/.github/workflows/linear-history.yml@gates-v12
+    uses: matteocodogno/wellforge/.github/workflows/linear-history.yml@gates-v23
 
   commits:
     name: commit messages (Conventional Commits)
-    uses: matteocodogno/wellforge/.github/workflows/commit-lint.yml@gates-v12
+    uses: matteocodogno/wellforge/.github/workflows/commit-lint.yml@gates-v23
     with:
       gates-repo: matteocodogno/wellforge
-      gates-ref: gates-v12
+      gates-ref: gates-v23
 
   security-floor:
     name: security floor (secrets)
-    uses: matteocodogno/wellforge/.github/workflows/security-floor.yml@gates-v12
+    uses: matteocodogno/wellforge/.github/workflows/security-floor.yml@gates-v23
     with:
       gates-repo: matteocodogno/wellforge
-      gates-ref: gates-v12
+      gates-ref: gates-v23
   backend:
     name: Backend quality
-    uses: matteocodogno/wellforge/.github/workflows/quality-node.yml@gates-v12
+    uses: matteocodogno/wellforge/.github/workflows/quality-node.yml@gates-v23
     with:
       gates-repo: matteocodogno/wellforge
-      gates-ref: gates-v12
+      gates-ref: gates-v23
       working-directory: backend
       rigor: mvp
 
   frontend:
     name: Frontend quality
-    uses: matteocodogno/wellforge/.github/workflows/quality-node.yml@gates-v12
+    uses: matteocodogno/wellforge/.github/workflows/quality-node.yml@gates-v23
     with:
       gates-repo: matteocodogno/wellforge
-      gates-ref: gates-v12
+      gates-ref: gates-v23
       working-directory: frontend
       rigor: mvp
+
+  # ── Since gates-v16: mutation testing and the UI-slop check ────────────────────────
+  # Rendered only when gates_ref is gates-v16 or later: an older tag does not contain these
+  # workflows, and calling one would fail CI. `/wellforge:upgrade` raises the pin.
+  #
+  # Mutation testing: at rigor production the score on the lines a PR added or modified
+  # must reach the central threshold; mvp is advisory. To lower the floor for this project
+  # while the tests catch up, add `mutation-score-baseline: <n>` under `with:` — raise-only.
+  backend-mutation:
+    name: backend mutation testing
+    uses: matteocodogno/wellforge/.github/workflows/quality-mutation.yml@gates-v23
+    with:
+      gates-repo: matteocodogno/wellforge
+      gates-ref: gates-v23
+      working-directory: backend
+      rigor: mvp
+
+  frontend-mutation:
+    name: frontend mutation testing
+    uses: matteocodogno/wellforge/.github/workflows/quality-mutation.yml@gates-v23
+    with:
+      gates-repo: matteocodogno/wellforge
+      gates-ref: gates-v23
+      working-directory: frontend
+      rigor: mvp
+
+  # Advisory at every tier: annotations on the PR, never a red build.
+  ui-slop:
+    name: UI slop check (advisory)
+    uses: matteocodogno/wellforge/.github/workflows/ui-slop.yml@gates-v23
+    with:
+      gates-repo: matteocodogno/wellforge
+      gates-ref: gates-v23
+      working-directory: frontend

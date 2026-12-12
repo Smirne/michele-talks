@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { titleSize, renderTalkImage } from './og-image'
-import { fillTemplate, outputFile } from './prerender'
+import { titleSize, renderTalkImage } from './og-image.ts'
+import { fillTemplate, outputFile } from './prerender.ts'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 

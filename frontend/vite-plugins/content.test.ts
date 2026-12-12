@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ContentValidationError, contentPlugin, loadContent } from './content'
+import { ContentValidationError, contentPlugin, loadContent } from './content.ts'
 
 const fixture = (name: string) =>
   path.resolve(import.meta.dirname, '../src/content/__fixtures__', name)

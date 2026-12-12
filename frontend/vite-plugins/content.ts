@@ -8,7 +8,7 @@ import {
   type ContentFile,
   formatContentError,
   validateContent,
-} from '../src/content/schema'
+} from '../src/content/schema.ts'
 
 const VIRTUAL_ID = 'virtual:content'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`

@@ -18,7 +18,8 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
-    "baseUrl": ".",
+    // TypeScript 6 loads no @types package unless named here.
+    "types": ["vite/client", "node"],
     "paths": {
       "@/*": ["./src/*"]
     }
