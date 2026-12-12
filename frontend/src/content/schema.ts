@@ -41,6 +41,9 @@ export const profileSchema = z.object({
   /** A booking page where organisers pick a time for a call (Contact). */
   bookingUrl: httpUrl.optional(),
   profiles: z.array(z.object({ label: nonEmpty, url: httpUrl })),
+  /** For search engines (JSON-LD): the role, and the company it is at. Not shown on the page. */
+  jobTitle: nonEmpty.optional(),
+  worksFor: z.object({ name: nonEmpty, url: httpUrl }).optional(),
 })
 
 const levelValue = z.enum(['beginner', 'intermediate', 'advanced'], 'unknown level')
