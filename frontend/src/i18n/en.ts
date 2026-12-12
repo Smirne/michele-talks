@@ -4,6 +4,7 @@ import { historyStrings } from '@/features/history/strings.en'
 import { homeStrings } from '@/features/home/strings.en'
 import { profileStrings } from '@/features/profile/strings.en'
 import { talksStrings } from '@/features/talks/strings.en'
+import { seoStrings } from '@/seo/strings.en'
 import { commonStrings } from './common.en'
 
 export const en = {
@@ -14,4 +15,5 @@ export const en = {
   contact: contactStrings,
   talks: talksStrings,
   history: historyStrings,
+  seo: seoStrings,
 } as const
