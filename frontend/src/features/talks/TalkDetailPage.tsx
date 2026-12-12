@@ -13,6 +13,7 @@ import { PageHeader } from '@/components/layout'
 import type { Appearance, Talk } from '@/content/schema'
 import { t } from '@/i18n/t'
 import { splitAppearances } from '@/lib/schedule'
+import { pickOtherTitles } from './other-titles'
 import { TalkAside } from './TalkAside'
 import styles from './TalkDetailPage.module.css'
 
@@ -37,7 +38,7 @@ export const TalkDetailView = ({
     now
   )
   const italianOnly = talk.languages.every((l) => l === 'it')
-  const alsoGivenAs = talk.alsoGivenAs ?? []
+  const alsoGivenAs = pickOtherTitles(talk, appearances)
   const groups = [
     { id: 'upcoming', title: t('talks.detail.upcoming'), rows: upcoming },
     { id: 'past', title: t('talks.detail.past'), rows: past },
@@ -101,7 +102,7 @@ export const TalkDetailView = ({
         )}
 
         {alsoGivenAs.length > 0 && (
-          // Collapsed: the talk's other official titles; rows below may repeat them, hence closed.
+          // Collapsed: the titles it was given under at events; the rows below repeat them, hence closed.
           <details className={styles.section}>
             <summary className={styles.summary}>
               {t('talks.detail.alsoGivenAs', { count: alsoGivenAs.length })}
@@ -126,7 +127,12 @@ export const TalkDetailView = ({
               </h2>
               <ul className={styles.rows}>
                 {g.rows.map((a) => (
-                  <AppearanceRow key={a.id} appearance={a} talkTitle={talk.title} />
+                  <AppearanceRow
+                    key={a.id}
+                    appearance={a}
+                    talkTitle={talk.title}
+                    linkTalk={false}
+                  />
                 ))}
               </ul>
             </section>

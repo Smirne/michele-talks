@@ -37,28 +37,6 @@
       Flexibility markets,
       Cloud-native architecture,
     ]
-  alsoGivenAs:
-    - {
-        title: 'Da Kubernetes al Kilowatt: GitOps e PostgreSQL RLS per le Comunità Energetiche Rinnovabili',
-        language: it,
-      }
-    - { title: 'Da Kubernetes al kilowatt: architettura cloud-native per le CER', language: it }
-    - {
-        title: 'Scaling smart energy: building a cloud-native platform for renewable communities',
-        language: it,
-      }
-    - { title: 'From Grid Saturation to GitOps', language: en }
-    - { title: 'From Kubernetes to Kilowatts: GitOps and JVM Tuning', language: en }
-    - { title: 'The Pilot Worked. Then We Had to Run It.', language: en }
-    - {
-        title: 'Flex your Energy: Building a Cloud-Native Platform for Renewable Energy Communities',
-        language: en,
-      }
-    - {
-        title: 'Flex your Energy: come il software sta ridisegnando le Comunità Energetiche Rinnovabili',
-        language: it,
-      }
-    - { title: "SPARklE – Gestione intelligente dell'energia", language: it }
 
 - slug: clean-code-for-clean-energy
   title: Clean Code for Clean Energy
@@ -83,11 +61,6 @@
   format: talk
   languages: [en, it]
   topics: [Green software, Energy transition, Resource efficiency, Energy communities]
-  alsoGivenAs:
-    - {
-        title: 'Clean Code, Clean Energy: costruire software sostenibile per la transizione energetica',
-        language: it,
-      }
 
 - slug: before-delegating-to-agents
   title: 'Before Delegating to Agents: ADRs and Spec-Driven Development as the Foundation for AI in the Team'
@@ -142,12 +115,6 @@
   format: talk
   languages: [en, it]
   topics: [AI-assisted development, Agentic coding, Game development]
-  alsoGivenAs:
-    - {
-        title: "Il mio gioco l'hanno scritto gli agenti, ma le decisioni le ho prese io",
-        language: it,
-      }
-    - { title: 'Devoxx After Dark', language: en }
 
 - slug: what-the-aot-cache-actually-costs
   hidden: true

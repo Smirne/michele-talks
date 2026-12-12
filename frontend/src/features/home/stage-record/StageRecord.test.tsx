@@ -106,7 +106,7 @@ describe('StageRecord', () => {
       at('x2', '2026-02-01', { talk: 'green' }),
       at('x3', '2026-03-01'),
     ])
-    expect(screen.getByText(/3 appearances in/)).toBeTruthy()
+    expect(screen.getByText(/3 talks and workshops in/)).toBeTruthy()
     const top = screen.getByRole('link', { name: 'Title green' })
     expect(top.getAttribute('href')).toBe('/talks/green')
     expect(screen.getByText(/, 2 times\./)).toBeTruthy()

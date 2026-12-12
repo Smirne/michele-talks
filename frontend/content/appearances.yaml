@@ -28,7 +28,7 @@
   language: en
   talk: from-kubernetes-to-kilowatts
   sessionTitle: 'Flex your Energy: Building a Cloud-Native Platform for Renewable Energy Communities'
-  note: Video selection for the virtual stage, not a live slot. The recording needs a WeAreDevelopers login.
+  note: Pre-recorded video, selected for the conference's virtual stage. Watching it needs a WeAreDevelopers login.
   cards:
     - {
         src: media/cards/wearedevelopers-world-congress-2026-1.webp,
@@ -163,7 +163,7 @@
   cards:
     - { src: media/cards/codemotion-tech-lead-summit-2026-1.webp }
   facilitation: true
-  note: Facilitator of a working table.
+  note: Roundtable facilitator, not a talk.
   eventUrl: 'https://conferences.codemotion.com/milan/tech-lead-summit/'
 
 - id: cloud-day-2026
@@ -218,6 +218,7 @@
   online: false
   language: en
   eventUrl: 'https://vdt27.voxxeddays.ch/'
+  talk: agents-built-the-graphics
   cards:
     - { src: media/cards/voxxed-days-ticino-2027-1.webp, alt: 'Voxxed Days Ticino 2027: From developer to builder, Friday 19 February 2027, Palazzo dei Congressi, Lugano' }
 
@@ -229,6 +230,7 @@
   online: false
   language: en
   eventUrl: 'https://vdz27.voxxeddays.ch/'
+  talk: agents-built-the-graphics
   cards:
     - { src: media/cards/voxxed-days-zurich-2027-1.webp, alt: 'Voxxed Days Zürich 2027: From developer to builder, Tuesday 9 March 2027, Arena Cinemas Sihlcity, Zürich' }
 
@@ -240,7 +242,7 @@
   online: false
   language: en
   talk: repetition-is-bad
-  note: My first talk, at the first edition.
+  note: First talk, at the event's first edition.
   cards:
     - {
         src: media/cards/voxxed-days-ticino-2015-1.webp,
@@ -278,7 +280,7 @@
     - { src: media/cards/coffeetech-1.webp }
   sessionTitle: 'Filiere energetiche rinnovabili: il progetto SPARklE per le Comunità di Energia Aggregate'
   coHosts: [Roberto Catanzariti]
-  note: A domain talk on renewable energy communities and flexibility, with little technical content.
+  note: 'A talk focused on the domain: renewable energy communities, flexibility, and how a software platform can help.'
 
 - id: crafted-software
   event: 'Crafted Software meetup — TCP Night: Lightning talks'

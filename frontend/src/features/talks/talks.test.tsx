@@ -103,18 +103,18 @@ describe('TalkDetailView', () => {
     expect(screen.getByRole('link', { name: 'All talks' }).getAttribute('href')).toBe('/talks')
   })
 
-  it('shows "Also given as" collapsed, with each title and its language badge, absent when none', async () => {
+  it('shows "Also given as" collapsed: the titles given at events, newest first, absent when none', async () => {
     const { unmount } = await renderWithRouter(
       <TalkDetailView
-        talk={{
-          ...talk,
-          alsoGivenAs: [
-            { title: 'Un altro titolo', language: 'it' },
-            { title: 'Another title', language: 'en' },
-          ],
-        }}
+        talk={talk}
         now={NOW}
-        appearances={[]}
+        appearances={[
+          appearance('a', '2026-01-10', { sessionTitle: 'Another title' }),
+          appearance('b', '2026-03-10', { sessionTitle: 'Un altro titolo', language: 'it' }),
+          appearance('c', '2026-04-10', { sessionTitle: 'Another title' }),
+          appearance('d', '2026-05-10', { sessionTitle: 'Flex your energy' }),
+          appearance('e', '2026-05-12', { talk: 'other', sessionTitle: 'Not this talk' }),
+        ]}
       />
     )
     const summary = screen.getByText('Also given as (2)')
@@ -122,15 +122,30 @@ describe('TalkDetailView', () => {
     const list = summary.nextElementSibling as HTMLElement
     const items = within(list).getAllByRole('listitem')
     expect(items.map((li) => li.textContent)).toEqual([
-      expect.stringContaining('Un altro titolo'),
       expect.stringContaining('Another title'),
+      expect.stringContaining('Un altro titolo'),
     ])
-    expect(within(items[0] as HTMLElement).getByText('IT')).toBeTruthy()
-    expect(items[0]?.querySelector('[lang="it"]')?.textContent).toContain('Un altro titolo')
-    expect(within(items[1] as HTMLElement).getByText('EN')).toBeTruthy()
+    expect(within(items[0] as HTMLElement).getByText('EN')).toBeTruthy()
+    expect(within(items[1] as HTMLElement).getByText('IT')).toBeTruthy()
+    expect(items[1]?.querySelector('[lang="it"]')?.textContent).toContain('Un altro titolo')
     unmount()
-    await renderWithRouter(<TalkDetailView talk={talk} now={NOW} appearances={[]} />)
-    expect(screen.queryByText('Also given as')).toBeNull()
+    await renderWithRouter(
+      <TalkDetailView talk={talk} now={NOW} appearances={[appearance('p', '2026-01-10')]} />
+    )
+    expect(screen.queryByText(/Also given as/)).toBeNull()
+  })
+
+  it('shows each row title as text, not as a link back to this same page', async () => {
+    await renderWithRouter(
+      <TalkDetailView
+        talk={talk}
+        now={NOW}
+        appearances={[appearance('a', '2026-01-10', { sessionTitle: 'Another title' })]}
+      />
+    )
+    const rows = screen.getByRole('heading', { level: 2, name: 'Past' })
+      .nextElementSibling as HTMLElement
+    expect(within(rows).getByText('Another title').closest('a')).toBeNull()
   })
 
   it('shows only the groups that have entries, and a message when there are none', async () => {

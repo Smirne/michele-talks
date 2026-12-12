@@ -12,6 +12,8 @@ type Props = {
   appearance: Appearance
   /** Catalogue title of `appearance.talk`; the caller looks it up. Falls back to the event. */
   talkTitle?: string
+  /** False on the talk's own page: the title is shown as text, not as a link to that page. */
+  linkTalk?: boolean
 }
 
 const placeOf = (a: Appearance): string =>
@@ -24,7 +26,7 @@ const placeOf = (a: Appearance): string =>
  * supplies the `ul`. The row carries lang of the appearance (the language it was given in);
  * badge, resource links and place are interface text and reset to English.
  */
-export const AppearanceRow = ({ appearance: a, talkTitle }: Props) => {
+export const AppearanceRow = ({ appearance: a, talkTitle, linkTalk = true }: Props) => {
   const resources = a.resources ?? []
   return (
     <li className={styles.row} lang={a.language}>
@@ -33,12 +35,17 @@ export const AppearanceRow = ({ appearance: a, talkTitle }: Props) => {
       </time>
       <div className={styles.main}>
         <p className={styles.event}>{a.event}</p>
-        {/* The title used at that event links to the catalogue talk it was a version of. */}
+        {/* The title used at that event links to the catalogue talk it was a version of,
+            except on that talk's own page. */}
         {a.talk !== undefined ? (
           <p className={styles.talk}>
-            <Link to="/talks/$slug" params={{ slug: a.talk }} className={styles.link}>
-              {a.sessionTitle ?? talkTitle ?? a.event}
-            </Link>
+            {linkTalk ? (
+              <Link to="/talks/$slug" params={{ slug: a.talk }} className={styles.link}>
+                {a.sessionTitle ?? talkTitle ?? a.event}
+              </Link>
+            ) : (
+              (a.sessionTitle ?? talkTitle ?? a.event)
+            )}
           </p>
         ) : (
           a.sessionTitle !== undefined && <p className={styles.session}>{a.sessionTitle}</p>

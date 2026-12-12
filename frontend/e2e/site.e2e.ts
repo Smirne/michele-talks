@@ -49,11 +49,22 @@ test.describe('talk content update (002)', () => {
     await ready(page, '/talks/from-kubernetes-to-kilowatts')
     await expect(page.getByText(/Length and technical depth adapt to the event/)).toBeVisible()
     await expect(page.getByText('Beginner–Intermediate')).toBeVisible()
+    // On the talk's own page the event titles are text, not links back to the same page.
+    const flex = page
+      .getByRole('main')
+      .getByText(
+        'Flex your Energy: Building a Cloud-Native Platform for Renewable Energy Communities',
+        { exact: true }
+      )
+      // The collapsed "Also given as" list repeats it, hidden.
+      .filter({ visible: true })
+      .first()
+    await expect(flex).toBeVisible()
     await expect(
       page.getByRole('link', {
         name: 'Flex your Energy: Building a Cloud-Native Platform for Renewable Energy Communities',
       })
-    ).toBeVisible()
+    ).toHaveCount(0)
   })
 
   test('the Lego4Scrum page shows the duration range, co-host and related link', async ({

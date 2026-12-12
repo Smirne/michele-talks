@@ -9,7 +9,7 @@ import { splitAppearances } from '@/lib/schedule'
 import styles from './HistoryPage.module.css'
 
 const PAGE_SIZE = 5
-const EASTER_EGG_URL = 'http://batteri.altervista.org'
+const EASTER_EGG_URL = 'https://batteri.altervista.org'
 
 type Props = {
   appearances: readonly Appearance[]

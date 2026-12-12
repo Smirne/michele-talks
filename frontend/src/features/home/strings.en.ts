@@ -23,7 +23,7 @@ export const homeStrings = {
   },
   stage: {
     title: 'Stage record',
-    summaryStart: '{total} appearances in ',
+    summaryStart: '{total} talks and workshops in ',
     cities: '{count} cities',
     summaryEnd: ' since {firstYear}.',
     top: 'Given most:',

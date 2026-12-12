@@ -32,7 +32,7 @@ export const commonStrings = {
       history:
         'Michele Giacobazzi on stage at Cloud Day 2026, in front of a screen showing his name and the talk title',
       contact:
-        'Michele Giacobazzi facilitating a working table at the Codemotion Tech Lead Summit 2026',
+        'Michele Giacobazzi facilitating a roundtable at the Codemotion Tech Lead Summit 2026',
     },
   },
   notFound: {
