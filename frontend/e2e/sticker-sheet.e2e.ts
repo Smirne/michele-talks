@@ -131,7 +131,7 @@ test.describe('On stage progressive loading (AC-4.x, AC-6.1)', () => {
     }
     await expect(egg).toBeVisible()
     await expect(button).toHaveCount(0)
-    await expect(egg).toHaveAttribute('href', 'http://batteri.altervista.org')
+    await expect(egg).toHaveAttribute('href', 'https://batteri.altervista.org')
     await expect(egg).toHaveAttribute('target', '_blank')
     const results = await new AxeBuilder({ page }).analyze()
     expect(results.violations).toEqual([])

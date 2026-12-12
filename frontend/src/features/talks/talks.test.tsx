@@ -103,7 +103,7 @@ describe('TalkDetailView', () => {
     expect(screen.getByRole('link', { name: 'All talks' }).getAttribute('href')).toBe('/talks')
   })
 
-  it('shows "Other titles" collapsed: the titles given at events, newest first, absent when none', async () => {
+  it('shows "Also given as" collapsed: the titles given at events, newest first, absent when none', async () => {
     const { unmount } = await renderWithRouter(
       <TalkDetailView
         talk={talk}
@@ -117,7 +117,7 @@ describe('TalkDetailView', () => {
         ]}
       />
     )
-    const summary = screen.getByText('Other titles (2)')
+    const summary = screen.getByText('Also given as (2)')
     expect(summary.closest('details')?.open).toBe(false)
     const list = summary.nextElementSibling as HTMLElement
     const items = within(list).getAllByRole('listitem')
@@ -132,7 +132,7 @@ describe('TalkDetailView', () => {
     await renderWithRouter(
       <TalkDetailView talk={talk} now={NOW} appearances={[appearance('p', '2026-01-10')]} />
     )
-    expect(screen.queryByText(/Other titles/)).toBeNull()
+    expect(screen.queryByText(/Also given as/)).toBeNull()
   })
 
   it('shows each row title as text, not as a link back to this same page', async () => {

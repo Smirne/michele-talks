@@ -35,14 +35,17 @@ export const AppearanceRow = ({ appearance: a, talkTitle, linkTalk = true }: Pro
       </time>
       <div className={styles.main}>
         <p className={styles.event}>{a.event}</p>
-        {/* The title used at that event links to the catalogue talk it was a version of. */}
-        {a.talk !== undefined && !linkTalk ? (
-          <p className={styles.session}>{a.sessionTitle ?? talkTitle ?? a.event}</p>
-        ) : a.talk !== undefined ? (
+        {/* The title used at that event links to the catalogue talk it was a version of,
+            except on that talk's own page. */}
+        {a.talk !== undefined ? (
           <p className={styles.talk}>
-            <Link to="/talks/$slug" params={{ slug: a.talk }} className={styles.link}>
-              {a.sessionTitle ?? talkTitle ?? a.event}
-            </Link>
+            {linkTalk ? (
+              <Link to="/talks/$slug" params={{ slug: a.talk }} className={styles.link}>
+                {a.sessionTitle ?? talkTitle ?? a.event}
+              </Link>
+            ) : (
+              (a.sessionTitle ?? talkTitle ?? a.event)
+            )}
           </p>
         ) : (
           a.sessionTitle !== undefined && <p className={styles.session}>{a.sessionTitle}</p>
