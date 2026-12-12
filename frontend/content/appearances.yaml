@@ -218,6 +218,7 @@
   online: false
   language: en
   eventUrl: 'https://vdt27.voxxeddays.ch/'
+  talk: agents-built-the-graphics
   cards:
     - { src: media/cards/voxxed-days-ticino-2027-1.webp, alt: 'Voxxed Days Ticino 2027: From developer to builder, Friday 19 February 2027, Palazzo dei Congressi, Lugano' }
 
@@ -229,6 +230,7 @@
   online: false
   language: en
   eventUrl: 'https://vdz27.voxxeddays.ch/'
+  talk: agents-built-the-graphics
   cards:
     - { src: media/cards/voxxed-days-zurich-2027-1.webp, alt: 'Voxxed Days Zürich 2027: From developer to builder, Tuesday 9 March 2027, Arena Cinemas Sihlcity, Zürich' }
 

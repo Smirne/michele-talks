@@ -193,7 +193,7 @@ describe('progressive loading of past appearances', () => {
     expect(link.getAttribute('href')).toBe('https://batteri.altervista.org')
     expect(link.getAttribute('target')).toBe('_blank')
     expect(link.getAttribute('rel')).toBe('noopener noreferrer')
-    expect(link.textContent).toBe('Before 2015: my previous on-stage experience')
+    expect(link.textContent).toBe('Before 2015: a different kind of stage')
   })
 
   it('shows no button and the easter egg when there are 5 or fewer past appearances', async () => {
