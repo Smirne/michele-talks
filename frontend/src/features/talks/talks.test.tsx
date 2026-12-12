@@ -135,6 +135,19 @@ describe('TalkDetailView', () => {
     expect(screen.queryByText(/Other titles/)).toBeNull()
   })
 
+  it('shows each row title as text, not as a link back to this same page', async () => {
+    await renderWithRouter(
+      <TalkDetailView
+        talk={talk}
+        now={NOW}
+        appearances={[appearance('a', '2026-01-10', { sessionTitle: 'Another title' })]}
+      />
+    )
+    const rows = screen.getByRole('heading', { level: 2, name: 'Past' })
+      .nextElementSibling as HTMLElement
+    expect(within(rows).getByText('Another title').closest('a')).toBeNull()
+  })
+
   it('shows only the groups that have entries, and a message when there are none', async () => {
     const { unmount } = await renderWithRouter(
       <TalkDetailView talk={talk} now={NOW} appearances={[appearance('p', '2026-01-10')]} />

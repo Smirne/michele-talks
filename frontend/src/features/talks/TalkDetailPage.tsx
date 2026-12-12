@@ -127,7 +127,12 @@ export const TalkDetailView = ({
               </h2>
               <ul className={styles.rows}>
                 {g.rows.map((a) => (
-                  <AppearanceRow key={a.id} appearance={a} talkTitle={talk.title} />
+                  <AppearanceRow
+                    key={a.id}
+                    appearance={a}
+                    talkTitle={talk.title}
+                    linkTalk={false}
+                  />
                 ))}
               </ul>
             </section>

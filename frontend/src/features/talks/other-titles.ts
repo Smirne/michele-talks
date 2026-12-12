@@ -7,10 +7,7 @@ export type OtherTitle = { title: string; language: Appearance['language'] }
  * derived from the appearances, so a title submitted to a CFP but never approved is not listed
  * and the list cannot drift from the rows. Newest first, each title once.
  */
-export const pickOtherTitles = (
-  talk: Talk,
-  appearances: readonly Appearance[]
-): OtherTitle[] => {
+export const pickOtherTitles = (talk: Talk, appearances: readonly Appearance[]): OtherTitle[] => {
   const seen = new Set([talk.title])
   return [...appearances]
     .filter((a) => a.talk === talk.slug)

@@ -107,7 +107,7 @@ describe('the real content in frontend/content', () => {
       sessionTitle:
         'Filiere energetiche rinnovabili: il progetto SPARklE per le Comunità di Energia Aggregate',
       coHosts: ['Roberto Catanzariti'],
-      note: 'A domain talk on renewable energy communities and flexibility, with little technical content.',
+      note: 'A talk focused on the domain: renewable energy communities, flexibility, and how a software platform can help.',
     })
     expect(coffeetech?.talk).toBeUndefined()
     expect(appearances.find((a) => a.id === 'crafted-software')).toMatchObject({
