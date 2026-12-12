@@ -71,6 +71,7 @@ describe('loadContent', () => {
         ['voxxed-days-ticino-2027', 1],
         ['voxxed-days-zurich-2027', 1],
         ['better-software-2026', 3],
+        ['green-software-italia-sustainability-month-2026', 2],
       ])
     )
     expect(withCards).toHaveLength(16)

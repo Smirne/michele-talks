@@ -150,7 +150,6 @@
   cards:
     - { src: media/cards/green-software-italia-sustainability-month-2026-1.webp }
     - { src: media/cards/green-software-italia-sustainability-month-2026-2.webp }
-    - { src: media/cards/green-software-italia-sustainability-month-2026-3.webp }
   talk: from-kubernetes-to-kilowatts
   sessionTitle: "SPARklE – Gestione intelligente dell'energia"
 
