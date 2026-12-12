@@ -190,7 +190,7 @@ describe('progressive loading of past appearances', () => {
     expect(screen.getByRole('status').textContent).toBe('Showing 12 of 12 past appearances')
     expect(more()).toBeNull()
     const link = eggLink() as HTMLElement
-    expect(link.getAttribute('href')).toBe('http://batteri.altervista.org')
+    expect(link.getAttribute('href')).toBe('https://batteri.altervista.org')
     expect(link.getAttribute('target')).toBe('_blank')
     expect(link.getAttribute('rel')).toBe('noopener noreferrer')
     expect(link.textContent).toBe('Before 2015: my previous on-stage experience')

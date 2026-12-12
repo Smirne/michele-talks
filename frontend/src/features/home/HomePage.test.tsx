@@ -106,7 +106,7 @@ describe('Home', () => {
   it('has the primary call to action to the talks page, with the talk count', async () => {
     await renderHome()
     expect(screen.getByRole('link', { name: 'Open the talks' }).getAttribute('href')).toBe('/talks')
-    expect(screen.getByText(/2 talks/)).toBeTruthy()
+    expect(screen.getByText(/2 talks with abstract/)).toBeTruthy()
   })
 
   it('has a contact path: a link to /contact and the email as a mailto link', async () => {

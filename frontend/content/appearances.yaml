@@ -163,7 +163,7 @@
   cards:
     - { src: media/cards/codemotion-tech-lead-summit-2026-1.webp }
   facilitation: true
-  note: Facilitator of a working table.
+  note: Roundtable facilitator, not a talk.
   eventUrl: 'https://conferences.codemotion.com/milan/tech-lead-summit/'
 
 - id: cloud-day-2026

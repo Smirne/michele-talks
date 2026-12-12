@@ -103,7 +103,7 @@ describe('TalkDetailView', () => {
     expect(screen.getByRole('link', { name: 'All talks' }).getAttribute('href')).toBe('/talks')
   })
 
-  it('shows "Also given as" collapsed, with each title and its language badge, absent when none', async () => {
+  it('shows "Other titles" collapsed, with each title and its language badge, absent when none', async () => {
     const { unmount } = await renderWithRouter(
       <TalkDetailView
         talk={{
@@ -117,7 +117,7 @@ describe('TalkDetailView', () => {
         appearances={[]}
       />
     )
-    const summary = screen.getByText('Also given as (2)')
+    const summary = screen.getByText('Other titles (2)')
     expect(summary.closest('details')?.open).toBe(false)
     const list = summary.nextElementSibling as HTMLElement
     const items = within(list).getAllByRole('listitem')
@@ -130,7 +130,7 @@ describe('TalkDetailView', () => {
     expect(within(items[1] as HTMLElement).getByText('EN')).toBeTruthy()
     unmount()
     await renderWithRouter(<TalkDetailView talk={talk} now={NOW} appearances={[]} />)
-    expect(screen.queryByText('Also given as')).toBeNull()
+    expect(screen.queryByText(/Other titles/)).toBeNull()
   })
 
   it('shows only the groups that have entries, and a message when there are none', async () => {

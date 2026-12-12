@@ -17,7 +17,7 @@ export const talksStrings = {
   detail: {
     back: 'All talks',
     abstract: 'Abstract',
-    alsoGivenAs: 'Also given as ({count})',
+    alsoGivenAs: 'Other titles ({count})',
     links: 'Related links',
     noLongerOffered: 'No longer offered',
     upcoming: 'Upcoming',
