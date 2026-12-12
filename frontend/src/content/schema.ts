@@ -85,7 +85,6 @@ export const talkSchema = z.object({
   format: z.enum(['talk', 'lightning', 'keynote', 'workshop', 'panel', 'quickie'], 'unknown format'),
   languages: z.array(language).min(1, 'needs at least one language'),
   topics: z.array(nonEmpty),
-  alsoGivenAs: z.array(z.object({ title: nonEmpty, language })).optional(),
   note: nonEmpty.optional(),
   coHosts: coHosts.optional(),
   links: z.array(z.object({ label: nonEmpty, url: httpUrl })).optional(),
