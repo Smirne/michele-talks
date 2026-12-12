@@ -92,7 +92,6 @@ export const HomeView = ({ now = new Date(), content = defaultContent }: Props) 
             </div>
           </section>
           <div className={styles.graph}>
-            {/* SPIKE: replaces GraphPlaceholder (spec 006); the placeholder component is kept until the decision. */}
             <StageRecord talks={talks} appearances={appearances} now={now} />
           </div>
         </div>

@@ -21,12 +21,6 @@ export const homeStrings = {
     recent: 'Recently',
     all: 'All appearances',
   },
-  graph: {
-    label: 'Later',
-    title: 'Reserved',
-    body: 'Talks graph goes here (future feature).',
-    region: 'Reserved area for the future talks graph',
-  },
   stage: {
     title: 'Stage record',
     summaryStart: '{total} appearances in ',
