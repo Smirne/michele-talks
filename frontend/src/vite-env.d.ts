@@ -30,3 +30,7 @@ declare module 'virtual:content' {
   const content: Content
   export default content
 }
+
+// Font packages imported for their CSS only (main.tsx). TypeScript 6 checks side-effect
+// imports, and these ship no type declarations.
+declare module '@fontsource/*'

@@ -9,7 +9,9 @@
     "moduleDetection": "force",
     "noEmit": true,
     "strict": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    // TypeScript 6 loads no @types package unless named here.
+    "types": ["node"]
   },
   "include": [
     "vite.config.ts",

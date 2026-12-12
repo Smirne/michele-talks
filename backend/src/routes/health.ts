@@ -1,8 +1,8 @@
-import { OpenAPIHono, createRoute, z } from '@hono/zod-openapi'
+import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi'
 
 const healthSchema = z.object({
   status: z.literal('healthy'),
-  timestamp: z.string().datetime(),
+  timestamp: z.iso.datetime(),
 })
 
 const healthRoute = createRoute({

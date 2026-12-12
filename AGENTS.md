@@ -16,17 +16,17 @@ frontend, managed with **mise** + **pnpm**.
 |---|---|---|
 | Runtime | Node | 22 |
 | Package manager | pnpm | 10 |
-| Backend framework | Hono | ^4.13.19 |
+| Backend framework | Hono | ^4.13.23 |
 | API schema/docs | @hono/zod-openapi | ^1.6.3 |
 | Validation | zod | ^4.6.7 |
 | Error handling | effect | ^3.12.5 |
-| Backend lint/format | @biomejs/biome | ^1.9.4 |
-| Backend tests | vitest | ^2.1.8 |
+| Backend lint/format | @biomejs/biome | ^2.6.9 |
+| Backend tests | vitest | ^5.1.2 |
 | Frontend framework | React | ^19.0.0 |
-| Bundler | Vite | ^6.0.0 |
-| Frontend lint | eslint (typescript-eslint) | ^9.x |
+| Bundler | Vite | ^8.4.0 |
+| Frontend lint | eslint (typescript-eslint) | ^10.x |
 | Frontend format | prettier | ^3.x |
-| TypeScript | typescript | ^5.7.2 |
+| TypeScript | typescript | ^6.0.3 |
 
 ## mise commands
 
@@ -65,6 +65,8 @@ integration test meets the same Postgres you develop against.
   has `required_linear_history`. `git log --oneline` is the changelog; `git bisect` stays honest.
 - **Conventional Commits** (`type(scope)!: description`) — CI (`commit messages`) lints every
   commit in a PR, and `mise run release` derives the version + CHANGELOG from them.
+- **Releases** follow `RELEASING.md` — this project's checks before, steps after and rules.
+  Read it before any release, whichever tool runs it (`/wellforge:release` loads it).
 - Run **`mise run git-policy`** once per clone: sets `merge.ff=only` and `pull.rebase=true`
   locally, so `git merge` / `git pull` cannot create a merge commit in the first place.
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { robotsTxt, sitemapXml } from './seo'
+import { robotsTxt, sitemapXml } from './seo.ts'
 
 describe('seo files', () => {
   it('lists the static pages and every talk page in the sitemap', () => {

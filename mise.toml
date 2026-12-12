@@ -26,7 +26,7 @@ pnpm = "10"
 VITE_API_BASE_URL = "http://localhost:3000"
 VITE_APP_NAME     = "Michele Talks"
 
-# ── Worktree isolation — see docs/adr/0002-per-worktree-databases.md (wellforge repo) ──
+# ── Worktree isolation — see docs/adr/20260920-per-worktree-databases.md (wellforge repo) ──
 # A git worktree isolates the CHECKOUT and nothing else. Without this block two worktrees
 # resolve the same database name, the same host port and the same compose project, and one
 # drops or migrates what the other is mid-test against. It does not look like a collision;
@@ -38,7 +38,9 @@ VITE_APP_NAME     = "Michele Talks"
 # suffixed. Both values are derived from the path, never a timestamp, so re-running in the
 # same worktree always resolves to the SAME database (otherwise cleanup leaks).
 #
-# Machine-local overrides belong in .mise.local.toml, which wins over everything here:
+# Machine-local overrides go in .wellforge/local.env (gitignored, one KEY=value per line),
+# NOT in .mise.local.toml: mise reads that file after this [env] block, so DATABASE_URL below
+# would never see them. worktree-id.sh reads only these two keys:
 #   WF_DB_BASE_PORT — if 5432 is already taken on your machine
 #   WF_DB_NAME      — to deliberately share a database; `mise run db:guard` then agrees
 WF_WT_SUFFIX = "{{ exec(command='sh ' ~ config_root ~ '/.wellforge/worktree-id.sh suffix') }}"
