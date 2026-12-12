@@ -1,0 +1,34 @@
+{
+  "schema": "wellforge-run/v3",
+  "run_id": "2026-12-12T21-30-00Z-promote-006-talks-graph",
+  "command": "promote",
+  "feature": "006-talks-graph",
+  "rigor": "mvp",
+  "rigor_recorded": null,
+  "from": "spike",
+  "to": "mvp",
+  "terse": false,
+  "control_run_id": null,
+  "plugin_version": "2.66.0",
+  "started": "2026-12-12T21:30:00Z",
+  "agents": [
+    {"agent": "wellforge:product-owner", "tasks": ["spec"], "outcome": "completed"},
+    {"agent": "wellforge:frontend-dev", "tasks": ["T2"], "outcome": "completed"},
+    {"agent": "wellforge:frontend-dev", "tasks": ["T3"], "outcome": "completed"},
+    {"agent": "wellforge:quality-engineer", "tasks": ["T1-T3"], "outcome": "PASS"}
+  ],
+  "worktree": {"mode": "main-tree-parallel", "reason": "T2 and T3 touch disjoint files; T1 done in the main loop"},
+  "collision_events": [],
+  "env_faults": [
+    {"what": "e2e port 4179 briefly held by a preview server from another checkout; rerun passed", "resolved": true}
+  ],
+  "drift_events": [
+    {"what": "24px target (WCAG 2.5.8) cannot fit the fixed look and height; owner deferred it before approval", "resolved": true, "route": "spec Non-goals + Decisions"}
+  ],
+  "verdicts": {"qe": "PASS"},
+  "security": {"dispatched": false, "matched_rules": [], "notes": ["mvp: no auth, input or dependency change"]},
+  "fix_rounds": {"used": 0, "extensions": []},
+  "result": "completed",
+  "tokens": null,
+  "cost": null
+}

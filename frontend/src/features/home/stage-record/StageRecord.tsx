@@ -45,7 +45,8 @@ const Dot = ({ dot, height, months }: { dot: StripDot; height: number; months: n
           <span className={styles.srOnly}>{label}</span>
         </span>
       ) : (
-        // SPIKE: 10–14px link targets are below WCAG 2.5.8's 24px; the ::after pad helps pointers.
+        // The 10–14px dots (plus a 5px ::after pad) are below WCAG 2.5.8's 24px; the owner deferred
+        // it, see Non-goals in specs/006-talks-graph/spec.md.
         <Link
           to="/talks/$slug"
           params={{ slug: dot.talk.slug }}

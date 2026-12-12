@@ -107,6 +107,21 @@ describe('buildStageStrip', () => {
     expect(talkOf('h1')).toBeNull()
   })
 
+  it('breaks a tie in the most given talk towards the most recently given', () => {
+    const r = buildStageStrip(
+      [talk('a'), talk('b')],
+      [
+        at('b1', '2025-01-01', { talk: 'b' }),
+        at('a1', '2025-02-01', { talk: 'a' }),
+        at('b2', '2025-09-01', { talk: 'b' }),
+        at('a2', '2026-03-01', { talk: 'a' }),
+      ],
+      now
+    )
+    // b is counted first, so only the recency rule can put a on top.
+    expect(r?.top).toEqual({ slug: 'a', title: 'Title a', count: 2 })
+  })
+
   it('counts distinct cities, online not a city', () => {
     const r = buildStageStrip(
       [],
