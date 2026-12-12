@@ -1,6 +1,6 @@
 /* Home: a sticker collage. Left column: intro, upcoming, browse link; right column: the
-   invite and the talks graph, sticky together. Below 861px one column: intro, upcoming,
-   invite, graph, browse link. */
+   invite and the talks graph, sticky together. Below 861px one column: intro, invite,
+   upcoming, graph, browse link (who I am, then how to invite me). */
 .board {
   display: grid;
   grid-template-columns: 7fr 5fr;
@@ -166,8 +166,22 @@
 @media (max-width: 860px) {
   .board {
     grid-template-columns: 1fr;
-    grid-template-areas: 'intro' 'next' 'side' 'talks';
+    grid-template-areas: 'intro' 'invite' 'next' 'graph' 'talks';
     grid-template-rows: none;
+  }
+
+  /* One column: the side column's two stickers join the board's grid, so the invite can
+     follow the intro and the graph can follow the upcoming talks. */
+  .side {
+    display: contents;
+  }
+
+  .invite {
+    grid-area: invite;
+  }
+
+  .graph {
+    grid-area: graph;
   }
 
   .intro {

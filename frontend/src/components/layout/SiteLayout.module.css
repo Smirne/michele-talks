@@ -129,4 +129,18 @@
     padding-left: var(--space-2);
     padding-right: var(--space-2);
   }
+
+  /* Phones: a smaller wordmark and less air above the page, so content starts on screen. */
+  .headerInner {
+    gap: 12px;
+  }
+
+  .wordmark {
+    padding: 8px 12px;
+    font-size: 20px;
+  }
+
+  .main {
+    padding-top: var(--space-3);
+  }
 }

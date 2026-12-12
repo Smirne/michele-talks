@@ -33,6 +33,13 @@
   }
 }
 
+/* Phones: the page heading at 32px (talk titles keep their own compact size). */
+@media (max-width: 480px) {
+  .title:not(.compact) {
+    font-size: 32px;
+  }
+}
+
 .title:focus {
   outline: none;
 }
