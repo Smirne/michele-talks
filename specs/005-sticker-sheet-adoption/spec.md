@@ -49,9 +49,10 @@ invitation always in reach, so that I can invite without hunting for the button.
   right column shows the invitation block.
 - AC-2.2: Given Home at 1280px width, when the visitor scrolls to the bottom of the page, then
   the invitation block stays visible on screen throughout.
-- AC-2.3: Given Home at 375px width, when it renders, then the content is one column in the
-  same order with the invitation block after the upcoming appearances, and it does not stay
-  fixed on screen while scrolling.
+- AC-2.3: Given Home at 375px width, when it renders, then the content is one column with the
+  invitation block right after the intro (then the stage record, then the upcoming
+  appearances), keyboard order matches that order, and the invitation does not stay fixed on
+  screen while scrolling. (Amended 2026-12-13; it was after the upcoming appearances.)
 - AC-2.4: Given a talk page at 1280px width, when the visitor scrolls, then its invitation
   block stays visible the same way; at 375px it does not stay fixed.
 
@@ -176,3 +177,8 @@ None. Resolved by the owner on 2026-11-22:
   Copy bio stays plain). Slides, video, event and talk links open in a new tab, announced as such.
   WeAreDevelopers (a frame from the video) and AEIT (the conference cover) get pictures. Launch
   basics: meta description, share card, icons, robots.txt, sitemap, Vercel Web Analytics.
+- 2026-12-13 (owner, on PR #19): on phones the invitation comes right after the intro, so a
+  visitor sees how to invite him before scrolling through the upcoming list. The stage record
+  stays with the invitation (one block on desktop, where both stay in view), so phones show
+  intro → invite → stage record → upcoming → browse the talks. AC-2.3 amended; the page markup
+  follows that order, so keyboard order matches the screen.

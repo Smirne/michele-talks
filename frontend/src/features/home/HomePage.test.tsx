@@ -177,14 +177,14 @@ describe('Home', () => {
     expect(screen.getByText(/1 talks/)).toBeTruthy()
   })
 
-  it('orders the content intro, upcoming, invite, graph, browse link', async () => {
+  it('orders the content intro, invite, graph, upcoming, browse link, as on a phone', async () => {
     await renderHome()
     const at = (el: HTMLElement) => el.closest('section') as HTMLElement
     const sections = [
       at(screen.getByRole('heading', { name: 'Ada Lovelace' })),
-      nextRegion(),
       at(screen.getByRole('heading', { name: 'Invite me to speak' })),
       screen.getByRole('region', { name: 'Stage record' }),
+      nextRegion(),
       at(screen.getByRole('heading', { name: 'Browse the talks' })),
     ]
     sections.forEach((el, i) => {

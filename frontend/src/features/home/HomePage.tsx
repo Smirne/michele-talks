@@ -53,6 +53,25 @@ export const HomeView = ({ now = new Date(), content = defaultContent }: Props) 
           </div>
         </section>
 
+        <div className={styles.side}>
+          <section className={[styles.slot, styles.invite].join(' ')}>
+            <p className={styles.label}>{t('home.contact.label')}</p>
+            <div>
+              <h2 className={styles.heading}>{t('home.contact.title')}</h2>
+              <p className={styles.text}>{t('home.contact.body')}</p>
+              <div className={styles.actions}>
+                <ButtonLink to="/contact">{t('home.contact.cta')}</ButtonLink>
+                <ButtonLink variant="secondary" href={`mailto:${profile.email}`}>
+                  {profile.email}
+                </ButtonLink>
+              </div>
+            </div>
+          </section>
+          <div className={styles.graph}>
+            <StageRecord talks={talks} appearances={appearances} now={now} />
+          </div>
+        </div>
+
         {teaser.length > 0 && (
           <section className={styles.next} aria-labelledby="home-next">
             <h2 id="home-next" className={styles.nextHeading}>
@@ -76,25 +95,6 @@ export const HomeView = ({ now = new Date(), content = defaultContent }: Props) 
             </div>
           </section>
         )}
-
-        <div className={styles.side}>
-          <section className={[styles.slot, styles.invite].join(' ')}>
-            <p className={styles.label}>{t('home.contact.label')}</p>
-            <div>
-              <h2 className={styles.heading}>{t('home.contact.title')}</h2>
-              <p className={styles.text}>{t('home.contact.body')}</p>
-              <div className={styles.actions}>
-                <ButtonLink to="/contact">{t('home.contact.cta')}</ButtonLink>
-                <ButtonLink variant="secondary" href={`mailto:${profile.email}`}>
-                  {profile.email}
-                </ButtonLink>
-              </div>
-            </div>
-          </section>
-          <div className={styles.graph}>
-            <StageRecord talks={talks} appearances={appearances} now={now} />
-          </div>
-        </div>
 
         <section className={[styles.slot, styles.featured].join(' ')}>
           <p className={styles.label}>{t('home.talks.label')}</p>
