@@ -1,5 +1,5 @@
-import cloudDay from '@/assets/stage/history-cloud-day-2026.webp'
-import codemotion from '@/assets/stage/contact-codemotion-2026.webp'
+import betterSoftware from '@/assets/stage/contact-better-software-2026.webp'
+import devoxxOnStage from '@/assets/stage/history-devoxx-belgium-2026.webp'
 import devoxx from '@/assets/stage/talks-devoxx-belgium-2026.webp'
 import type { Credit } from '@/content/schema'
 
@@ -13,10 +13,14 @@ export const devoxxCredit = (photoId: string): Credit => ({
   licenceUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/',
 })
 
-/** Stage photos by page. Codemotion's photo is used with the organisers' OK; no credit line. */
+/**
+ * Stage photos by page. On stage uses a crop of a Devoxx Belgium photo (CC BY-NC-ND): cropping
+ * is an adaptation, so it is used with the photographer's OK, still credited. Contact's Better
+ * Software photo is used with its author's OK; no credit line.
+ */
 export const STAGE_PHOTOS: Record<'talks' | 'history' | 'contact', StagePhotoEntry> = {
   // CC BY-NC-ND: shown whole and only resized, never cropped.
   talks: { src: devoxx, credit: devoxxCredit('55580685219'), fit: 'whole' },
-  history: { src: cloudDay, credit: { by: 'Luigi Di Stefano' } },
-  contact: { src: codemotion },
+  history: { src: devoxxOnStage, credit: devoxxCredit('55580633743') },
+  contact: { src: betterSoftware },
 }

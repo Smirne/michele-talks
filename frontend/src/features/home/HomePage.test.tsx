@@ -68,15 +68,17 @@ const renderHome = (props: { now?: Date; content?: Content } = {}) =>
 const nextRegion = () => screen.getByRole('region', { name: /^(Next|Recently)$/ })
 
 describe('Home', () => {
-  it('has the h1 "On the programme" and the bare site name as document title', async () => {
+  it('has the speaker name as h1, the role under it, and the bare site name as title', async () => {
     await renderHome()
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('On the programme')
+    const h1 = screen.getByRole('heading', { level: 1 })
+    expect(h1.textContent).toBe('Ada Lovelace')
+    expect(screen.getByText('CTO at WellD · Tech speaker')).toBeTruthy()
     expect(document.title).toBe('Michele Talks')
   })
 
-  it('shows the intro: speaker name and short bio', async () => {
+  it('shows the intro: an About heading and the short bio', async () => {
     await renderHome()
-    expect(screen.getByRole('heading', { level: 2, name: 'Ada Lovelace' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: 'About' })).toBeTruthy()
     expect(screen.getByText('Ada writes about engines.')).toBeTruthy()
   })
 
@@ -181,7 +183,7 @@ describe('Home', () => {
     await renderHome()
     const at = (el: HTMLElement) => el.closest('section') as HTMLElement
     const sections = [
-      at(screen.getByRole('heading', { name: 'Ada Lovelace' })),
+      at(screen.getByRole('heading', { level: 2, name: 'About' })),
       at(screen.getByRole('heading', { name: 'Invite me to speak' })),
       screen.getByRole('region', { name: 'Stage record' }),
       nextRegion(),

@@ -69,7 +69,7 @@ describe('Contact', () => {
 describe('Contact header', () => {
   it('shows one stage photo with its alt text', async () => {
     await renderWithRouter(<ContactView profile={profile} />)
-    expect(screen.getAllByRole('img', { name: /Codemotion Tech Lead Summit 2026/ })).toHaveLength(1)
+    expect(screen.getAllByRole('img', { name: /Better Software 2026/ })).toHaveLength(1)
   })
 
   it('offers a call booking link that opens in a new tab, when the profile has one', async () => {

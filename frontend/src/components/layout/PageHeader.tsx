@@ -8,6 +8,8 @@ type Props = {
   title: string
   /** The full document title, when it differs from the headline (default "<title> | <site>"). */
   documentTitle?: string
+  /** A short line under the h1 (Home: the speaker's role). */
+  subtitle?: string
   /** An image (a stage photo) shown beside the title. */
   image?: ReactNode
   /** `compact` is the talk page's sentence-case title; `default` the big page heading. */
@@ -19,7 +21,7 @@ type Props = {
  * every page renders: set the document title, and move focus to the h1 after a navigation
  * (not on the first load, where the browser's own focus handling applies).
  */
-export const PageHeader = ({ title, documentTitle, image, size = 'default' }: Props) => {
+export const PageHeader = ({ title, documentTitle, subtitle, image, size = 'default' }: Props) => {
   const ref = useRef<HTMLHeadingElement>(null)
   const tracker = useContext(NavigationTrackerContext)
 
@@ -37,17 +39,28 @@ export const PageHeader = ({ title, documentTitle, image, size = 'default' }: Pr
     }
   }, [title, documentTitle, tracker])
 
+  const heading = (
+    <h1
+      ref={ref}
+      tabIndex={-1}
+      className={
+        size === 'compact' ? `${styles.title ?? ''} ${styles.compact ?? ''}` : styles.title
+      }
+    >
+      {title}
+    </h1>
+  )
+
   return (
     <div className={styles.header}>
-      <h1
-        ref={ref}
-        tabIndex={-1}
-        className={
-          size === 'compact' ? `${styles.title ?? ''} ${styles.compact ?? ''}` : styles.title
-        }
-      >
-        {title}
-      </h1>
+      {subtitle === undefined ? (
+        heading
+      ) : (
+        <div className={styles.titles}>
+          {heading}
+          <p className={styles.subtitle}>{subtitle}</p>
+        </div>
+      )}
       {image !== undefined && <div className={styles.image}>{image}</div>}
     </div>
   )

@@ -1,7 +1,8 @@
 export const homeStrings = {
-  headline: 'On the programme',
+  tagline: 'CTO at WellD · Tech speaker',
   intro: {
     label: 'Speaker',
+    title: 'About',
     where: 'Talks in English and Italian',
   },
   talks: {

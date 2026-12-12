@@ -12,6 +12,17 @@
   font-size: clamp(40px, 6vw, 76px);
 }
 
+.titles {
+  min-width: 0;
+}
+
+.subtitle {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-mono);
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 700;
+}
+
 .header:not(:has(.image)) {
   display: block;
 }

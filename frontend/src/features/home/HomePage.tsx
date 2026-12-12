@@ -31,12 +31,16 @@ export const HomeView = ({ now = new Date(), content = defaultContent }: Props) 
 
   return (
     <>
-      <PageHeader title={t('home.headline')} documentTitle={t('common.siteName')} />
+      <PageHeader
+        title={profile.name}
+        subtitle={t('home.tagline')}
+        documentTitle={t('common.siteName')}
+      />
       <div className={styles.board}>
         <section className={[styles.slot, styles.intro].join(' ')}>
           <p className={styles.label}>{t('home.intro.label')}</p>
           <div>
-            <h2 className={styles.heading}>{profile.name}</h2>
+            <h2 className={styles.heading}>{t('home.intro.title')}</h2>
             <p className={styles.text}>{profile.bioShort}</p>
             <p className={styles.where}>
               <LanguageBadge language="en" /> <LanguageBadge language="it" />{' '}

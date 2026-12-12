@@ -206,6 +206,6 @@ describe('progressive loading of past appearances', () => {
 describe('History header', () => {
   it('shows one stage photo with its alt text', async () => {
     await renderWithRouter(<HistoryView appearances={[]} talks={talks} now={NOW} />)
-    expect(screen.getAllByRole('img', { name: /Cloud Day 2026/ })).toHaveLength(1)
+    expect(screen.getAllByRole('img', { name: /Devoxx Belgium 2026 stage/ })).toHaveLength(1)
   })
 })
