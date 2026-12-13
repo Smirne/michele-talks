@@ -115,6 +115,8 @@
   format: talk
   languages: [en, it]
   topics: [AI-assisted development, Agentic coding, Game development]
+  links:
+    - { label: Play Devoxx After Dark, url: 'https://devoxx-after-dark.vercel.app/3d.html' }
 
 - slug: what-the-aot-cache-actually-costs
   hidden: true
