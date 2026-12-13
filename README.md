@@ -1,8 +1,16 @@
 # Michele Talks
 
-Personal speaker website: profile, available talks, talk history, a creative talks graph and a contact form.
+The personal speaker website of Michele Giacobazzi: profile, available talks, every appearance on
+stage, a talks graph, and the way to get in touch. Live at https://michele-talks.vercel.app.
 
-A full-stack TypeScript monorepo: **Hono** backend + **React + TypeScript + Vite** frontend.
+**A static site with no runtime backend.** Content lives as typed YAML in `frontend/content/`,
+validated at build time and prerendered to one HTML page per route. There is no contact form,
+no CMS and no database: visitors write by email (a `mailto:` link) or book a call.
+
+The repository is a TypeScript monorepo from a template: the **React + TypeScript + Vite**
+frontend is the product. `backend/` is the template's **Hono** service, kept building and tested
+so the template can be upgraded, but it holds no product features and is never deployed
+(specs/001-site-foundation).
 
 > ⚠️ **Rigor tier: `mvp` — not production-ready.**
 > MVP: coverage is advisory in CI (SAST and the security floor still block).
@@ -13,15 +21,18 @@ A full-stack TypeScript monorepo: **Hono** backend + **React + TypeScript + Vite
 ```bash
 mise install        # install pinned tools (node, pnpm)
 mise run install    # install backend + frontend dependencies
-mise run dev        # start backend + frontend in dev mode
+mise run frontend:dev   # the site, with hot reload
 ```
+
+`mise run dev` also starts the unused backend; you don't need it to work on the site.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `backend/` | Hono API service (TypeScript, Zod-OpenAPI) |
-| `frontend/` | React + TypeScript + Vite SPA |
+| `frontend/` | The site: React + TypeScript + Vite, prerendered |
+| `frontend/content/` | The content: profile, talks, appearances (YAML) and media |
+| `backend/` | Template scaffolding (Hono). Not part of the product, not deployed |
 | `specs/` | Spec-driven workflow artifacts (see `specs/README.md`) |
 | `mise.toml` | Root tool pins + aggregate tasks |
 | `.forge/manifest.json` | WellForge generation manifest (upgrade contract) |
@@ -59,8 +70,21 @@ spec-driven development workflow.
 
 Local setup per clone: `git config merge.ff only && git config pull.rebase true`.
 
-## Pending setup
+## Deployment
 
-- **Hosting / deploy**: Vercel (static site, decided 2026-11-20). Config in `frontend/vercel.json`; import the GitHub repo in Vercel with **Root Directory `frontend`**. Every PR gets a preview URL, `main` is production. `backend/` is not deployed.
-- **Contact form email provider** (e.g. Resend): its API key goes in the machine-local mise file locally and in a GitHub secret for CI/deploy, once the contact feature is built.
+Vercel, static (decided 2026-11-20). The project's **Root Directory is `frontend`**, configured by
+`frontend/vercel.json`: build command, clean URLs, immutable caching for hashed assets, and the
+security headers (CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy`). Every PR gets a
+preview URL; `main` is production. Vercel Web Analytics is the only third-party script, and it
+sets no cookies (see `/privacy`).
+
+To change content, edit `frontend/content/*.yaml` and open a PR: the build fails with a list of
+problems if the content does not validate.
+
+## Not set up
+
+- **Custom domain**: the site is on `michele-talks.vercel.app`. A custom domain means changing
+  `SITE_URL` in `frontend/vite.config.ts` and adding the domain in Vercel, so canonical URLs, share
+  images and the sitemap follow.
+- **Google Search Console**: not verified yet.
 - **groma CI action** (`MrLesk/groma.md-action`): optional, not added.
