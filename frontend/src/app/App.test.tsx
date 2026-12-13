@@ -133,7 +133,7 @@ describe('app shell', () => {
       expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1 }))
     })
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('On stage')
-    expect(document.title).toBe('On stage | Michele Talks')
+    expect(document.title).toBe('On stage | Michele Giacobazzi')
   })
 
   it('gives Home and Profile the speaker name as h1, with their own titles', async () => {
@@ -144,7 +144,7 @@ describe('app shell', () => {
       await router.navigate({ to: '/profile' })
     })
     await waitFor(() => {
-      expect(document.title).toBe('Profile | Michele Talks')
+      expect(document.title).toBe('Profile | Michele Giacobazzi')
     })
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(content.profile.name)
     await waitFor(() => {
@@ -154,7 +154,7 @@ describe('app shell', () => {
 
   it('sets the title on Not found', async () => {
     await renderAt('/nowhere')
-    expect(document.title).toBe('Page not found | Michele Talks')
+    expect(document.title).toBe('Page not found | Michele Giacobazzi')
   })
 
   it('focuses the h1 after back/forward navigation too', async () => {
@@ -163,7 +163,7 @@ describe('app shell', () => {
       await router.navigate({ to: '/contact' })
     })
     await waitFor(() => {
-      expect(document.title).toBe('Contact | Michele Talks')
+      expect(document.title).toBe('Contact | Michele Giacobazzi')
     })
     await act(async () => {
       router.history.back()

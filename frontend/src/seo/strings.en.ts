@@ -3,7 +3,7 @@ export const seoStrings = {
   home: {
     shareTitle: '{name} — talks',
     description:
-      '{name}, CTO and co-founder of WellD: talks on Kubernetes, energy communities, JVM performance and AI-assisted development, with slides, recordings and a kit for organisers.',
+      '{name}: building software, leading engineering teams and exploring what comes next. Talks on cloud-native engineering, Java and the JVM, software craftsmanship, AI-assisted development and energy, with slides, recordings and a kit for organisers.',
   },
   talks: {
     description:
