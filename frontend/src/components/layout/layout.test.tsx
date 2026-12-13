@@ -18,6 +18,14 @@ describe('SiteLayout footer', () => {
     expect(logo.getAttribute('src')).toMatch(/welld-logo-white/)
     expect(footer.querySelectorAll('img')).toHaveLength(1)
   })
+
+  it('links the privacy and legal page', async () => {
+    await renderWithRouter(<SiteLayout>content</SiteLayout>)
+    const footer = screen.getByRole('contentinfo')
+    expect(
+      within(footer).getByRole('link', { name: 'Privacy and legal' }).getAttribute('href')
+    ).toBe('/privacy')
+  })
 })
 
 describe('PageHeader', () => {

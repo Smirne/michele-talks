@@ -9,6 +9,7 @@ const PAGES = [
   ['/talks/lego4scrum', 'Lego4Scrum', 'Lego4Scrum | Michele Talks'],
   ['/on-stage', 'On stage', 'On stage | Michele Talks'],
   ['/contact', 'Contact', 'Contact | Michele Talks'],
+  ['/privacy', 'Privacy and legal', 'Privacy and legal | Michele Talks'],
 ] as const
 
 test.describe('without JavaScript', () => {

@@ -2,7 +2,7 @@ import type { Plugin } from 'vite'
 import { loadContent } from './content.ts'
 
 /** The static pages, besides one page per published talk. Keep in step with `src/app/router.tsx`. */
-const PAGES = ['/', '/profile', '/talks', '/on-stage', '/contact']
+const PAGES = ['/', '/profile', '/talks', '/on-stage', '/contact', '/privacy']
 
 export const sitemapXml = (siteUrl: string, talkSlugs: readonly string[]): string => {
   const urls = [...PAGES, ...talkSlugs.map((s) => `/talks/${s}`)]

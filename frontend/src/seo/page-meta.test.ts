@@ -20,7 +20,7 @@ beforeAll(() => {
 afterEach(cleanup)
 
 describe('pageMetas', () => {
-  it('has the five pages, one page per published talk, and Not found', () => {
+  it('has the six pages, one page per published talk, and Not found', () => {
     expect(metas.map((m) => m.path)).toEqual([
       '/',
       '/profile',
@@ -28,6 +28,7 @@ describe('pageMetas', () => {
       ...content.talks.map((t) => `/talks/${t.slug}`),
       '/on-stage',
       '/contact',
+      '/privacy',
       '/404',
     ])
   })
