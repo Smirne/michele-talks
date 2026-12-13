@@ -72,6 +72,12 @@
   background: var(--mint);
 }
 
+.caption {
+  margin: var(--space-1) 0 0;
+  font-weight: 800;
+  text-align: center;
+}
+
 .credit {
   margin: var(--space-1) 0 0;
   font-family: var(--font-mono);

@@ -27,6 +27,9 @@ export const commonStrings = {
     fullPhoto: 'Full photo',
   },
   stage: {
+    caption: '{event} · {date}',
+    gallery: 'Stage photos',
+    open: ', open the stage photo gallery',
     alt: {
       talks:
         'Michele Giacobazzi with the other Robot Games finalists on the Devoxx Belgium 2026 stage',

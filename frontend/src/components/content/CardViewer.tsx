@@ -1,20 +1,35 @@
-import { useRef, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { CreditLine } from '@/components/credit'
 import type { Credit } from '@/content/schema'
 import { t } from '@/i18n/t'
 import styles from './CardViewer.module.css'
 
-type ViewerCard = { url: string; alt: string; credit?: Credit | undefined }
+export type ViewerCard = {
+  url: string
+  alt: string
+  credit?: Credit | undefined
+  /** A line shown above the credit, e.g. "<event> · <date>". */
+  caption?: string | undefined
+}
 
 type Props = {
   /** At least one card; the first is the thumbnail. `alt` is already resolved. */
   cards: ViewerCard[]
   /** Accessible name of the dialog. */
   label: string
+  /** The card the dialog opens at (default the first). */
+  start?: number | undefined
+  /** What the button shows instead of the first card's thumbnail. */
+  children?: ReactNode
+  /** Class of the button, replacing the thumbnail style. */
+  triggerClassName?: string | undefined
 }
 
-/** A thumbnail button that opens the social card(s) in a native modal `<dialog>`. */
-export const CardViewer = ({ cards, label }: Props) => {
+/**
+ * A button (by default a thumbnail of the first card) that opens the cards in a native
+ * modal `<dialog>`, with previous/next when there are several.
+ */
+export const CardViewer = ({ cards, label, start = 0, children, triggerClassName }: Props) => {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const thumbRef = useRef<HTMLButtonElement>(null)
   const [index, setIndex] = useState(0)
@@ -32,14 +47,16 @@ export const CardViewer = ({ cards, label }: Props) => {
       <button
         type="button"
         ref={thumbRef}
-        className={styles.thumb}
+        className={triggerClassName ?? styles.thumb}
         onClick={() => {
-          setIndex(0)
+          setIndex(start)
           setOpen(true)
           dialogRef.current?.showModal()
         }}
       >
-        <img src={first.url} alt={first.alt} className={styles.thumbImage} loading="lazy" />
+        {children ?? (
+          <img src={first.url} alt={first.alt} className={styles.thumbImage} loading="lazy" />
+        )}
       </button>
       <dialog
         ref={dialogRef}
@@ -56,6 +73,9 @@ export const CardViewer = ({ cards, label }: Props) => {
         }}
       >
         {open && <img src={current.url} alt={current.alt} className={styles.full} />}
+        {open && current.caption !== undefined && (
+          <p className={styles.caption}>{current.caption}</p>
+        )}
         {open && current.credit !== undefined && (
           <p className={styles.credit}>
             <CreditLine credit={current.credit} />

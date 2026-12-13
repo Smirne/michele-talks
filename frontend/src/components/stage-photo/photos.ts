@@ -2,6 +2,7 @@ import betterSoftware from '@/assets/stage/contact-better-software-2026.webp'
 import devoxxOnStage from '@/assets/stage/history-devoxx-belgium-2026.webp'
 import devoxx from '@/assets/stage/talks-devoxx-belgium-2026.webp'
 import type { Credit } from '@/content/schema'
+import type { PhotoRef } from './gallery'
 
 type StagePhotoEntry = {
   src: string
@@ -9,6 +10,10 @@ type StagePhotoEntry = {
   fit?: 'crop' | 'whole'
   /** The uncropped original, linked under a crop (the licence of the Devoxx photos asks for it). */
   fullUrl?: string
+  /** The same photo in the stage gallery; clicking the page photo opens the gallery there. */
+  from: PhotoRef
+  /** Show "<event> · <date>" of `from` under the photo. */
+  captioned?: boolean
 }
 
 /** Licence and author of the Devoxx Belgium photos (Flickr account bejug, CC BY-NC-ND 4.0). */
@@ -26,11 +31,22 @@ export const devoxxCredit = (photoId: string): Credit => ({
  */
 export const STAGE_PHOTOS: Record<'talks' | 'history' | 'contact', StagePhotoEntry> = {
   // CC BY-NC-ND: shown whole and only resized, never cropped.
-  talks: { src: devoxx, credit: devoxxCredit('55580685219'), fit: 'whole' },
+  talks: {
+    src: devoxx,
+    credit: devoxxCredit('55580685219'),
+    fit: 'whole',
+    from: { appearance: 'devoxx-belgium-2026', card: 0 },
+  },
   history: {
     src: devoxxOnStage,
     credit: devoxxCredit('55580633743'),
     fullUrl: 'https://www.flickr.com/photos/bejug/55580633743/',
+    from: { appearance: 'devoxx-belgium-2026', card: 1 },
+    captioned: true,
   },
-  contact: { src: betterSoftware, credit: { by: 'GrUSP' } },
+  contact: {
+    src: betterSoftware,
+    credit: { by: 'GrUSP' },
+    from: { appearance: 'better-software-2026', card: 3 },
+  },
 }

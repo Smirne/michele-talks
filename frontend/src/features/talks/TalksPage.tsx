@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import defaultContent from 'virtual:content'
 import { TalkCard } from '@/components/content'
 import { PageHeader } from '@/components/layout'
-import { STAGE_PHOTOS, StagePhoto } from '@/components/stage-photo'
+import { PageStagePhoto } from '@/components/stage-photo'
 import type { Talk } from '@/content/schema'
 import { t } from '@/i18n/t'
 import styles from './TalksPage.module.css'
@@ -12,10 +12,7 @@ export const TalksView = ({ talks: all }: { talks: readonly Talk[] }) => {
   const talks = all.filter((talk) => talk.offered)
   return (
     <>
-      <PageHeader
-        title={t('common.nav.talks')}
-        image={<StagePhoto {...STAGE_PHOTOS.talks} alt={t('common.stage.alt.talks')} />}
-      />
+      <PageHeader title={t('common.nav.talks')} image={<PageStagePhoto page="talks" />} />
       {talks.length === 0 ? (
         <p className={styles.empty}>
           {t('talks.empty.prefix')}

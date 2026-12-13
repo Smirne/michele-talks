@@ -112,10 +112,11 @@ export const loadContent = (dir: string): Content => {
         ? a
         : {
             ...a,
-            cards: cards.map(({ src, alt, credit }) => ({
+            cards: cards.map(({ src, alt, credit, stage }) => ({
               url: path.join(dir, src),
               ...(alt === undefined ? {} : { alt }),
               ...(credit === undefined ? {} : { credit }),
+              ...(stage === undefined ? {} : { stage }),
             })),
           }
     ),

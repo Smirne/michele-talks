@@ -21,8 +21,43 @@
   object-fit: contain;
 }
 
-.credit {
+.open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.open:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: 14px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.captionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
   margin-top: var(--space-2);
+}
+
+.caption {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.credit {
   overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: 12px;

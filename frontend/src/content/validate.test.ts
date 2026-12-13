@@ -135,6 +135,27 @@ describe('validateContent', () => {
     )
   })
 
+  it('rejects a third stage photo on one appearance', () => {
+    const card = { src: 'media/cards/a.webp', stage: true }
+    const errors = errorsOf(raw({ appearances: [{ ...appearance, cards: [card, card, card] }] }))
+    expect(errors).toEqual([
+      expect.objectContaining({
+        file: 'appearances.yaml',
+        item: 'meetup-2026',
+        field: 'cards',
+        message: 'at most 2 stage photos per appearance',
+      }),
+    ])
+  })
+
+  it('accepts two stage photos beside other cards', () => {
+    const card = { src: 'media/cards/a.webp' }
+    const photo = { ...card, stage: true }
+    expect(validateContent(raw({ appearances: [{ ...appearance, cards: [card, photo, photo] }] })).ok).toBe(
+      true
+    )
+  })
+
   it('rejects an appearance that is neither online nor has city and country', () => {
     const noPlace = omit(appearance, 'city', 'country')
     expect(errorsOf(raw({ appearances: [noPlace] }))).toContainEqual(

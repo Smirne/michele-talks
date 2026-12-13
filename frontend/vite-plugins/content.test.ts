@@ -70,11 +70,27 @@ describe('loadContent', () => {
         ['voxxed-days-ticino-2015', 1],
         ['voxxed-days-ticino-2027', 1],
         ['voxxed-days-zurich-2027', 1],
-        ['better-software-2026', 3],
+        ['better-software-2026', 4],
         ['green-software-italia-sustainability-month-2026', 2],
       ])
     )
     expect(withCards).toHaveLength(16)
+  })
+
+  it('marks the chosen stage photos of the real content, at most two per appearance', () => {
+    const { appearances } = loadContent(path.resolve(import.meta.dirname, '../content'))
+    const stage = appearances.flatMap((a) =>
+      (a.cards ?? []).filter((c) => c.stage === true).map((c) => [a.id, path.basename(c.url)])
+    )
+    expect(stage).toEqual([
+      ['devoxx-belgium-2026', 'devoxx-belgium-2026-1.webp'],
+      ['devoxx-belgium-2026', 'devoxx-belgium-2026-2.webp'],
+      ['devfest-milano-2026', 'devfest-milano-2026-3.webp'],
+      ['devfest-milano-2026', 'devfest-milano-2026-4.webp'],
+      ['cloud-day-2026', 'cloud-day-2026-3.webp'],
+      ['better-software-2026', 'better-software-2026-2.webp'],
+      ['better-software-2026', 'better-software-2026-4.webp'],
+    ])
   })
 
   it('fails when a content file is missing', () => {

@@ -74,10 +74,15 @@ test.describe('invite at 375px (AC-2.3, AC-2.4)', () => {
       .getByRole('heading', { name: 'Invite me to speak' })
       .locator('xpath=ancestor::section[1]')
     expect(await position(invite)).toBe('static')
-    const intro = page.getByRole('heading', { name: 'Michele Giacobazzi', level: 2 })
+    const intro = page
+      .getByRole('heading', { name: 'About', level: 2 })
       .locator('xpath=ancestor::section[1]')
     const next = page.getByRole('region', { name: /^(Next|Recently)$/ })
-    const [sb, ib, nb] = [await intro.boundingBox(), await invite.boundingBox(), await next.boundingBox()]
+    const [sb, ib, nb] = [
+      await intro.boundingBox(),
+      await invite.boundingBox(),
+      await next.boundingBox(),
+    ]
     expect(ib?.y ?? 0).toBeGreaterThan((sb?.y ?? 0) + (sb?.height ?? 0) - 1)
     expect(nb?.y ?? 0).toBeGreaterThan((ib?.y ?? 0) + (ib?.height ?? 0) - 1)
   })
@@ -96,7 +101,8 @@ test.describe('invite at 375px (AC-2.3, AC-2.4)', () => {
       if (top !== null) tops.push(Math.round(top))
     }
     expect(tops.length).toBeGreaterThan(5)
-    for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeGreaterThanOrEqual((tops[i - 1] ?? 0) - 40)
+    for (let i = 1; i < tops.length; i++)
+      expect(tops[i]).toBeGreaterThanOrEqual((tops[i - 1] ?? 0) - 40)
   })
 
   test('talk page: the invite is not fixed or sticky', async ({ page }) => {
