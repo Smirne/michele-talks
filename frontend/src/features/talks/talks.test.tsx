@@ -225,6 +225,20 @@ describe('offered: false and new fields (002)', () => {
     expect(screen.queryByText('Adapts to the event.')).toBeNull()
   })
 
+  it('labels each fact: duration, level, format, language', async () => {
+    await renderWithRouter(<TalkDetailView talk={talk} now={NOW} appearances={[]} />)
+    const facts = Object.fromEntries(
+      [...document.querySelectorAll('dl dt')].map((dt) => [
+        dt.textContent,
+        dt.nextElementSibling?.textContent,
+      ])
+    )
+    expect(facts.Duration).toBe('45 minutes')
+    expect(facts.Format).toBe('Workshop')
+    expect(Object.keys(facts)).toEqual(expect.arrayContaining(['Duration', 'Level', 'Format']))
+    expect(Object.keys(facts).some((k) => k.startsWith('Language'))).toBe(true)
+  })
+
   it('shows level range, duration range, co-hosts and quickie in the page meta', async () => {
     await renderWithRouter(
       <TalkDetailView
@@ -241,7 +255,7 @@ describe('offered: false and new fields (002)', () => {
     )
     expect(screen.getByText('Beginner–Intermediate')).toBeTruthy()
     expect(screen.getByText('6–8 hours')).toBeTruthy()
-    expect(screen.getByText('With Matteo Codogno')).toBeTruthy()
+    expect(screen.getByText('Matteo Codogno')).toBeTruthy()
     expect(screen.getByText('Quickie')).toBeTruthy()
   })
 

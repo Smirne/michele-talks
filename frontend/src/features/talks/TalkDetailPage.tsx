@@ -5,9 +5,9 @@ import {
   LanguageBadge,
   NEW_TAB,
   TopicTags,
-  formatCoHosts,
   formatDuration,
   formatLevel,
+  formatNames,
 } from '@/components/content'
 import { PageHeader } from '@/components/layout'
 import type { Appearance, Talk } from '@/content/schema'
@@ -49,17 +49,39 @@ export const TalkDetailView = ({
       <div className={styles.head}>
         <PageHeader title={talk.title} size="compact" />
         {!talk.offered && <p className={styles.retired}>{t('talks.detail.noLongerOffered')}</p>}
-        <p className={styles.meta}>
-          <span>{formatDuration(talk.durationMinutes)}</span>
-          <span>{formatLevel(talk.level)}</span>
-          <span>{t(`content.format.${talk.format}` as const)}</span>
-          {talk.coHosts !== undefined && <span>{formatCoHosts(talk.coHosts)}</span>}
-          <span className={styles.badges}>
-            {talk.languages.map((l) => (
-              <LanguageBadge key={l} language={l} />
-            ))}
-          </span>
-        </p>
+        {/* The facts an organiser checks first, each with its label. */}
+        <dl className={styles.meta}>
+          <div className={styles.fact}>
+            <dt>{t('talks.detail.facts.duration')}</dt>
+            <dd>{formatDuration(talk.durationMinutes)}</dd>
+          </div>
+          <div className={styles.fact}>
+            <dt>{t('talks.detail.facts.level')}</dt>
+            <dd>{formatLevel(talk.level)}</dd>
+          </div>
+          <div className={styles.fact}>
+            <dt>{t('talks.detail.facts.format')}</dt>
+            <dd>{t(`content.format.${talk.format}` as const)}</dd>
+          </div>
+          <div className={styles.fact}>
+            <dt>
+              {talk.languages.length > 1
+                ? t('talks.detail.facts.languages')
+                : t('talks.detail.facts.language')}
+            </dt>
+            <dd className={styles.badges}>
+              {talk.languages.map((l) => (
+                <LanguageBadge key={l} language={l} />
+              ))}
+            </dd>
+          </div>
+          {talk.coHosts !== undefined && (
+            <div className={styles.fact}>
+              <dt>{t('talks.detail.facts.coHosts')}</dt>
+              <dd>{formatNames(talk.coHosts)}</dd>
+            </div>
+          )}
+        </dl>
         <TopicTags topics={talk.topics} />
       </div>
       <div className={styles.aside}>

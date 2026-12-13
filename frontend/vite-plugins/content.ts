@@ -86,6 +86,22 @@ export const readWebpSize = (bytes: Buffer): { width: number; height: number } |
 export const readImageSize = (bytes: Buffer): { width: number; height: number } | undefined =>
   readJpegSize(bytes) ?? readWebpSize(bytes)
 
+/** The small copy `pnpm thumbs` makes of a card (cards/thumbs/<name>.webp), when it exists. */
+const thumbOf = (
+  dir: string,
+  src: string
+): { thumb?: { url: string; width: number; height: number } } => {
+  const file = path.join(
+    dir,
+    path.dirname(src),
+    'thumbs',
+    path.basename(src).replace(/\.(jpe?g|png)$/i, '.webp')
+  )
+  if (!existsSync(file)) return {}
+  const size = readWebpSize(readFileSync(file))
+  return size === undefined ? {} : { thumb: { url: file, ...size } }
+}
+
 const photoDownloadError = (message: string): ContentValidationError =>
   new ContentValidationError([
     { file: 'profile.yaml', item: 'profile', field: 'photoDownload', message },
@@ -155,6 +171,7 @@ export const loadContent = (dir: string): Content => {
             cards: cards.map(({ src, alt, credit, stage }) => ({
               url: path.join(dir, src),
               ...readImageSize(readFileSync(path.join(dir, src))),
+              ...thumbOf(dir, src),
               ...(alt === undefined ? {} : { alt }),
               ...(credit === undefined ? {} : { credit }),
               ...(stage === undefined ? {} : { stage }),
@@ -193,6 +210,13 @@ export const contentPlugin = (options: { dir: string }): Plugin => {
         (u, i) => `import card${String(i)} from ${JSON.stringify(u)}`
       )
       const cardMap = cardUrls.map((u, i) => `  ${JSON.stringify(u)}: card${String(i)},`)
+      const thumbUrls = content.appearances.flatMap((a) =>
+        (a.cards ?? []).flatMap((c) => (c.thumb === undefined ? [] : [c.thumb.url]))
+      )
+      const thumbImports = thumbUrls.map(
+        (u, i) => `import thumb${String(i)} from ${JSON.stringify(u)}`
+      )
+      const thumbMap = thumbUrls.map((u, i) => `  ${JSON.stringify(u)}: thumb${String(i)},`)
       return [
         `import photo from ${JSON.stringify(photo)}`,
         `import photoDownloadUrl from ${JSON.stringify(content.profile.photoDownload.url)}`,
@@ -200,11 +224,14 @@ export const contentPlugin = (options: { dir: string }): Plugin => {
           ? 'const photoSmall = undefined'
           : `import photoSmall from ${JSON.stringify(content.profile.photoSmall)}`,
         ...cardImports,
+        ...thumbImports,
         `const content = ${JSON.stringify(content)}`,
         `const cardUrls = {\n${cardMap.join('\n')}\n}`,
+        `const thumbUrls = {\n${thumbMap.join('\n')}\n}`,
         'const { photoDownload } = content.profile',
         'const appearances = content.appearances.map((a) => a.cards === undefined ? a :',
-        '  { ...a, cards: a.cards.map((c) => ({ ...c, url: cardUrls[c.url] })) })',
+        '  { ...a, cards: a.cards.map((c) => ({ ...c, url: cardUrls[c.url],',
+        '    ...(c.thumb === undefined ? {} : { thumb: { ...c.thumb, url: thumbUrls[c.thumb.url] } }) })) })',
         'export default { ...content, appearances, profile: { ...content.profile, photo,',
         '  ...(photoSmall === undefined ? {} : { photoSmall }),',
         '  photoDownload: { ...photoDownload, url: photoDownloadUrl } } }',

@@ -44,13 +44,30 @@
 .meta {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-3);
+  gap: var(--space-2) var(--space-4);
   margin: 0 0 var(--space-2);
   padding: var(--space-1) 0;
+}
+
+/* A fact: a small mono label over its value. */
+.fact {
+  display: grid;
+  gap: 2px;
+}
+
+.fact dt {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fact dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .badges {
