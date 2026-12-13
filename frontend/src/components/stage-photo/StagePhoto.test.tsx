@@ -33,6 +33,21 @@ describe('StagePhoto', () => {
     expect(screen.getByRole('link', { name: 'CC BY-NC-ND 4.0' })).toBeTruthy()
   })
 
+  it('links the full photo after the credit when the photo is a crop', () => {
+    const { container } = render(
+      <StagePhoto
+        src="/a.webp"
+        alt="Ada on stage"
+        credit={{ by: 'Grace' }}
+        fullUrl="https://example.com/full"
+      />
+    )
+    expect(container.querySelector('figcaption')?.textContent).toBe('Photo: Grace · Full photo')
+    expect(screen.getByRole('link', { name: 'Full photo' }).getAttribute('href')).toBe(
+      'https://example.com/full'
+    )
+  })
+
   it('shows a plain credit without links when no URL is known', () => {
     const { container } = render(
       <StagePhoto src="/a.webp" alt="Ada on stage" credit={{ by: 'Grace' }} />

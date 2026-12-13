@@ -51,6 +51,9 @@ const levelOrder = ['beginner', 'intermediate', 'advanced'] as const
 
 const positiveInt = z.number().int().positive()
 
+/** Stage photos one appearance may add to the gallery. */
+export const MAX_STAGE_PHOTOS = 2
+
 const coHosts = z.array(nonEmpty).min(1, 'needs at least one name')
 
 /** Who took a photo, and under which licence when it is not the owner's own. */
@@ -112,10 +115,24 @@ export const appearanceSchema = z
     note: nonEmpty.optional(),
     coHosts: coHosts.optional(),
     eventUrl: httpUrl.optional(),
-    /** Social cards of the event; `src` is relative to the content folder, like `profile.photo`. */
+    /**
+     * Pictures of the event; `src` is relative to the content folder, like `profile.photo`.
+     * `stage: true` marks a photo taken on stage (not a badge or promo card): those make up
+     * the stage photo gallery, at most two per appearance.
+     */
     cards: z
-      .array(z.object({ src: nonEmpty, alt: nonEmpty.optional(), credit: creditSchema.optional() }))
+      .array(
+        z.object({
+          src: nonEmpty,
+          alt: nonEmpty.optional(),
+          credit: creditSchema.optional(),
+          stage: z.boolean().optional(),
+        })
+      )
       .min(1)
+      .refine((cards) => cards.filter((c) => c.stage === true).length <= MAX_STAGE_PHOTOS, {
+        error: `at most ${String(MAX_STAGE_PHOTOS)} stage photos per appearance`,
+      })
       .optional(),
     resources: z
       .array(z.object({ type: z.enum(['slides', 'video'], 'unknown type'), url: httpUrl, language }))
@@ -138,7 +155,12 @@ export type Talk = z.infer<typeof talkSchema>
 export type RawAppearance = z.infer<typeof appearanceSchema>
 
 /** A social card as the app sees it: `url` is the fingerprinted asset. */
-export type Card = { url: string; alt?: string | undefined; credit?: Credit | undefined }
+export type Card = {
+  url: string
+  alt?: string | undefined
+  credit?: Credit | undefined
+  stage?: boolean | undefined
+}
 
 /** An appearance as the app sees it: `cards` carry resolved urls. */
 export type Appearance = Omit<RawAppearance, 'cards'> & { cards?: Card[] }

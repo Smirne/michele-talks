@@ -33,7 +33,7 @@ const firstTalk = content.talks[0]
 if (!firstTalk) throw new Error('the real content has no talks')
 
 const ROUTES: [string, string][] = [
-  ['On the programme', '/'],
+  [content.profile.name, '/'],
   [content.profile.name, '/profile'],
   ['Talks', '/talks'],
   [firstTalk.title, `/talks/${firstTalk.slug}`],
@@ -136,9 +136,9 @@ describe('app shell', () => {
     expect(document.title).toBe('On stage | Michele Talks')
   })
 
-  it('gives Home the headline "On the programme" and Profile the speaker name, with their own titles', async () => {
+  it('gives Home and Profile the speaker name as h1, with their own titles', async () => {
     const { router } = await renderAt('/')
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('On the programme')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(content.profile.name)
     expect(document.title).toBe('Michele Talks')
     await act(async () => {
       await router.navigate({ to: '/profile' })

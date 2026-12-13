@@ -24,15 +24,18 @@ export const commonStrings = {
   credit: {
     photo: 'Photo:',
     separator: ' · ',
+    fullPhoto: 'Full photo',
   },
   stage: {
+    caption: '{event} · {date}',
+    gallery: 'Stage photos',
+    open: ', open the stage photo gallery',
     alt: {
       talks:
         'Michele Giacobazzi with the other Robot Games finalists on the Devoxx Belgium 2026 stage',
-      history:
-        'Michele Giacobazzi on stage at Cloud Day 2026, in front of a screen showing his name and the talk title',
+      history: 'Michele Giacobazzi speaking into a microphone on the Devoxx Belgium 2026 stage',
       contact:
-        'Michele Giacobazzi facilitating a roundtable at the Codemotion Tech Lead Summit 2026',
+        'Michele Giacobazzi presenting at Better Software 2026, gesturing towards the audience',
     },
   },
   notFound: {
