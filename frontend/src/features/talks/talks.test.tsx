@@ -117,7 +117,7 @@ describe('TalkDetailView', () => {
         ]}
       />
     )
-    const summary = screen.getByText('Also given as (2)')
+    const summary = screen.getByText('Also given as (2 other titles)')
     expect(summary.closest('details')?.open).toBe(false)
     const list = summary.nextElementSibling as HTMLElement
     const items = within(list).getAllByRole('listitem')

@@ -1,7 +1,12 @@
 # Speaker profile. Edited by hand; validated at build (specs/001-site-foundation).
 name: Michele Giacobazzi
 photo: media/michele-giacobazzi.jpg
+# 480 px WebP of the same photo, loaded where the photo is shown small (Home, Profile at 1x).
+photoSmall: media/michele-giacobazzi-480.webp
 photoAlt: Portrait of Michele Giacobazzi
+
+# Home speaks in the first person; the bios (Profile, organiser kit) stay in the third.
+homeIntro: "I'm Michele Giacobazzi, CTO and co-founder at WellD. I speak about cloud-native engineering, Java and the JVM, software craftsmanship, AI-assisted development, and the intersection between technology and energy."
 
 bioShort: "A Java developer at heart, Michele Giacobazzi is CTO and co-founder of WellD. He works on cloud-native systems on Kubernetes, with a particular eye on JVM and container optimisation, and is bringing AI agents into his teams, always with quality and craftsmanship in mind."
 

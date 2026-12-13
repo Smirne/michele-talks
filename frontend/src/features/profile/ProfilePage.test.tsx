@@ -65,11 +65,9 @@ describe('Profile', () => {
     ).toEqual(profile.topics)
   })
 
-  it('mentions WellD with a link to www.welld.ch', async () => {
+  it('does not repeat the WellD sentence after the topics (the bio already says it)', async () => {
     await renderWithRouter(<ProfileView profile={profile} />)
-    expect(screen.getByRole('link', { name: 'WellD' }).getAttribute('href')).toBe(
-      'https://www.welld.ch'
-    )
+    expect(screen.queryByText(/software company in Italy and Switzerland/)).toBeNull()
   })
 
   it('closes with links to the talks and the contact page', async () => {

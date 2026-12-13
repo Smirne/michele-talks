@@ -79,6 +79,14 @@ test.describe('talk content update (002)', () => {
     )
   })
 
+  test('the agents talk page links the game itself', async ({ page }) => {
+    await ready(page, '/talks/agents-built-the-graphics')
+    await expect(page.getByRole('link', { name: 'Play Devoxx After Dark' })).toHaveAttribute(
+      'href',
+      'https://devoxx-after-dark.vercel.app/3d.html'
+    )
+  })
+
   test('History lists both Voxxed Days Ticino rows; 2015 links to a page saying No longer offered', async ({
     page,
   }) => {

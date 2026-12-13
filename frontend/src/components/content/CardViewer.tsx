@@ -6,11 +6,17 @@ import styles from './CardViewer.module.css'
 
 export type ViewerCard = {
   url: string
+  width?: number | undefined
+  height?: number | undefined
   alt: string
   credit?: Credit | undefined
   /** A line shown above the credit, e.g. "<event> · <date>". */
   caption?: string | undefined
 }
+
+/** The width/height attributes, when the card's pixel size is known. */
+const dims = (c: ViewerCard) =>
+  c.width === undefined || c.height === undefined ? {} : { width: c.width, height: c.height }
 
 type Props = {
   /** At least one card; the first is the thumbnail. `alt` is already resolved. */
@@ -55,7 +61,13 @@ export const CardViewer = ({ cards, label, start = 0, children, triggerClassName
         }}
       >
         {children ?? (
-          <img src={first.url} alt={first.alt} className={styles.thumbImage} loading="lazy" />
+          <img
+            src={first.url}
+            alt={first.alt}
+            className={styles.thumbImage}
+            loading="lazy"
+            {...dims(first)}
+          />
         )}
       </button>
       <dialog
@@ -72,7 +84,7 @@ export const CardViewer = ({ cards, label, start = 0, children, triggerClassName
           thumbRef.current?.focus()
         }}
       >
-        {open && <img src={current.url} alt={current.alt} className={styles.full} />}
+        {open && <img src={current.url} alt={current.alt} className={styles.full} {...dims(current)} />}
         {open && current.caption !== undefined && (
           <p className={styles.caption}>{current.caption}</p>
         )}

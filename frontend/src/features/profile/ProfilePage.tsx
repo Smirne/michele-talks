@@ -1,7 +1,6 @@
 import defaultContent from 'virtual:content'
 import { ButtonLink } from '@/components/content'
 import { PageHeader } from '@/components/layout'
-import { WELLD_URL } from '@/components/layout/SiteLayout'
 import { ProfilePhoto } from '@/components/profile-photo'
 import type { Profile } from '@/content/schema'
 import { t } from '@/i18n/t'
@@ -20,7 +19,18 @@ export const ProfileView = ({ profile }: { profile: Profile }) => (
     />
     <div className={styles.layout}>
       <div className={styles.photo}>
-        <ProfilePhoto src={profile.photo} alt={profile.photoAlt} name={profile.name} />
+        <ProfilePhoto
+          src={profile.photo}
+          alt={profile.photoAlt}
+          name={profile.name}
+          size={profile.photoSize}
+          small={
+            profile.photoSmall === undefined || profile.photoSmallWidth === undefined
+              ? undefined
+              : { src: profile.photoSmall, width: profile.photoSmallWidth }
+          }
+          sizes="(max-width: 820px) 280px, 320px"
+        />
       </div>
       <div className={styles.text}>
         {profile.bios.en.extended.map((paragraph) => (
@@ -36,10 +46,6 @@ export const ProfileView = ({ profile }: { profile: Profile }) => (
             <li key={topic}>{topic}</li>
           ))}
         </ul>
-        <p className={styles.welld}>
-          {t('profile.welld.prefix')} <a href={WELLD_URL}>{t('profile.welld.link')}</a>
-          {t('profile.welld.suffix')}
-        </p>
         <div className={styles.actions}>
           <ButtonLink to="/talks">{t('profile.closing.talks')}</ButtonLink>
           <ButtonLink variant="secondary" to="/contact">

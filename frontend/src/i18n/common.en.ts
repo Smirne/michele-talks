@@ -1,6 +1,8 @@
 export const commonStrings = {
   siteName: 'Michele Talks',
   documentTitle: '{page} | {site}',
+  /** Home's document title: the name first, for search. */
+  homeTitle: '{name} — talks and speaker profile',
   skipLink: 'Skip to content',
   nav: {
     label: 'Main',

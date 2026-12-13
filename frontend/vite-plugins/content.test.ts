@@ -122,7 +122,7 @@ describe('the real content in frontend/content', () => {
     expect(coffeetech).toMatchObject({
       event: 'Coffeetech',
       date: '2025-11-14',
-      city: 'Genova',
+      city: 'Genoa',
       country: 'Italy',
       language: 'it',
       sessionTitle:

@@ -4,8 +4,9 @@ import { isUpcoming } from '@/lib/schedule'
 /** The totals start here: before 2025 there is a single talk (the owner's call). */
 export const FROM_YEAR = 2025
 
-/** The strip: the 24 months up to the last appearance (or this month), cadence at a glance. */
-export const MONTHS_SHOWN = 24
+/** How wide a month with no appearance is, against 1 for a month with one: gaps stay visible
+ * as time, without empty stretches taking most of the strip. */
+export const EMPTY_MONTH_WIDTH = 0.3
 
 /** The short name of a talk: its title before the first colon. */
 export const shortTitle = (title: string): string => title.split(':')[0]?.trim() ?? title
@@ -25,11 +26,14 @@ export type StripDot = {
   stack: number
 }
 
-export type YearSpan = { year: number; startColumn: number; months: number }
+/** A calendar year of the strip: its first column, its month count and its total width. */
+export type YearSpan = { year: number; startColumn: number; months: number; width: number }
 
 export type StageStrip = {
-  /** The calendar years the 24 columns cover, each with its first column and month count. */
+  /** The calendar years the columns cover, each with its first column and month count. */
   years: YearSpan[]
+  /** One width per month column: 1 with an appearance, `EMPTY_MONTH_WIDTH` without. */
+  widths: number[]
   dots: StripDot[]
   /** Tallest stack, at least 1: the strip's height in dots. */
   height: number
@@ -47,9 +51,9 @@ const monthOf = (iso: string) => Number(iso.slice(5, 7)) - 1
 const monthIndex = (iso: string) => yearOf(iso) * 12 + monthOf(iso)
 
 /**
- * The stage strip: every appearance of the last 24 months as a dot in its month, stacked when
- * a month has several, plus the totals an organiser asks first. Totals count appearances given
- * since `FROM_YEAR`, not upcoming ones.
+ * The stage strip: every appearance since January of `FROM_YEAR` as a dot in its month, stacked
+ * when a month has several, plus the totals an organiser asks first. The strip and the totals
+ * cover the same span. Empty months are narrower. Totals count given appearances, not upcoming.
  */
 export const buildStageStrip = (
   talks: readonly Talk[],
@@ -66,13 +70,19 @@ export const buildStageStrip = (
     now.getFullYear() * 12 + now.getMonth(),
     monthIndex(sorted[sorted.length - 1]?.date ?? '')
   )
-  const startIndex = endIndex - MONTHS_SHOWN + 1
+  const startIndex = FROM_YEAR * 12
+  const filled = new Set(sorted.map((a) => monthIndex(a.date) - startIndex))
+  const widths: number[] = []
   const years: YearSpan[] = []
   for (let i = startIndex; i <= endIndex; i++) {
+    const width = filled.has(i - startIndex) ? 1 : EMPTY_MONTH_WIDTH
+    widths.push(width)
     const year = Math.floor(i / 12)
     const last = years[years.length - 1]
-    if (last?.year === year) last.months += 1
-    else years.push({ year, startColumn: i - startIndex, months: 1 })
+    if (last?.year === year) {
+      last.months += 1
+      last.width += width
+    } else years.push({ year, startColumn: i - startIndex, months: 1, width })
   }
 
   const shown = new Map(talks.filter((t) => !t.hidden).map((t) => [t.slug, t.title]))
@@ -114,6 +124,7 @@ export const buildStageStrip = (
   const cities = new Set(given.flatMap((a) => (a.city === undefined ? [] : [a.city])))
   return {
     years,
+    widths,
     dots,
     height: Math.max(1, ...perColumn.values()),
     total: given.length,

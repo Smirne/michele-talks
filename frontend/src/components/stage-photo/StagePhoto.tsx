@@ -8,6 +8,9 @@ type Props = {
   src: string
   /** Describes the photo; never empty (a stage photo is content, not decoration). */
   alt: string
+  /** Pixel size of the file, for the width/height attributes. */
+  width?: number | undefined
+  height?: number | undefined
   /** Photographer or source, shown under the photo when known. */
   credit?: Credit | undefined
   /**
@@ -28,6 +31,8 @@ type Props = {
 export const StagePhoto = ({
   src,
   alt,
+  width,
+  height,
   credit,
   fit = 'crop',
   fullUrl,
@@ -39,6 +44,7 @@ export const StagePhoto = ({
     <img
       src={src}
       alt={alt}
+      {...(width === undefined || height === undefined ? {} : { width, height })}
       className={[styles.img, fit === 'whole' ? styles.whole : undefined].filter(Boolean).join(' ')}
     />
   )

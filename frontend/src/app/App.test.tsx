@@ -123,7 +123,7 @@ describe('app shell', () => {
 
   it('moves focus to the new h1 and sets the title when a nav link is activated', async () => {
     await renderAt('/')
-    expect(document.title).toBe('Michele Talks')
+    expect(document.title).toBe('Michele Giacobazzi — talks and speaker profile')
     fireEvent.click(
       within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', {
         name: 'On stage',
@@ -139,7 +139,7 @@ describe('app shell', () => {
   it('gives Home and Profile the speaker name as h1, with their own titles', async () => {
     const { router } = await renderAt('/')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(content.profile.name)
-    expect(document.title).toBe('Michele Talks')
+    expect(document.title).toBe('Michele Giacobazzi — talks and speaker profile')
     await act(async () => {
       await router.navigate({ to: '/profile' })
     })
@@ -170,7 +170,7 @@ describe('app shell', () => {
       await Promise.resolve()
     })
     await waitFor(() => {
-      expect(document.title).toBe('Michele Talks')
+      expect(document.title).toBe('Michele Giacobazzi — talks and speaker profile')
       expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1 }))
     })
   })
