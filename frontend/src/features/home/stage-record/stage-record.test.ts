@@ -35,7 +35,7 @@ describe('buildStageStrip', () => {
     expect(buildStageStrip([], [], now)).toBeNull()
   })
 
-  it('shows the 24 months up to the last appearance; totals count given ones since 2025', () => {
+  it('runs from January 2025 to the last appearance, like the totals, narrowing empty months', () => {
     const r = buildStageStrip(
       [talk('a')],
       [
@@ -46,15 +46,21 @@ describe('buildStageStrip', () => {
       ],
       now
     )
-    expect(r?.years).toEqual([
-      { year: 2025, startColumn: 0, months: 9 },
-      { year: 2026, startColumn: 9, months: 12 },
-      { year: 2027, startColumn: 21, months: 3 },
+    // Widths: 1 per month with an appearance, 0.3 per empty month (rounded: float sums).
+    expect(
+      r?.years.map((y) => [y.year, y.startColumn, y.months, Number(y.width.toFixed(1))])
+    ).toEqual([
+      [2025, 0, 12, 5],
+      [2026, 12, 12, 3.6],
+      [2027, 24, 3, 1.6],
     ])
     expect(r?.dots.map((d) => [d.id, d.column])).toEqual([
-      ['x', 2],
-      ['next', 23],
+      ['early', 1],
+      ['x', 5],
+      ['next', 26],
     ])
+    expect(r?.widths).toHaveLength(27)
+    expect([r?.widths[1], r?.widths[5], r?.widths[26], r?.widths[0]]).toEqual([1, 1, 1, 0.3])
     expect(r?.total).toBe(2)
     expect(r?.firstYear).toBe(2025)
   })
@@ -81,9 +87,9 @@ describe('buildStageStrip', () => {
       now
     )
     expect(r?.dots.map((d) => [d.id, d.column, d.stack, d.upcoming])).toEqual([
-      ['c', 14, 0, false],
-      ['a', 23, 0, true],
-      ['b', 23, 1, true],
+      ['c', 12, 0, false],
+      ['a', 21, 0, true],
+      ['b', 21, 1, true],
     ])
     expect(r?.height).toBe(2)
   })

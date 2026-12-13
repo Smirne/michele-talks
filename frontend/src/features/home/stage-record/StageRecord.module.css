@@ -34,7 +34,7 @@
 /* Month columns, stacked from the bottom; a solid guide where each year starts. */
 .strip {
   display: grid;
-  grid-template-columns: repeat(var(--months), minmax(0, 1fr));
+  grid-template-columns: var(--columns);
   grid-template-rows: repeat(var(--height), var(--dot));
   gap: 3px 0;
   margin: 0;
@@ -45,7 +45,7 @@
 
 .years {
   display: grid;
-  grid-template-columns: repeat(var(--months), minmax(0, 1fr));
+  grid-template-columns: var(--columns);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;

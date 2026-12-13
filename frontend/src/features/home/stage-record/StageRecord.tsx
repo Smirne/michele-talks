@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { formatDate } from '@/components/content'
 import type { Appearance, Talk } from '@/content/schema'
 import { t } from '@/i18n/t'
-import { buildStageStrip, MONTHS_SHOWN, type StripDot } from './stage-record'
+import { buildStageStrip, type StripDot } from './stage-record'
 import styles from './StageRecord.module.css'
 
 type Props = {
@@ -17,11 +17,22 @@ const dotClass = (language: Appearance['language'], upcoming: boolean) =>
     .filter(Boolean)
     .join(' ')
 
-/** Tooltip side: open to the right near the left edge, to the left near the right edge. */
-const tipSide = (column: number, months: number) =>
-  column < months / 4 ? styles.tipStart : column >= (months * 3) / 4 ? styles.tipEnd : ''
+/** Tooltip side: open to the right near the left edge, to the left near the right edge.
+ * `at` is the column's centre as a share of the strip's width, 0 to 1. */
+const tipSide = (at: number) => (at < 0.25 ? styles.tipStart : at >= 0.75 ? styles.tipEnd : '')
 
-const Dot = ({ dot, height, months }: { dot: StripDot; height: number; months: number }) => {
+/** Each column's centre as a share of the strip's width, from the column widths. */
+const centres = (widths: readonly number[]): number[] => {
+  const total = widths.reduce((sum, w) => sum + w, 0)
+  let before = 0
+  return widths.map((w) => {
+    const at = (before + w / 2) / total
+    before += w
+    return at
+  })
+}
+
+const Dot = ({ dot, height, at }: { dot: StripDot; height: number; at: number }) => {
   const details = t(dot.upcoming ? 'home.stage.dotUpcoming' : 'home.stage.dot', {
     event: dot.event,
     date: formatDate(dot.date),
@@ -30,10 +41,7 @@ const Dot = ({ dot, height, months }: { dot: StripDot; height: number; months: n
   const label =
     dot.talk === null ? details : t('home.stage.dotTalk', { talk: dot.talk.title, details })
   const tip = (
-    <span
-      className={[styles.tip, tipSide(dot.column, months)].filter(Boolean).join(' ')}
-      aria-hidden="true"
-    >
+    <span className={[styles.tip, tipSide(at)].filter(Boolean).join(' ')} aria-hidden="true">
       {dot.talk !== null && <strong className={styles.tipTalk}>{dot.talk.title}</strong>}
       {t('home.stage.tip', { event: dot.event, date: formatDate(dot.date) })}
     </span>
@@ -61,7 +69,7 @@ const Dot = ({ dot, height, months }: { dot: StripDot; height: number; months: n
 }
 
 /**
- * The talks graph (spike 006), Home size: one strip of the last two years, a dot per
+ * The talks graph (spike 006), Home size: one strip since the totals' first year, a dot per
  * appearance stacked by month (shape and colour give the language), and the totals an
  * organiser asks first. The dots are a list whose items name event, date and language.
  */
@@ -69,7 +77,11 @@ export const StageRecord = ({ talks, appearances, now }: Props) => {
   const strip = buildStageStrip(talks, appearances, now)
   if (strip === null) return null
   const { years } = strip
-  const gridStyle = { '--months': MONTHS_SHOWN, '--height': strip.height } as CSSProperties
+  const at = centres(strip.widths)
+  const gridStyle = {
+    '--columns': strip.widths.map((w) => `minmax(0, ${String(w)}fr)`).join(' '),
+    '--height': strip.height,
+  } as CSSProperties
 
   return (
     <section className={styles.record} aria-labelledby="stage-record">
@@ -119,7 +131,7 @@ export const StageRecord = ({ talks, appearances, now }: Props) => {
             />
           ))}
           {strip.dots.map((dot) => (
-            <Dot key={dot.id} dot={dot} height={strip.height} months={MONTHS_SHOWN} />
+            <Dot key={dot.id} dot={dot} height={strip.height} at={at[dot.column] ?? 0.5} />
           ))}
         </ul>
         <div className={styles.years} aria-hidden="true">
@@ -129,8 +141,8 @@ export const StageRecord = ({ talks, appearances, now }: Props) => {
               className={y.startColumn > 0 ? styles.yearStart : undefined}
               style={{ gridColumn: `${String(y.startColumn + 1)} / span ${String(y.months)}` }}
             >
-              {/* A year with under three months shown has no room for its label. */}
-              {y.months >= 3 ? y.year : ''}
+              {/* A year narrower than two full months has no room for its label. */}
+              {y.width >= 2 ? y.year : ''}
             </span>
           ))}
         </div>

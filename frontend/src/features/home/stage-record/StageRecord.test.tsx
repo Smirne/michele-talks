@@ -51,14 +51,14 @@ const dotItem = (event: string) => {
 describe('StageRecord', () => {
   it('draws one dot per appearance in its month column and stack row, with a year guide', async () => {
     await render([at('a', '2025-07-05'), at('b', '2025-07-20'), at('c', '2026-06-01')])
-    const list = screen.getByRole('list', { name: /from 2024 to 2026/ })
-    // Two dots in July 2025 (column 0 of 24 starts July 2024 -> index 12), one in June 2026.
-    expect(dotItem('a').style.gridColumn).toBe('13')
-    expect(dotItem('b').style.gridColumn).toBe('13')
+    const list = screen.getByRole('list', { name: /from 2025 to 2026/ })
+    // Column 0 is January 2025: two dots in July 2025 (index 6), one in June 2026 (index 17).
+    expect(dotItem('a').style.gridColumn).toBe('7')
+    expect(dotItem('b').style.gridColumn).toBe('7')
     expect(dotItem('a').style.gridRow).not.toBe(dotItem('b').style.gridRow)
-    expect(dotItem('c').style.gridColumn).toBe('24')
-    // The 24 months touch three calendar years, so two year guides.
-    expect(list.querySelectorAll(':scope > li[aria-hidden="true"]')).toHaveLength(2)
+    expect(dotItem('c').style.gridColumn).toBe('18')
+    // Two calendar years, so one year guide.
+    expect(list.querySelectorAll(':scope > li[aria-hidden="true"]')).toHaveLength(1)
   })
 
   it('marks language by class and explains it in the legend', async () => {
