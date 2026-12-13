@@ -119,10 +119,9 @@ test.describe('Contact (AC-3.1, AC-3.2)', () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await ready(page, '/contact')
-    await expect(page.getByRole('region', { name: 'Email' }).getByRole('link')).toHaveAttribute(
-      'href',
-      /^mailto:/
-    )
+    await expect(
+      page.getByRole('region', { name: 'Email' }).getByRole('link', { name: 'Write me an email' })
+    ).toHaveAttribute('href', /^mailto:/)
     const items = page.getByRole('list', { name: 'Elsewhere online' }).getByRole('listitem')
     expect(await items.count()).toBeGreaterThan(1)
     const tops = await items.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top))

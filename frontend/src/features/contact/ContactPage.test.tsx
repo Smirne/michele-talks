@@ -40,6 +40,14 @@ describe('Contact', () => {
     expect(link.textContent).toBe('ada@example.com')
   })
 
+  it('offers a button that opens an email, beside the visible address', async () => {
+    await renderWithRouter(<ContactView profile={profile} />)
+    const button = screen.getByRole('link', { name: 'Write me an email' })
+    expect(button.getAttribute('href')).toBe('mailto:ada@example.com')
+    expect(button.className).toMatch(/button/)
+    expect(screen.getByText('ada@example.com')).toBeTruthy()
+  })
+
   it('shows the email in its own box, separate from the profile links', async () => {
     await renderWithRouter(<ContactView profile={profile} />)
     const emailBox = screen.getByRole('region', { name: 'Email' })
@@ -47,7 +55,7 @@ describe('Contact', () => {
       within(emailBox)
         .getAllByRole('link')
         .map((l) => l.textContent)
-    ).toEqual(['ada@example.com'])
+    ).toEqual(['ada@example.com', 'Write me an email'])
     const list = screen.getByRole('list', { name: 'Elsewhere online' })
     expect(
       within(list)
