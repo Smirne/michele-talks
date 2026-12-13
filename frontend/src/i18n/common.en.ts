@@ -24,6 +24,7 @@ export const commonStrings = {
   credit: {
     photo: 'Photo:',
     separator: ' · ',
+    fullPhoto: 'Full photo',
   },
   stage: {
     alt: {

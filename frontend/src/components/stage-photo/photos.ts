@@ -3,7 +3,13 @@ import devoxxOnStage from '@/assets/stage/history-devoxx-belgium-2026.webp'
 import devoxx from '@/assets/stage/talks-devoxx-belgium-2026.webp'
 import type { Credit } from '@/content/schema'
 
-type StagePhotoEntry = { src: string; credit?: Credit; fit?: 'crop' | 'whole' }
+type StagePhotoEntry = {
+  src: string
+  credit?: Credit
+  fit?: 'crop' | 'whole'
+  /** The uncropped original, linked under a crop (the licence of the Devoxx photos asks for it). */
+  fullUrl?: string
+}
 
 /** Licence and author of the Devoxx Belgium photos (Flickr account bejug, CC BY-NC-ND 4.0). */
 export const devoxxCredit = (photoId: string): Credit => ({
@@ -15,12 +21,16 @@ export const devoxxCredit = (photoId: string): Credit => ({
 
 /**
  * Stage photos by page. On stage uses a crop of a Devoxx Belgium photo (CC BY-NC-ND): cropping
- * is an adaptation, so it is used with the photographer's OK, still credited. Contact's Better
- * Software photo is used with its author's OK; no credit line.
+ * is an adaptation, so it is used with the photographer's OK, credited and linked to the full
+ * photo. Contact's Better Software photo is credited to GrUSP, the conference organiser.
  */
 export const STAGE_PHOTOS: Record<'talks' | 'history' | 'contact', StagePhotoEntry> = {
   // CC BY-NC-ND: shown whole and only resized, never cropped.
   talks: { src: devoxx, credit: devoxxCredit('55580685219'), fit: 'whole' },
-  history: { src: devoxxOnStage, credit: devoxxCredit('55580633743') },
-  contact: { src: betterSoftware },
+  history: {
+    src: devoxxOnStage,
+    credit: devoxxCredit('55580633743'),
+    fullUrl: 'https://www.flickr.com/photos/bejug/55580633743/',
+  },
+  contact: { src: betterSoftware, credit: { by: 'GrUSP' } },
 }
