@@ -29,6 +29,6 @@ synced: 2026-12-13
 - [x] T3: Gallery dialog from the page photo, On stage caption — refs: AC-1.1, AC-1.3, AC-1.4, AC-1.5, AC-2.1, AC-2.2 — deps: T2
   - touch: `frontend/src/components/stage-photo/*`, `frontend/src/components/content/CardViewer*`, `frontend/src/components/content/PhotoDialog*`, `frontend/src/components/content/index.ts`, `frontend/src/features/*/*Page.tsx`, `frontend/src/i18n/common.en.ts`, `frontend/e2e/*`
   - done when: unit and e2e tests open the gallery, step through it, close it with focus back
-- [ ] T4: All gates green, spec status → done — refs: all — deps: T3
+- [x] T4: All gates green, spec status → done — refs: all ACs — deps: T3
   - touch: `specs/007-stage-photo-gallery/*`
   - done when: lint, typecheck, unit, e2e and build pass
