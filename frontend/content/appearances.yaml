@@ -73,6 +73,7 @@
         src: media/cards/aeit-conference-2026-1.webp,
         alt: 'AEIT Conference 2026 cover: Rome landmarks above the organiser and IEEE sponsor logos',
       }
+  eventUrl: 'https://convegni.aeit.it/misw8/struttura/pagedin.php?web=aeit2026&page_cod=home&page_mod=open'
 
 - id: devoxx-belgium-2026
   event: 'Devoxx Belgium 2026: Robot Games finalists session'
@@ -176,6 +177,7 @@
     - { src: media/cards/green-software-italia-sustainability-month-2026-2.webp }
   talk: from-kubernetes-to-kilowatts
   sessionTitle: "SPARklE – Gestione intelligente dell'energia"
+  eventUrl: 'https://www.greensoftwareitalia.org/'
 
 - id: codemotion-tech-lead-summit-2026
   event: Codemotion Tech Lead Summit
@@ -316,6 +318,9 @@
   sessionTitle: 'Filiere energetiche rinnovabili: il progetto SPARklE per le Comunità di Energia Aggregate'
   coHosts: [Roberto Catanzariti]
   note: 'A talk focused on the domain: renewable energy communities, flexibility, and how a software platform can help.'
+  eventUrl: 'https://dihliguria.it/258-coffeetech-filiere-energetiche-rinnovabili-il-progetto-sparkle-per-le-comunita-di-energia-aggregate/'
+  resources:
+    - { type: video, language: it, url: 'https://www.youtube.com/watch?v=tNUGRZEb9a8' }
 
 - id: crafted-software
   event: 'Crafted Software meetup — TCP Night: Lightning talks'
