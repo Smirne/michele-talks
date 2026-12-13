@@ -51,6 +51,10 @@ const routeTree = rootRoute.addChildren([
     '/contact',
     lazyRouteComponent(() => import('@/features/contact'), 'ContactPage')
   ),
+  child(
+    '/privacy',
+    lazyRouteComponent(() => import('@/features/legal'), 'PrivacyPage')
+  ),
 ])
 
 export const createAppRouter = (options: { history?: RouterHistory } = {}) =>

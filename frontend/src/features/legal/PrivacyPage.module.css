@@ -1,0 +1,38 @@
+.board {
+  max-width: 72ch;
+}
+
+.row {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  padding: var(--space-3);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-hard);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.text {
+  margin: 0;
+}
+
+.email {
+  color: var(--ink);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.updated {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}

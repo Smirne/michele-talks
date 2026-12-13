@@ -51,6 +51,9 @@ export const SiteLayout = ({ children }: { children: ReactNode }) => {
               </li>
             ))}
           </ul>
+          <Link to="/privacy" className={styles.footerLegal}>
+            {t('common.footer.privacy')}
+          </Link>
         </div>
       </footer>
     </div>

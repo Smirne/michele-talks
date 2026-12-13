@@ -16,6 +16,10 @@ export const seoStrings = {
   contact: {
     description: 'Invite {name} to speak at your conference or meetup: email him or book a call.',
   },
+  privacy: {
+    description:
+      'Who runs the personal site of {name}, and what it collects: no cookies, cookieless page counts by Vercel Web Analytics.',
+  },
   talkImageAlt: '"{title}", a talk by {name}',
   defaultImageAlt: "{name}'s portrait beside his name, on the site's yellow sticker look",
 } as const

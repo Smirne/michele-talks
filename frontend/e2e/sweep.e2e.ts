@@ -13,6 +13,7 @@ const ROUTES = [
   ['No longer offered', '/talks/repetition-is-bad'],
   ['On stage', '/on-stage'],
   ['Contact', '/contact'],
+  ['Privacy and legal', '/privacy'],
   ['Not found', '/no-such-page'],
 ] as const
 

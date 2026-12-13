@@ -14,6 +14,7 @@ export const commonStrings = {
     role: 'CTO and co-founder @',
     profiles: 'Profiles',
     welld: 'WellD',
+    privacy: 'Privacy and legal',
   },
   mascot: {
     alt: {

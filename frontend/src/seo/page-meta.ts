@@ -184,6 +184,11 @@ export const pageMetas = (content: Content, siteUrl: string): PageMeta[] => {
       jsonLd: [person(content, siteUrl)],
     }),
     site({
+      path: '/privacy',
+      title: documentTitle(t('legal.title')),
+      description: t('seo.privacy.description', { name }),
+    }),
+    site({
       path: '/404',
       title: documentTitle(t('common.notFound.title')),
       description: t('common.notFound.body'),
