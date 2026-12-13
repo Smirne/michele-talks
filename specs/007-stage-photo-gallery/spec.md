@@ -1,7 +1,8 @@
 ---
 id: '007'
 slug: stage-photo-gallery
-status: in-progress
+status: done
+done: 2026-12-13
 rigor: mvp
 created: 2026-12-13
 approved: 2026-12-13

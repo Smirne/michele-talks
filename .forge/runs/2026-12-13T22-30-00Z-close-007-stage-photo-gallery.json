@@ -1,0 +1,28 @@
+{
+  "schema": "wellforge-run/v3",
+  "run_id": "2026-12-13T22-30-00Z-close-007-stage-photo-gallery",
+  "command": "done",
+  "feature": "007-stage-photo-gallery",
+  "rigor": "mvp",
+  "rigor_recorded": null,
+  "terse": false,
+  "control_run_id": null,
+  "plugin_version": "2.66.0",
+  "started": "2026-12-13T22:30:00Z",
+  "agents": [
+    {"agent": "main-loop", "tasks": ["T1", "T2", "T3"], "outcome": "completed", "note": "built in the main loop on PR #20, merged as b93752c"},
+    {"agent": "wellforge:quality-engineer", "tasks": ["T1-T3"], "outcome": "PASS"}
+  ],
+  "worktree": {"mode": "main-tree", "reason": "single sequential track"},
+  "collision_events": [],
+  "env_faults": [],
+  "drift_events": [
+    {"what": "owner added JUG Milano and ContainerDay photos after approval; spec Decisions amended", "resolved": true, "route": "spec Decisions"}
+  ],
+  "verdicts": {"qe": "PASS"},
+  "security": {"dispatched": false, "matched_rules": [], "notes": ["mvp: static site, no input or auth change; CI secret scan (betterleaks) passed on b93752c"]},
+  "fix_rounds": {"used": 0, "extensions": []},
+  "result": "completed",
+  "tokens": null,
+  "cost": null
+}
