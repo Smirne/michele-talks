@@ -103,6 +103,19 @@ describe('app shell', () => {
     )
   })
 
+  // AC-3.2 (specs/001): the Profile page mentions WellD and links to www.welld.ch. The only link
+  // is the site-wide footer one (the bio paragraph names WellD as plain text).
+  it('the Profile page mentions WellD and links to www.welld.ch (AC-3.2)', async () => {
+    await renderAt('/profile')
+    expect(within(screen.getByRole('main')).getAllByText(/WellD/).length).toBeGreaterThan(0)
+    expect(
+      screen
+        .getAllByRole('link', { name: 'WellD' })
+        .map((a) => a.getAttribute('href'))
+        .includes('https://www.welld.ch')
+    ).toBe(true)
+  })
+
   it('shows the name, the WellD role and the main profiles in the footer', async () => {
     await renderAt('/')
     const footer = screen.getByRole('contentinfo')
