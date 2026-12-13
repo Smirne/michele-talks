@@ -12,9 +12,16 @@ frontend is the product. `backend/` is the template's **Hono** service, kept bui
 so the template can be upgraded, but it holds no product features and is never deployed
 (specs/001-site-foundation).
 
-> ⚠️ **Rigor tier: `mvp` — not production-ready.**
-> MVP: coverage is advisory in CI (SAST and the security floor still block).
-> This is tracked debt — raise it with `/wellforge:promote` before shipping; never lower a tier silently.
+> **Rigor tier: `mvp`, by choice.** This is a static site: no backend, no forms, no accounts and
+> no stored visitor data. The `production` tier adds a retro plan, an LM-judge eval and blocking
+> coverage to every feature. It was trialled on the largest feature in December 2026 and judged
+> not worth it here ([the verdict](docs/rigor-trial-2026-12/verdict.md)).
+>
+> What CI enforces today, as required checks on every pull request to `main`: secret scan, linear
+> history, Conventional Commits, and, for each service, lint, typecheck, unit tests, a production
+> dependency audit (high and above) and Semgrep SAST. Coverage and the mutation score are measured
+> and reported but do not block. The Playwright e2e suite (`mise run frontend:e2e`) and the
+> production build (`mise run build`) run locally, not in CI. Vercel builds the site on each deploy.
 
 ## Quickstart
 

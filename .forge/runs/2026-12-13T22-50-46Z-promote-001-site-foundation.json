@@ -1,0 +1,35 @@
+{
+  "schema": "wellforge-run/v3",
+  "run_id": "2026-12-13T22-50-46Z-promote-001-site-foundation",
+  "command": "promote",
+  "feature": "001-site-foundation",
+  "rigor": "production",
+  "rigor_recorded": "mvp",
+  "from": "mvp",
+  "to": "production",
+  "terse": false,
+  "control_run_id": null,
+  "plugin_version": "2.80.0",
+  "started": "2026-12-13T22:50:46Z",
+  "agents": [
+    {"agent": "wellforge:architect", "tasks": ["retro plan.md"], "outcome": "completed"},
+    {"agent": "wellforge:quality-engineer", "tasks": ["T1-T11"], "outcome": "PASS"},
+    {"agent": "wellforge:owasp-reviewer", "tasks": ["frontend"], "outcome": "PASS WITH NOTES"}
+  ],
+  "worktree": {"mode": "main-tree-parallel", "reason": "architect writes docs only; QE adds two test files; reviewer is read-only"},
+  "collision_events": [],
+  "env_faults": [
+    {"what": "e2e port 4179 held by a vite preview from another worktree; rerun passed", "resolved": true}
+  ],
+  "drift_events": [
+    {"what": "History renamed On stage in #8 without a spec amendment; 001 design superseded by 005, AC-2.4 by 006", "resolved": false, "route": "spec amendments proposed in docs/rigor-trial-2026-12/001-retro-plan.md"}
+  ],
+  "verdicts": {"qe": "PASS", "security": "PASS"},
+  "revisions": {"qe": "c2c709f5c97fc2462d9c25258cd1566ad812f4dd", "security": "c2c709f5c97fc2462d9c25258cd1566ad812f4dd"},
+  "security": {"dispatched": true, "matched_rules": ["always_at_tier: production"], "notes": ["CSP allows vercel.live in production", "style-src unsafe-inline", "no HSTS/COOP pinned in vercel.json", "VITE_API_BASE_URL template residue"]},
+  "fix_rounds": {"used": 0, "extensions": []},
+  "result": "stopped",
+  "stop_reason": "trial: plan not owner-approved, eval not run; recommendation is to keep mvp (docs/rigor-trial-2026-12/verdict.md)",
+  "tokens": null,
+  "cost": null
+}
