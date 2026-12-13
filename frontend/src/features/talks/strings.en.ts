@@ -18,6 +18,14 @@ export const talksStrings = {
     back: 'All talks',
     abstract: 'Abstract',
     audience: 'Who it is for',
+    facts: {
+      duration: 'Duration',
+      level: 'Level',
+      format: 'Format',
+      language: 'Language',
+      languages: 'Languages',
+      coHosts: 'Given with',
+    },
     alsoGivenAs: {
       one: 'Also given as (1 other title)',
       other: 'Also given as ({count} other titles)',

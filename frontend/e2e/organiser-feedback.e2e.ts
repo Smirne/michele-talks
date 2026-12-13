@@ -55,7 +55,7 @@ test.describe('talk page at 375px (AC-4.7)', () => {
     await ready(page, `/talks/${longest.slug}`)
     const main = page.getByRole('main')
     const facts = await main
-      .locator('p', { hasText: /minutes|hour/i })
+      .locator('dl', { hasText: /minutes|hour/i })
       .first()
       .boundingBox()
     const aside = await main.getByRole('complementary').boundingBox()

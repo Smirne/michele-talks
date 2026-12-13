@@ -42,11 +42,13 @@ export const formatLevel = (level: Level): string =>
         to: t(`content.level.${level[1]}` as const),
       })
 
-/** "With A", "With A and B", "With A, B and C". */
-export const formatCoHosts = (names: readonly string[]): string => {
+/** "A", "A and B", "A, B and C". */
+export const formatNames = (names: readonly string[]): string => {
   const last = names[names.length - 1] ?? ''
   const head = names.slice(0, -1).join(', ')
-  return t('content.coHosts.with', {
-    names: head === '' ? last : t('content.coHosts.and', { head, last }),
-  })
+  return head === '' ? last : t('content.coHosts.and', { head, last })
 }
+
+/** "With A", "With A and B", "With A, B and C". */
+export const formatCoHosts = (names: readonly string[]): string =>
+  t('content.coHosts.with', { names: formatNames(names) })
