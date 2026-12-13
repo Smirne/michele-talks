@@ -6,6 +6,9 @@ import type { PhotoRef } from './gallery'
 
 type StagePhotoEntry = {
   src: string
+  /** Pixel size of the file, for the img width/height attributes. */
+  width: number
+  height: number
   credit?: Credit
   fit?: 'crop' | 'whole'
   /** The uncropped original, linked under a crop (the licence of the Devoxx photos asks for it). */
@@ -33,12 +36,16 @@ export const STAGE_PHOTOS: Record<'talks' | 'history' | 'contact', StagePhotoEnt
   // CC BY-NC-ND: shown whole and only resized, never cropped.
   talks: {
     src: devoxx,
+    width: 1600,
+    height: 884,
     credit: devoxxCredit('55580685219'),
     fit: 'whole',
     from: { appearance: 'devoxx-belgium-2026', card: 0 },
   },
   history: {
     src: devoxxOnStage,
+    width: 720,
+    height: 480,
     credit: devoxxCredit('55580633743'),
     fullUrl: 'https://www.flickr.com/photos/bejug/55580633743/',
     from: { appearance: 'devoxx-belgium-2026', card: 1 },
@@ -46,6 +53,8 @@ export const STAGE_PHOTOS: Record<'talks' | 'history' | 'contact', StagePhotoEnt
   },
   contact: {
     src: betterSoftware,
+    width: 720,
+    height: 480,
     credit: { by: 'GrUSP' },
     from: { appearance: 'better-software-2026', card: 3 },
   },

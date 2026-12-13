@@ -85,6 +85,8 @@ export const AppearanceRow = ({ appearance: a, talkTitle, linkTalk = true }: Pro
           <CardViewer
             cards={a.cards.map((c) => ({
               url: c.url,
+              width: c.width,
+              height: c.height,
               alt: c.alt ?? t('content.card.alt', { event: a.event }),
               credit: c.credit,
             }))}

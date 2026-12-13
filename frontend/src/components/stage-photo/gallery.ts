@@ -24,6 +24,8 @@ export const stageGallery = (
         ? [
             {
               url: c.url,
+              width: c.width,
+              height: c.height,
               alt: c.alt ?? t('content.card.alt', { event: a.event }),
               credit: c.credit,
               caption: stageCaption(a),

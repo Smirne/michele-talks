@@ -29,6 +29,8 @@ const bioVersions = z.object({ short: paragraphs, extended: paragraphs })
 export const profileSchema = z.object({
   name: nonEmpty,
   photo: nonEmpty,
+  /** A smaller copy of `photo` (WebP, e.g. 480 px) the pages load where the photo is small. */
+  photoSmall: nonEmpty.optional(),
   photoAlt: nonEmpty,
   /** Path relative to the content folder, like `photo`: the full-size JPEG organisers download. */
   photoDownload: nonEmpty,
@@ -159,6 +161,9 @@ export type RawAppearance = z.infer<typeof appearanceSchema>
 /** A social card as the app sees it: `url` is the fingerprinted asset. */
 export type Card = {
   url: string
+  /** Pixel size of the file, for the img width/height attributes. */
+  width?: number | undefined
+  height?: number | undefined
   alt?: string | undefined
   credit?: Credit | undefined
   stage?: boolean | undefined
@@ -170,7 +175,13 @@ export type Appearance = Omit<RawAppearance, 'cards'> & { cards?: Card[] }
 export type PhotoDownload = { url: string; format: 'JPG'; width: number; height: number }
 
 /** The profile as the app sees it: `photoDownload` is the resolved download. */
-export type Profile = Omit<RawProfile, 'photoDownload'> & { photoDownload: PhotoDownload }
+export type Profile = Omit<RawProfile, 'photoDownload'> & {
+  photoDownload: PhotoDownload
+  /** Pixel size of `photo`. */
+  photoSize?: { width: number; height: number } | undefined
+  /** Pixel width of `photoSmall`, for its srcset entry. */
+  photoSmallWidth?: number | undefined
+}
 
 /** Validated content as written in the files: hidden talks removed, `photoDownload` still a path. */
 export type ValidContent = {

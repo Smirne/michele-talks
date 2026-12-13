@@ -34,6 +34,9 @@
 
 .full {
   display: block;
+  /* The width/height attributes reserve the ratio; auto keeps the maxima from stretching it. */
+  width: auto;
+  height: auto;
   max-width: 90vw;
   max-height: calc(90vh - 80px);
   margin: 0 auto;

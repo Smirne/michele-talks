@@ -62,6 +62,30 @@ export const readJpegSize = (bytes: Buffer): { width: number; height: number } |
   return undefined
 }
 
+/** Pixel size of a WebP (lossy VP8, lossless VP8L or extended VP8X), or undefined. */
+export const readWebpSize = (bytes: Buffer): { width: number; height: number } | undefined => {
+  if (bytes.length < 30) return undefined
+  if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') {
+    return undefined
+  }
+  const chunk = bytes.toString('ascii', 12, 16)
+  if (chunk === 'VP8 ') {
+    return { width: bytes.readUInt16LE(26) & 0x3fff, height: bytes.readUInt16LE(28) & 0x3fff }
+  }
+  if (chunk === 'VP8L') {
+    const b = bytes.readUInt32LE(21)
+    return { width: (b & 0x3fff) + 1, height: ((b >> 14) & 0x3fff) + 1 }
+  }
+  if (chunk === 'VP8X') {
+    return { width: bytes.readUIntLE(24, 3) + 1, height: bytes.readUIntLE(27, 3) + 1 }
+  }
+  return undefined
+}
+
+/** Pixel size of a JPEG or WebP file's bytes, or undefined for any other format. */
+export const readImageSize = (bytes: Buffer): { width: number; height: number } | undefined =>
+  readJpegSize(bytes) ?? readWebpSize(bytes)
+
 const photoDownloadError = (message: string): ContentValidationError =>
   new ContentValidationError([
     { file: 'profile.yaml', item: 'profile', field: 'photoDownload', message },
@@ -93,6 +117,22 @@ export const loadContent = (dir: string): Content => {
   const size = readJpegSize(readFileSync(downloadPath))
   if (size === undefined) throw photoDownloadError(`${downloadRel} is not a JPEG image`)
 
+  // Undefined for an unknown format: the page then simply omits width/height.
+  const photoSize = readImageSize(readFileSync(photoPath))
+  const smallRel = result.content.profile.photoSmall
+  const smallPath = smallRel === undefined ? undefined : path.join(dir, smallRel)
+  if (smallPath !== undefined && !existsSync(smallPath)) {
+    throw new ContentValidationError([
+      {
+        file: 'profile.yaml',
+        item: 'profile',
+        field: 'photoSmall',
+        message: `no file at ${String(smallRel)} (relative to the content folder)`,
+      },
+    ])
+  }
+  const smallSize = smallPath === undefined ? undefined : readImageSize(readFileSync(smallPath))
+
   const missingCard = result.content.appearances.flatMap((a) =>
     (a.cards ?? [])
       .filter((card) => !existsSync(path.join(dir, card.src)))
@@ -114,6 +154,7 @@ export const loadContent = (dir: string): Content => {
             ...a,
             cards: cards.map(({ src, alt, credit, stage }) => ({
               url: path.join(dir, src),
+              ...readImageSize(readFileSync(path.join(dir, src))),
               ...(alt === undefined ? {} : { alt }),
               ...(credit === undefined ? {} : { credit }),
               ...(stage === undefined ? {} : { stage }),
@@ -123,6 +164,10 @@ export const loadContent = (dir: string): Content => {
     profile: {
       ...result.content.profile,
       photoDownload: { url: downloadPath, format: 'JPG', ...size },
+      ...(photoSize === undefined ? {} : { photoSize }),
+      ...(smallPath === undefined || smallSize === undefined
+        ? {}
+        : { photoSmall: smallPath, photoSmallWidth: smallSize.width }),
     },
   }
 }
@@ -151,6 +196,9 @@ export const contentPlugin = (options: { dir: string }): Plugin => {
       return [
         `import photo from ${JSON.stringify(photo)}`,
         `import photoDownloadUrl from ${JSON.stringify(content.profile.photoDownload.url)}`,
+        content.profile.photoSmall === undefined
+          ? 'const photoSmall = undefined'
+          : `import photoSmall from ${JSON.stringify(content.profile.photoSmall)}`,
         ...cardImports,
         `const content = ${JSON.stringify(content)}`,
         `const cardUrls = {\n${cardMap.join('\n')}\n}`,
@@ -158,6 +206,7 @@ export const contentPlugin = (options: { dir: string }): Plugin => {
         'const appearances = content.appearances.map((a) => a.cards === undefined ? a :',
         '  { ...a, cards: a.cards.map((c) => ({ ...c, url: cardUrls[c.url] })) })',
         'export default { ...content, appearances, profile: { ...content.profile, photo,',
+        '  ...(photoSmall === undefined ? {} : { photoSmall }),',
         '  photoDownload: { ...photoDownload, url: photoDownloadUrl } } }',
       ].join('\n')
     },

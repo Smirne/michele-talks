@@ -19,7 +19,18 @@ export const ProfileView = ({ profile }: { profile: Profile }) => (
     />
     <div className={styles.layout}>
       <div className={styles.photo}>
-        <ProfilePhoto src={profile.photo} alt={profile.photoAlt} name={profile.name} />
+        <ProfilePhoto
+          src={profile.photo}
+          alt={profile.photoAlt}
+          name={profile.name}
+          size={profile.photoSize}
+          small={
+            profile.photoSmall === undefined || profile.photoSmallWidth === undefined
+              ? undefined
+              : { src: profile.photoSmall, width: profile.photoSmallWidth }
+          }
+          sizes="(max-width: 820px) 280px, 320px"
+        />
       </div>
       <div className={styles.text}>
         {profile.bios.en.extended.map((paragraph) => (

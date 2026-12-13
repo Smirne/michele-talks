@@ -40,7 +40,13 @@ export const SiteLayout = ({ children }: { children: ReactNode }) => {
             <span>
               {t('common.footer.role')}{' '}
               <a href={WELLD_URL}>
-                <img src={welldLogo} alt={t('common.footer.welld')} className={styles.welldLogo} />
+                <img
+                  src={welldLogo}
+                  alt={t('common.footer.welld')}
+                  className={styles.welldLogo}
+                  width={47}
+                  height={18}
+                />
               </a>
             </span>
           </p>

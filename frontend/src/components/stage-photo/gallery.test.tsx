@@ -54,6 +54,8 @@ describe('stageGallery', () => {
     expect(stageGallery(appearances, now)).toEqual([
       {
         url: '/new.webp',
+        width: undefined,
+        height: undefined,
         alt: 'New stage',
         credit: { by: 'Grace' },
         caption: 'New Conf · 18 Nov 2026',
@@ -62,6 +64,8 @@ describe('stageGallery', () => {
       },
       {
         url: '/old.webp',
+        width: undefined,
+        height: undefined,
         alt: 'Old stage',
         credit: undefined,
         caption: 'Old Conf · 1 Mar 2025',
@@ -81,6 +85,24 @@ describe('stageGallery', () => {
     const gallery = stageGallery(content.appearances, now)
     for (const [page, photo] of Object.entries(STAGE_PHOTOS)) {
       expect(galleryIndex(gallery, photo.from), page).toBeGreaterThanOrEqual(0)
+    }
+  })
+})
+
+describe('stage photo sizes', () => {
+  it('gives every page photo the pixel size of its file', async () => {
+    const { readFileSync } = await import('node:fs')
+    const path = await import('node:path')
+    const { readWebpSize } = await import('../../../vite-plugins/content')
+    const files = {
+      talks: 'talks-devoxx-belgium-2026',
+      history: 'history-devoxx-belgium-2026',
+      contact: 'contact-better-software-2026',
+    } as const
+    for (const [page, file] of Object.entries(files)) {
+      const bytes = readFileSync(path.join(process.cwd(), `src/assets/stage/${file}.webp`))
+      const photo = STAGE_PHOTOS[page as keyof typeof files]
+      expect(readWebpSize(bytes), page).toEqual({ width: photo.width, height: photo.height })
     }
   })
 })
