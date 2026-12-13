@@ -6,7 +6,7 @@ import { prerenderPlugin } from './vite-plugins/prerender.ts'
 import { seoPlugin } from './vite-plugins/seo.ts'
 
 /** The production address, used for the sitemap and the share image. Change it with the domain. */
-const SITE_URL = 'https://michele-talks.vercel.app'
+const SITE_URL = 'https://giacobazzi.dev'
 const contentDir = path.resolve(import.meta.dirname, './content')
 
 export default defineConfig({

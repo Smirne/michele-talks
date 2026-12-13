@@ -25,7 +25,7 @@ export const SiteLayout = ({ children }: { children: ReactNode }) => {
         <div className={styles.headerInner}>
           {/* Not a nav item: aria-current stays with the nav link for Home. */}
           <Link to="/" className={styles.wordmark} aria-current={undefined}>
-            {t('common.brand')}
+            {t('common.siteName')}
           </Link>
           <MainNav />
         </div>

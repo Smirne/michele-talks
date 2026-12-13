@@ -1,8 +1,6 @@
 export const commonStrings = {
-  /** The site's identity: page titles, og:site_name, the WebSite schema. */
+  /** The site's identity: the header wordmark, page titles, og:site_name, the WebSite schema. */
   siteName: 'Michele Giacobazzi',
-  /** The speaking project's wordmark in the header. */
-  brand: 'Michele Talks',
   documentTitle: '{page} | {site}',
   /** Home's document title: the name first, for search. */
   homeTitle: '{name} — talks and speaker profile',
