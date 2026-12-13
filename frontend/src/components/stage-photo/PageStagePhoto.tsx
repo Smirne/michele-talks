@@ -14,10 +14,10 @@ type Props = {
 
 /**
  * A page's stage photo, opening the stage gallery at the same photo. When the photo it names
- * is not in the gallery (test fixtures), it is shown alone, without caption.
+ * is not in the gallery (test fixtures), it is shown alone, without a tooltip.
  */
 export const PageStagePhoto = ({ page, appearances = defaultContent.appearances, now }: Props) => {
-  const { from, captioned, ...photo } = STAGE_PHOTOS[page]
+  const { from, ...photo } = STAGE_PHOTOS[page]
   const photos = stageGallery(appearances, now)
   const start = galleryIndex(photos, from)
   const source = appearances.find((a) => a.id === from.appearance)
@@ -25,9 +25,7 @@ export const PageStagePhoto = ({ page, appearances = defaultContent.appearances,
     <StagePhoto
       {...photo}
       alt={t(`common.stage.alt.${page}`)}
-      caption={
-        captioned === true && start >= 0 && source !== undefined ? stageCaption(source) : undefined
-      }
+      tooltip={start >= 0 && source !== undefined ? stageCaption(source) : undefined}
       gallery={start >= 0 ? { photos, start } : undefined}
     />
   )

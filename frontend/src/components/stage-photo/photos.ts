@@ -15,8 +15,6 @@ type StagePhotoEntry = {
   fullUrl?: string
   /** The same photo in the stage gallery; clicking the page photo opens the gallery there. */
   from: PhotoRef
-  /** Show "<event> · <date>" of `from` under the photo. */
-  captioned?: boolean
 }
 
 /** Licence and author of the Devoxx Belgium photos (Flickr account bejug, CC BY-NC-ND 4.0). */
@@ -49,13 +47,12 @@ export const STAGE_PHOTOS: Record<'talks' | 'history' | 'contact', StagePhotoEnt
     credit: devoxxCredit('55580633743'),
     fullUrl: 'https://www.flickr.com/photos/bejug/55580633743/',
     from: { appearance: 'devoxx-belgium-2026', card: 1 },
-    captioned: true,
   },
   contact: {
     src: betterSoftware,
     width: 720,
     height: 480,
-    credit: { by: 'GrUSP' },
+    credit: { by: 'GrUSP', url: 'https://www.grusp.org/' },
     from: { appearance: 'better-software-2026', card: 3 },
   },
 }

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-// Feature 007: the stage photo gallery and the On stage caption.
+// Feature 007: the stage photo gallery and the header photos' event tooltip.
 
 const ready = async (page: Page, path: string) => {
   await page.goto(path)
@@ -12,10 +12,12 @@ test('On stage: the photo says where and when, and links the full photo (AC-2.1,
   page,
 }) => {
   await ready(page, '/on-stage')
-  const caption = page.getByRole('main').locator('figcaption').first()
-  await expect(caption).toContainText(
+  await expect(page.getByRole('main').locator('figure img').first()).toHaveAttribute(
+    'title',
     'Devoxx Belgium 2026: Robot Games finalists session · 8 Oct 2026'
   )
+  const caption = page.getByRole('main').locator('figcaption').first()
+  await expect(caption).not.toContainText('Robot Games')
   await expect(caption.getByRole('link', { name: 'Full photo' })).toHaveAttribute(
     'href',
     'https://www.flickr.com/photos/bejug/55580633743/'

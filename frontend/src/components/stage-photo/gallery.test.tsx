@@ -108,18 +108,23 @@ describe('stage photo sizes', () => {
 })
 
 describe('PageStagePhoto', () => {
-  it('captions the On stage photo with its event and date, above the credit (AC-2.1, AC-2.2)', () => {
+  it('names the event and date in a tooltip, not under the photo (AC-2.1, AC-2.2)', () => {
     const { container } = render(<PageStagePhoto page="history" now={now} />)
-    const caption = container.querySelector('figcaption')
-    expect(caption?.firstElementChild?.textContent).toBe(
+    expect(container.querySelector('img')?.getAttribute('title')).toBe(
       'Devoxx Belgium 2026: Robot Games finalists session · 8 Oct 2026'
     )
+    const caption = container.querySelector('figcaption')
+    expect(caption?.textContent).not.toContain('Devoxx Belgium 2026: Robot')
     expect(caption?.textContent).toContain('Full photo')
   })
 
-  it('has no event caption on Talks and Contact', () => {
+  it('gives Talks and Contact the same tooltip, with only the credit underneath', () => {
     const { container } = render(<PageStagePhoto page="contact" now={now} />)
+    expect(container.querySelector('img')?.getAttribute('title')).toMatch(/^Better Software/)
     expect(container.querySelector('figcaption')?.textContent).toBe('Photo: GrUSP')
+    expect(container.querySelector('figcaption a')?.getAttribute('href')).toBe(
+      'https://www.grusp.org/'
+    )
   })
 
   it('opens the gallery at the page photo, steps through it and returns focus (AC-1.1, AC-1.3, AC-1.4, AC-1.5)', () => {

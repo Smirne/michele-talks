@@ -20,14 +20,17 @@ type Props = {
   fit?: 'crop' | 'whole' | undefined
   /** The uncropped original; linked in the caption when the photo shown is a crop. */
   fullUrl?: string | undefined
-  /** Where and when the photo was taken ("<event> · <date>"), shown above the credit. */
-  caption?: string | undefined
+  /**
+   * Where and when the photo was taken ("<event> · <date>"), shown as a tooltip on hover. The
+   * gallery the photo opens shows the same line, so touch and keyboard users still get it.
+   */
+  tooltip?: string | undefined
   /** The stage photos the photo opens, starting at `start`. Without it the photo is static. */
   gallery?: { photos: ViewerCard[]; start: number } | undefined
   className?: string | undefined
 }
 
-/** A photo from the stage, with an optional caption and credit; it may open the gallery. */
+/** A photo from the stage, with an optional credit and tooltip; it may open the gallery. */
 export const StagePhoto = ({
   src,
   alt,
@@ -36,7 +39,7 @@ export const StagePhoto = ({
   credit,
   fit = 'crop',
   fullUrl,
-  caption,
+  tooltip,
   gallery,
   className,
 }: Props) => {
@@ -44,11 +47,12 @@ export const StagePhoto = ({
     <img
       src={src}
       alt={alt}
+      {...(tooltip === undefined ? {} : { title: tooltip })}
       {...(width === undefined || height === undefined ? {} : { width, height })}
       className={[styles.img, fit === 'whole' ? styles.whole : undefined].filter(Boolean).join(' ')}
     />
   )
-  const hasCaption = caption !== undefined || credit !== undefined || fullUrl !== undefined
+  const hasCaption = credit !== undefined || fullUrl !== undefined
   return (
     <figure className={[styles.figure, className].filter(Boolean).join(' ')}>
       {gallery === undefined ? (
@@ -66,7 +70,6 @@ export const StagePhoto = ({
       )}
       {hasCaption && (
         <figcaption className={styles.captionBlock}>
-          {caption !== undefined && <span className={styles.caption}>{caption}</span>}
           {(credit !== undefined || fullUrl !== undefined) && (
             <span className={styles.credit}>
               {credit !== undefined && <CreditLine credit={credit} />}

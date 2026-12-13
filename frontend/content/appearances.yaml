@@ -157,7 +157,7 @@
         src: media/cards/containerday-2026-3.webp,
         alt: 'Michele Giacobazzi at the GrUSP lectern at ContainerDay 2026, his slide on the screen beside him',
         stage: true,
-        credit: { by: GrUSP },
+        credit: { by: GrUSP, url: 'https://www.grusp.org/' },
       }
   talk: from-kubernetes-to-kilowatts
   sessionTitle: 'Da Kubernetes al Kilowatt: GitOps e PostgreSQL RLS per le Comunità Energetiche Rinnovabili'
@@ -228,18 +228,18 @@
         src: media/cards/better-software-2026-2.webp,
         alt: 'Michele Giacobazzi on stage at Better Software 2026, next to his slide "Possibili approcci"',
         stage: true,
-        credit: { by: GrUSP },
+        credit: { by: GrUSP, url: 'https://www.grusp.org/' },
       }
     - {
         src: media/cards/better-software-2026-3.webp,
         alt: 'The room at Better Software 2026 during the talk, with the "Perché le CER?" chart on both screens',
-        credit: { by: GrUSP },
+        credit: { by: GrUSP, url: 'https://www.grusp.org/' },
       }
     - {
         src: media/cards/better-software-2026-4.webp,
         alt: 'Michele Giacobazzi presenting at Better Software 2026, gesturing towards the audience',
         stage: true,
-        credit: { by: GrUSP },
+        credit: { by: GrUSP, url: 'https://www.grusp.org/' },
       }
   talk: clean-code-for-clean-energy
   sessionTitle: 'Clean Code, Clean Energy: costruire software sostenibile per la transizione energetica'
