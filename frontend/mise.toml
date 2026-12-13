@@ -1,5 +1,9 @@
 # frontend/mise.toml
 # Tools are inherited from root — do not redeclare them here
+#
+# build, lint, typecheck and test have no `sources` on purpose: they read content/**, CSS,
+# vite-plugins/**, public/**, e2e/** and config files too, and a stale glob made mise skip
+# them after such an edit. Only install keeps sources (its inputs are exactly two files).
 
 [tasks.install]
 description = "Install frontend dependencies"
@@ -16,14 +20,11 @@ run         = "pnpm dev"
 description = "Production build"
 depends     = ["install"]
 run         = "pnpm build"
-sources     = ["src/**/*.{ts,tsx}", "index.html", "vite.config.ts"]
-outputs     = ["dist/**/*"]
 
 [tasks.lint]
 description = "ESLint check"
 depends     = ["install"]
 run         = "pnpm lint"
-sources     = ["src/**/*.{ts,tsx}"]
 
 [tasks."lint:fix"]
 description = "ESLint fix"
@@ -41,13 +42,11 @@ run         = "pnpm format:check"
 description = "Type-check without emitting"
 depends     = ["install"]
 run         = "pnpm typecheck"
-sources     = ["src/**/*.{ts,tsx}", "tsconfig.app.json"]
 
 [tasks.test]
 description = "Run Vitest unit tests"
 depends     = ["install"]
 run         = "pnpm test --run"
-sources     = ["src/**/*.{ts,tsx}"]
 
 [tasks.e2e]
 description = "Playwright browser checks (a11y, reflow, motion, fold) against vite preview"

@@ -52,6 +52,55 @@ jobs:
       working-directory: frontend
       rigor: mvp
 
+  # The shared gate above lints, type-checks and unit-tests the frontend, but never runs
+  # the production build (prerender, share images, content validation against real files)
+  # or the Playwright suite (a11y, reflow, fold, prerendered HTML). This job runs both, the
+  # way `mise run frontend:e2e` does locally. Playwright serves the build with vite preview
+  # on port 4179 (frontend/playwright.config.ts).
+  frontend-e2e:
+    name: Frontend build + e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install toolchain (mise)
+        uses: jdx/mise-action@v4
+        with:
+          # Same pin as the shared gate: 2026.11.15+ fails tool verification in Actions
+          # (jdx/mise#16285, #16287).
+          version: 2026.11.14
+          install: false
+          working_directory: frontend
+
+      - name: Install the project's tools (retried)
+        run: |
+          mise trust --yes || true
+          for i in 1 2 3; do mise install && break; [ $i = 3 ] && exit 1; echo "::warning::mise install failed (attempt $i of 3), retrying"; sleep 10; done
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Production build
+        run: pnpm run build
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Playwright e2e
+        run: pnpm exec playwright test
+
+      - name: Upload Playwright results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: frontend/test-results
+          if-no-files-found: ignore
+
   # ── Since gates-v16: mutation testing and the UI-slop check ────────────────────────
   # Rendered only when gates_ref is gates-v16 or later: an older tag does not contain these
   # workflows, and calling one would fail CI. `/wellforge:upgrade` raises the pin.
