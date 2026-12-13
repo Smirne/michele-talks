@@ -86,20 +86,23 @@ export const readWebpSize = (bytes: Buffer): { width: number; height: number } |
 export const readImageSize = (bytes: Buffer): { width: number; height: number } | undefined =>
   readJpegSize(bytes) ?? readWebpSize(bytes)
 
-/** The small copy `pnpm thumbs` makes of a card (cards/thumbs/<name>.webp), when it exists. */
+/**
+ * The small copy `pnpm thumbs` makes of a card (cards/thumbs/<name>.webp), when it exists.
+ * Its url is relative to the content folder, like every path loadContent returns.
+ */
 const thumbOf = (
   dir: string,
   src: string
 ): { thumb?: { url: string; width: number; height: number } } => {
-  const file = path.join(
-    dir,
+  const rel = path.join(
     path.dirname(src),
     'thumbs',
     path.basename(src).replace(/\.(jpe?g|png)$/i, '.webp')
   )
+  const file = path.join(dir, rel)
   if (!existsSync(file)) return {}
   const size = readWebpSize(readFileSync(file))
-  return size === undefined ? {} : { thumb: { url: file, ...size } }
+  return size === undefined ? {} : { thumb: { url: rel, ...size } }
 }
 
 const photoDownloadError = (message: string): ContentValidationError =>
@@ -107,7 +110,11 @@ const photoDownloadError = (message: string): ContentValidationError =>
     { file: 'profile.yaml', item: 'profile', field: 'photoDownload', message },
   ])
 
-/** Reads, validates and returns the published content; throws one error listing every problem. */
+/**
+ * Reads, validates and returns the published content; throws one error listing every problem.
+ * File paths in the result (card and thumb urls, photoDownload.url, photoSmall) are relative
+ * to the content folder, never absolute: the plugin serializes this object into the bundle.
+ */
 export const loadContent = (dir: string): Content => {
   const [profile, talks, appearances] = FILES.map((f) => readYaml(dir, f))
   const result = validateContent({ profile, talks, appearances })
@@ -148,6 +155,18 @@ export const loadContent = (dir: string): Content => {
     ])
   }
   const smallSize = smallPath === undefined ? undefined : readImageSize(readFileSync(smallPath))
+  // Vite can only fingerprint a format the page can size; anything else would leave a bare,
+  // unresolvable import in the bundle.
+  if (smallPath !== undefined && smallSize === undefined) {
+    throw new ContentValidationError([
+      {
+        file: 'profile.yaml',
+        item: 'profile',
+        field: 'photoSmall',
+        message: `${String(smallRel)} is not a JPEG or WebP image`,
+      },
+    ])
+  }
 
   const missingCard = result.content.appearances.flatMap((a) =>
     (a.cards ?? [])
@@ -169,7 +188,7 @@ export const loadContent = (dir: string): Content => {
         : {
             ...a,
             cards: cards.map(({ src, alt, credit, stage }) => ({
-              url: path.join(dir, src),
+              url: src,
               ...readImageSize(readFileSync(path.join(dir, src))),
               ...thumbOf(dir, src),
               ...(alt === undefined ? {} : { alt }),
@@ -180,11 +199,11 @@ export const loadContent = (dir: string): Content => {
     ),
     profile: {
       ...result.content.profile,
-      photoDownload: { url: downloadPath, format: 'JPG', ...size },
+      photoDownload: { url: downloadRel, format: 'JPG', ...size },
       ...(photoSize === undefined ? {} : { photoSize }),
-      ...(smallPath === undefined || smallSize === undefined
+      ...(smallRel === undefined || smallSize === undefined
         ? {}
-        : { photoSmall: smallPath, photoSmallWidth: smallSize.width }),
+        : { photoSmall: smallRel, photoSmallWidth: smallSize.width }),
     },
   }
 }
@@ -204,25 +223,23 @@ export const contentPlugin = (options: { dir: string }): Plugin => {
       for (const f of FILES) this.addWatchFile(path.join(dir, f))
       const content = loadContent(dir)
       const photo = path.join(dir, content.profile.photo)
-      // The photos and cards are imported so Vite fingerprints and emits them.
+      // The photos and cards are imported so Vite fingerprints and emits them. Only the import
+      // specifiers are absolute; the maps below are keyed by content-relative paths.
+      const file = (rel: string) => JSON.stringify(path.join(dir, rel))
       const cardUrls = content.appearances.flatMap((a) => (a.cards ?? []).map((c) => c.url))
-      const cardImports = cardUrls.map(
-        (u, i) => `import card${String(i)} from ${JSON.stringify(u)}`
-      )
+      const cardImports = cardUrls.map((u, i) => `import card${String(i)} from ${file(u)}`)
       const cardMap = cardUrls.map((u, i) => `  ${JSON.stringify(u)}: card${String(i)},`)
       const thumbUrls = content.appearances.flatMap((a) =>
         (a.cards ?? []).flatMap((c) => (c.thumb === undefined ? [] : [c.thumb.url]))
       )
-      const thumbImports = thumbUrls.map(
-        (u, i) => `import thumb${String(i)} from ${JSON.stringify(u)}`
-      )
+      const thumbImports = thumbUrls.map((u, i) => `import thumb${String(i)} from ${file(u)}`)
       const thumbMap = thumbUrls.map((u, i) => `  ${JSON.stringify(u)}: thumb${String(i)},`)
       return [
         `import photo from ${JSON.stringify(photo)}`,
-        `import photoDownloadUrl from ${JSON.stringify(content.profile.photoDownload.url)}`,
+        `import photoDownloadUrl from ${file(content.profile.photoDownload.url)}`,
         content.profile.photoSmall === undefined
           ? 'const photoSmall = undefined'
-          : `import photoSmall from ${JSON.stringify(content.profile.photoSmall)}`,
+          : `import photoSmall from ${file(content.profile.photoSmall)}`,
         ...cardImports,
         ...thumbImports,
         `const content = ${JSON.stringify(content)}`,

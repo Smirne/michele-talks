@@ -30,9 +30,11 @@ export const fillTemplate = (template: string, head: string, markup: string): st
   if (start === -1 || end === -1 || !template.includes(ROOT)) {
     throw new Error(`index.html needs ${HEAD_START} … ${HEAD_END} and ${ROOT}`)
   }
+  // A replacer function, not a string: in a replacement string `$&`, `$\``, `$'` and `$$`
+  // are patterns, so content containing them would corrupt the static HTML.
   return (template.slice(0, start) + head + template.slice(end + HEAD_END.length)).replace(
     ROOT,
-    `<div id="root">${markup}</div>`
+    () => `<div id="root">${markup}</div>`
   )
 }
 
