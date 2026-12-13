@@ -1,6 +1,7 @@
 /* Home: a sticker collage. Left column: intro, upcoming, browse link; right column: the
-   invite and the talks graph, sticky together. Below 861px one column: intro, upcoming,
-   invite, graph, browse link. */
+   invite and the talks graph, sticky together. Below 861px one column in page order: intro,
+   invite, graph, upcoming, browse link (who I am, then how to invite me). The markup follows
+   that order, so keyboard and screen-reader order match the screen at every width. */
 .board {
   display: grid;
   grid-template-columns: 7fr 5fr;
@@ -166,7 +167,7 @@
 @media (max-width: 860px) {
   .board {
     grid-template-columns: 1fr;
-    grid-template-areas: 'intro' 'next' 'side' 'talks';
+    grid-template-areas: 'intro' 'side' 'next' 'talks';
     grid-template-rows: none;
   }
 

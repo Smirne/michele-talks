@@ -1,7 +1,7 @@
 ---
 spec: 005
 generated: 2026-11-22
-synced: 2026-12-11  # re-synced after the owner's 2026-12-11 amendments (no task change)
+synced: 2026-12-13  # re-synced after the owner's 2026-12-13 AC-2.3 amendment (no task change)
 ---
 
 # Tasks: Sticker Sheet look, designer feedback and stage material
@@ -28,8 +28,8 @@ merge or cherry-pick that branch — its stylesheet is an override layer the spe
   `position: sticky; top: var(--space-3)` inside a grid column that spans the page content;
   below 861px they are `position: static`. Desktop: left column intro (bio + photo) → upcoming
   list → "Browse the talks" link; right column the invite. Mobile (≤860px), one column:
-  intro → upcoming → invite → "Browse the talks" (AC-2.3: the invite right after upcoming).
-  The graph placeholder stays last on both.
+  intro → invite → stage record → upcoming → "Browse the talks" (AC-2.3, amended 2026-12-13:
+  the invite right after the intro, in markup order).
 - Contract — progressive loading (T6): `PAGE_SIZE = 5`. State `shown` starts at 5. A sentinel
   element after the last shown past row is observed with `IntersectionObserver`
   (`rootMargin: '200px'`); on intersect `shown = min(shown + 5, total)`. A

@@ -32,3 +32,29 @@
   background: var(--pink);
   color: var(--ink);
 }
+
+/* Phones: the five links on one row, smaller but still 44px tall to tap. Below about 330px
+   wide they wrap again, as on wider screens. */
+@media (max-width: 480px) {
+  .nav {
+    width: 100%;
+  }
+
+  .list {
+    gap: 4px;
+  }
+
+  .list > li {
+    flex: 1 1 auto;
+  }
+
+  .link {
+    justify-content: center;
+    width: 100%;
+    padding: 0 6px;
+    border-width: 2px;
+    box-shadow: 2px 2px 0 var(--ink);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}

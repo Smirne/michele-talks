@@ -66,7 +66,7 @@ test.describe('invite at 1280px (AC-2.2, AC-2.4)', () => {
 test.describe('invite at 375px (AC-2.3, AC-2.4)', () => {
   test.use({ viewport: { width: 375, height: 800 } })
 
-  test('Home: the invite is not fixed or sticky and follows the upcoming list', async ({
+  test('Home: the invite is not fixed or sticky and comes right after the intro', async ({
     page,
   }) => {
     await ready(page, '/')
@@ -74,9 +74,29 @@ test.describe('invite at 375px (AC-2.3, AC-2.4)', () => {
       .getByRole('heading', { name: 'Invite me to speak' })
       .locator('xpath=ancestor::section[1]')
     expect(await position(invite)).toBe('static')
+    const intro = page.getByRole('heading', { name: 'Michele Giacobazzi', level: 2 })
+      .locator('xpath=ancestor::section[1]')
     const next = page.getByRole('region', { name: /^(Next|Recently)$/ })
-    const [nb, ib] = [await next.boundingBox(), await invite.boundingBox()]
-    expect(ib?.y ?? 0).toBeGreaterThan((nb?.y ?? 0) + (nb?.height ?? 0) - 1)
+    const [sb, ib, nb] = [await intro.boundingBox(), await invite.boundingBox(), await next.boundingBox()]
+    expect(ib?.y ?? 0).toBeGreaterThan((sb?.y ?? 0) + (sb?.height ?? 0) - 1)
+    expect(nb?.y ?? 0).toBeGreaterThan((ib?.y ?? 0) + (ib?.height ?? 0) - 1)
+  })
+
+  test('Home: keyboard order follows the screen order', async ({ page }) => {
+    await ready(page, '/')
+    // Tab through the page and record where each focused control sits: going down only.
+    const tops: number[] = []
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab')
+      const top = await page.evaluate(() => {
+        const el = document.activeElement
+        if (!el || !el.closest('main') || el.closest('dialog')) return null
+        return el.getBoundingClientRect().top + window.scrollY
+      })
+      if (top !== null) tops.push(Math.round(top))
+    }
+    expect(tops.length).toBeGreaterThan(5)
+    for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeGreaterThanOrEqual((tops[i - 1] ?? 0) - 40)
   })
 
   test('talk page: the invite is not fixed or sticky', async ({ page }) => {
