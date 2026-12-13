@@ -18,6 +18,9 @@ export const ContactView = ({ profile }: { profile: Profile }) => (
         <a className={styles.email} href={`mailto:${profile.email}`}>
           {profile.email}
         </a>
+        <div>
+          <ButtonLink href={`mailto:${profile.email}`}>{t('contact.emailButton')}</ButtonLink>
+        </div>
       </section>
       {profile.bookingUrl !== undefined && (
         <section className={styles.row} aria-labelledby="contact-call">
