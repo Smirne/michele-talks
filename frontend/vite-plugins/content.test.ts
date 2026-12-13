@@ -191,7 +191,32 @@ describe('the official bios in the real content', () => {
   })
 })
 
+describe('photoSmall', () => {
+  it('fails naming profile.yaml › photoSmall when the file is neither JPEG nor WebP', () => {
+    expect(() => loadContent(fixture('bad-photo-small'))).toThrow(
+      /profile\.yaml › profile › photoSmall: media\/ada-small\.png is not a JPEG or WebP image/
+    )
+  })
+})
+
 describe('contentPlugin', () => {
+  it('ships no absolute file paths in the virtual:content module', () => {
+    const dir = path.resolve(import.meta.dirname, '../content')
+    const plugin = contentPlugin({ dir })
+    const load = plugin.load as unknown as (
+      this: { addWatchFile: () => void },
+      id: string
+    ) => string
+    const code = load.call({ addWatchFile: () => undefined }, '\0virtual:content')
+    // Import specifiers may be absolute: Vite resolves them to hashed asset URLs.
+    const shipped = code
+      .split('\n')
+      .filter((line) => !line.startsWith('import '))
+      .join('\n')
+    expect(shipped).toContain('media/cards/')
+    expect(shipped).not.toContain(dir)
+  })
+
   it('fails the build at start when content is invalid, even if nothing imports it', () => {
     const plugin = contentPlugin({ dir: fixture('invalid-talk-ref') })
     const buildStart = plugin.buildStart as () => void

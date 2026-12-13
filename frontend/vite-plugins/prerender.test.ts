@@ -31,6 +31,12 @@ describe('fillTemplate', () => {
     )
   })
 
+  it('keeps $& and the other replacement patterns in the markup as written', () => {
+    const markup = "<p>Save 10$&amp; now: $& $` $' $$ $1</p>"
+    const html = fillTemplate(template, '<title>Page</title>', markup)
+    expect(html).toContain(`<div id="root">${markup}</div>`)
+  })
+
   it('refuses a template without the markers, rather than shipping the default head', () => {
     expect(() => fillTemplate('<div id="root"></div>', '', '')).toThrow(/page-head/)
   })
