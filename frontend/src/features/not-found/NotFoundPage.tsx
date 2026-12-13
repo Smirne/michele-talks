@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { ButtonLink } from '@/components/content'
 import { PageHeader } from '@/components/layout'
 import { Mascot } from '@/components/mascot'
 import { t } from '@/i18n/t'
@@ -11,7 +11,7 @@ export const NotFoundPage = () => {
         <PageHeader title={t('common.notFound.title')} />
         <p>{t('common.notFound.body')}</p>
         <p>
-          <Link to="/">{t('common.notFound.back')}</Link>
+          <ButtonLink to="/">{t('common.notFound.back')}</ButtonLink>
         </p>
       </div>
       <Mascot pose="ux-strategy" alt={t('common.mascot.alt.notFound')} className={styles.mascot} />

@@ -15,4 +15,11 @@ describe('Not found', () => {
       screen.getByRole('img', { name: 'D, the WellD mascot, searching with a magnifying glass' })
     ).toBeTruthy()
   })
+
+  it('shows the way back to Home as a button-styled link, not a bare link', async () => {
+    await renderWithRouter(<NotFoundPage />)
+    const back = screen.getByRole('link', { name: 'Back to Home' })
+    expect(back.getAttribute('href')).toBe('/')
+    expect(back.className).toMatch(/button/)
+  })
 })
