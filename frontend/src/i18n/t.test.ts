@@ -28,6 +28,7 @@ describe('createT', () => {
 
 describe('t (English set)', () => {
   it('resolves the site name from the common namespace', () => {
-    expect(t('common.siteName')).toBe('Michele Talks')
+    expect(t('common.siteName')).toBe('Michele Giacobazzi')
+    expect(t('common.brand')).toBe('Michele Talks')
   })
 })

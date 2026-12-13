@@ -4,12 +4,12 @@ import { expect, test } from '@playwright/test'
 // own head. (Not found is served by the host as 404.html; vite preview falls back to Home.)
 const PAGES = [
   ['/', 'Michele Giacobazzi', 'Michele Giacobazzi — talks and speaker profile'],
-  ['/profile', 'Michele Giacobazzi', 'Profile | Michele Talks'],
-  ['/talks', 'Talks', 'Talks | Michele Talks'],
-  ['/talks/lego4scrum', 'Lego4Scrum', 'Lego4Scrum | Michele Talks'],
-  ['/on-stage', 'On stage', 'On stage | Michele Talks'],
-  ['/contact', 'Contact', 'Contact | Michele Talks'],
-  ['/privacy', 'Privacy and legal', 'Privacy and legal | Michele Talks'],
+  ['/profile', 'Michele Giacobazzi', 'Profile | Michele Giacobazzi'],
+  ['/talks', 'Talks', 'Talks | Michele Giacobazzi'],
+  ['/talks/lego4scrum', 'Lego4Scrum', 'Lego4Scrum | Michele Giacobazzi'],
+  ['/on-stage', 'On stage', 'On stage | Michele Giacobazzi'],
+  ['/contact', 'Contact', 'Contact | Michele Giacobazzi'],
+  ['/privacy', 'Privacy and legal', 'Privacy and legal | Michele Giacobazzi'],
 ] as const
 
 test.describe('without JavaScript', () => {
@@ -77,7 +77,7 @@ test('the app takes over the prerendered page without blanking it or erroring', 
   await expect(page.getByRole('heading', { level: 1, name: 'Lego4Scrum' })).toBeVisible()
   await page.waitForLoadState('networkidle')
   await expect(page.getByRole('heading', { level: 1, name: 'Lego4Scrum' })).toBeVisible()
-  await expect(page).toHaveTitle('Lego4Scrum | Michele Talks')
+  await expect(page).toHaveTitle('Lego4Scrum | Michele Giacobazzi')
   expect(await page.evaluate(() => (window as unknown as { blankRoot: boolean }).blankRoot)).toBe(
     false
   )
