@@ -32,6 +32,7 @@
         url: 'https://speakerdeck.com/smirne/ita-scaling-smart-energy-building-a-cloud-native-platform-for-renewable-communities',
       }
     - { type: video, language: it, url: 'https://www.youtube.com/watch?v=sNWVQHHGc6w' }
+  eventUrl: 'https://www.jugmilano.it/meeting-172.html'
 
 - id: wearedevelopers-world-congress-2026
   event: WeAreDevelopers World Congress 2026
@@ -57,6 +58,7 @@
         language: en,
         url: 'https://www.wearedevelopers.com/videos/1990-flex-your-energy-building-a-cloud-native-platform-for-renewable-energy-communities',
       }
+  eventUrl: 'https://www.wearedevelopers.com/world-congress'
 
 - id: aeit-conference-2026
   event: AEIT Conference 2026
@@ -158,7 +160,7 @@
       }
   talk: from-kubernetes-to-kilowatts
   sessionTitle: 'Da Kubernetes al Kilowatt: GitOps e PostgreSQL RLS per le Comunità Energetiche Rinnovabili'
-  eventUrl: 'https://www.containerday.it/talk/da-kubernetes-al-kilowatt-gitops-e-postgresql-rls-per-le-comunita-energetiche-rinnovabili/'
+  eventUrl: 'https://www.containerday.it/archivio-talk/da-kubernetes-al-kilowatt-gitops-e-postgresql-rls-per-le-comunita-energetiche-rinnovabili/'
   resources:
     - { type: slides, language: it, url: 'https://speakerdeck.com/michelegiacobazzi/sparkle-containerdays-2026-2-d2b5ce04-a059-4ec3-a8c1-027551984312' }
 
@@ -327,3 +329,4 @@
   talk: from-kubernetes-to-kilowatts
   sessionTitle: 'SPARklE – Gestione intelligente dell''energia'
   note: A very early, lightning-talk version of this talk.
+  eventUrl: 'https://www.meetup.com/crafted-software/events/311987824/'
