@@ -114,6 +114,18 @@
   inset: -5px;
 }
 
+/* Touch screens: bigger dots and 24px between rows, so each dot is a fingertip apart
+   vertically. Across, a month column is the limit (about 13px on a 375px phone). */
+@media (pointer: coarse) {
+  .record {
+    --dot: 14px;
+  }
+
+  .strip {
+    row-gap: 10px;
+  }
+}
+
 .dotLink:hover {
   transform: scale(1.25);
 }

@@ -1,5 +1,6 @@
 export const homeStrings = {
-  tagline: 'CTO at WellD · Tech speaker',
+  /** The headline under the name: what the speaker does, not just the job title. */
+  tagline: 'Building software, leading engineering teams, and exploring what comes next.',
   intro: {
     label: 'Speaker',
     title: 'About',

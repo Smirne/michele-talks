@@ -52,6 +52,13 @@ export const HomeView = ({ now = new Date(), content = defaultContent }: Props) 
               src={profile.photo}
               alt={profile.photoAlt}
               name={profile.name}
+              size={profile.photoSize}
+              small={
+                profile.photoSmall === undefined || profile.photoSmallWidth === undefined
+                  ? undefined
+                  : { src: profile.photoSmall, width: profile.photoSmallWidth }
+              }
+              sizes="(max-width: 860px) 240px, 180px"
               aspect="1/1"
             />
           </div>

@@ -68,11 +68,15 @@ const renderHome = (props: { now?: Date; content?: Content } = {}) =>
 const nextRegion = () => screen.getByRole('region', { name: /^(Next|Recently)$/ })
 
 describe('Home', () => {
-  it('has the speaker name as h1, the role under it, and the name first in the title', async () => {
+  it('has the speaker name as h1, the headline under it, and the name first in the title', async () => {
     await renderHome()
     const h1 = screen.getByRole('heading', { level: 1 })
     expect(h1.textContent).toBe('Ada Lovelace')
-    expect(screen.getByText('CTO at WellD · Tech speaker')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Building software, leading engineering teams, and exploring what comes next.'
+      )
+    ).toBeTruthy()
     expect(document.title).toBe('Ada Lovelace — talks and speaker profile')
   })
 
