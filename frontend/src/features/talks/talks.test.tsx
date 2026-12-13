@@ -148,6 +148,23 @@ describe('TalkDetailView', () => {
     expect(within(rows).getByText('Another title').closest('a')).toBeNull()
   })
 
+  it('says who the talk is for when it has an audience', async () => {
+    await renderWithRouter(
+      <TalkDetailView
+        talk={{ ...talk, audience: 'Engineers who ship.' }}
+        now={NOW}
+        appearances={[]}
+      />
+    )
+    const section = screen.getByRole('region', { name: 'Who it is for' })
+    expect(section.textContent).toContain('Engineers who ship.')
+  })
+
+  it('has no audience section when the talk names none', async () => {
+    await renderWithRouter(<TalkDetailView talk={talk} now={NOW} appearances={[]} />)
+    expect(screen.queryByRole('region', { name: 'Who it is for' })).toBeNull()
+  })
+
   it('shows only the groups that have entries, and a message when there are none', async () => {
     const { unmount } = await renderWithRouter(
       <TalkDetailView talk={talk} now={NOW} appearances={[appearance('p', '2026-01-10')]} />

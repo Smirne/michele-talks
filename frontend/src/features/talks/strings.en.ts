@@ -17,6 +17,7 @@ export const talksStrings = {
   detail: {
     back: 'All talks',
     abstract: 'Abstract',
+    audience: 'Who it is for',
     alsoGivenAs: {
       one: 'Also given as (1 other title)',
       other: 'Also given as ({count} other titles)',

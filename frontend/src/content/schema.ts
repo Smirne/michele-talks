@@ -93,6 +93,8 @@ export const talkSchema = z.object({
   languages: z.array(language).min(1, 'needs at least one language'),
   topics: z.array(nonEmpty),
   note: nonEmpty.optional(),
+  /** Who should attend, in one sentence: shown on the talk page above the abstract. */
+  audience: nonEmpty.optional(),
   coHosts: coHosts.optional(),
   links: z.array(z.object({ label: nonEmpty, url: httpUrl })).optional(),
   /** Must be the url of a video of one of this talk's appearances (checked in validateContent). */
