@@ -23,15 +23,15 @@ so the template can be upgraded, but it holds no product features and is never d
 >   production thresholds, and QE passed at production strictness. Making those gates block would
 >   change no outcome.
 > - **The extra steps find paperwork, not bugs.** The trial found no defect a visitor can hit. Its
->   real findings were four build-tooling bugs, which can be fixed without a tier change. Promoting
+>   real findings were four build-tooling bugs, fixed in #32 without a tier change. Promoting
 >   the other features would cost about 20 more agent runs and 5 plan approvals to re-describe one
 >   shared codebase.
 >
 > What CI enforces today, as required checks on every pull request to `main`: secret scan, linear
 > history, Conventional Commits, and, for each service, lint, typecheck, unit tests, a production
 > dependency audit (high and above) and Semgrep SAST. Coverage and the mutation score are measured
-> and reported but do not block. The Playwright e2e suite (`mise run frontend:e2e`) and the
-> production build (`mise run build`) run locally, not in CI. Vercel builds the site on each deploy.
+> and reported but do not block. The production build and the Playwright e2e suite also run in CI,
+> as the `Frontend build + e2e` job; it is not yet a required check in branch protection.
 
 ## Quickstart
 

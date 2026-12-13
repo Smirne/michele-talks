@@ -1,5 +1,8 @@
 # Rigor trial: `mvp` → `production`, 2026-12-13
 
+> **Update:** #32 added the `Frontend build + e2e` CI job and fixed code defects 1–4 below.
+> The rest of this page is the record as of the trial.
+
 **Recommendation: keep `mvp`.** Promoting the largest feature found no defect a visitor can
 hit and no security finding above low. The four code defects it did find are cheap to fix
 without promotion. Finishing it means about 6 more retro plans, 6 owner plan approvals and
