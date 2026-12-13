@@ -166,6 +166,8 @@ export type Card = {
   /** Pixel size of the file, for the img width/height attributes. */
   width?: number | undefined
   height?: number | undefined
+  /** The small copy shown as a thumbnail (`pnpm thumbs`); the full image when absent. */
+  thumb?: { url: string; width: number; height: number } | undefined
   alt?: string | undefined
   credit?: Credit | undefined
   stage?: boolean | undefined

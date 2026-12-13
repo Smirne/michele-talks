@@ -8,6 +8,8 @@ export type ViewerCard = {
   url: string
   width?: number | undefined
   height?: number | undefined
+  /** A smaller copy for the thumbnail button; `url` is used when absent. */
+  thumb?: { url: string; width: number; height: number } | undefined
   alt: string
   credit?: Credit | undefined
   /** A line shown above the credit, e.g. "<event> · <date>". */
@@ -15,7 +17,7 @@ export type ViewerCard = {
 }
 
 /** The width/height attributes, when the card's pixel size is known. */
-const dims = (c: ViewerCard) =>
+const dims = (c: { width?: number | undefined; height?: number | undefined }) =>
   c.width === undefined || c.height === undefined ? {} : { width: c.width, height: c.height }
 
 type Props = {
@@ -62,11 +64,11 @@ export const CardViewer = ({ cards, label, start = 0, children, triggerClassName
       >
         {children ?? (
           <img
-            src={first.url}
+            src={first.thumb?.url ?? first.url}
             alt={first.alt}
             className={styles.thumbImage}
             loading="lazy"
-            {...dims(first)}
+            {...dims(first.thumb ?? first)}
           />
         )}
       </button>

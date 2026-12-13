@@ -109,6 +109,15 @@ describe('loadContent', () => {
 })
 
 describe('the real content in frontend/content', () => {
+  it('has a thumbnail for every card (run pnpm thumbs after adding one)', () => {
+    const cards = loadContent(path.join(process.cwd(), 'content')).appearances.flatMap(
+      (a) => a.cards ?? []
+    )
+    const missing = cards.filter((c) => c.thumb === undefined).map((c) => path.basename(c.url))
+    expect(missing).toEqual([])
+    for (const c of cards) expect(c.thumb?.height).toBe(128)
+  })
+
   it('validates unchanged', () => {
     const content = loadContent(path.resolve(import.meta.dirname, '../content'))
     expect(content.talks.length).toBeGreaterThan(0)
