@@ -12,10 +12,20 @@ frontend is the product. `backend/` is the template's **Hono** service, kept bui
 so the template can be upgraded, but it holds no product features and is never deployed
 (specs/001-site-foundation).
 
-> **Rigor tier: `mvp`, by choice.** This is a static site: no backend, no forms, no accounts and
-> no stored visitor data. The `production` tier adds a retro plan, an LM-judge eval and blocking
-> coverage to every feature. It was trialled on the largest feature in December 2026 and judged
-> not worth it here ([the verdict](docs/rigor-trial-2026-12/verdict.md)).
+> **Rigor tier: `mvp`, by choice.** The `production` tier adds a retro plan, an owner plan approval
+> and an LM-judge eval to every feature, and makes coverage and the mutation score block. It was
+> trialled on the largest feature in December 2026 ([the verdict](docs/rigor-trial-2026-12/verdict.md))
+> and judged not worth it here, for three reasons:
+>
+> - **Little to protect at runtime.** This is a static site: no backend, no forms, no accounts
+>   and no stored visitor data. The security review found nothing above low severity.
+> - **The numbers already pass.** Coverage was 96.6% lines and 90.7% branches against the 80/70
+>   production thresholds, and QE passed at production strictness. Making those gates block would
+>   change no outcome.
+> - **The extra steps find paperwork, not bugs.** The trial found no defect a visitor can hit. Its
+>   real findings were four build-tooling bugs, which can be fixed without a tier change. Promoting
+>   the other features would cost about 20 more agent runs and 5 plan approvals to re-describe one
+>   shared codebase.
 >
 > What CI enforces today, as required checks on every pull request to `main`: secret scan, linear
 > history, Conventional Commits, and, for each service, lint, typecheck, unit tests, a production
