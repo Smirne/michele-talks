@@ -11,6 +11,18 @@
   language: it
   cards:
     - { src: media/cards/jug-milano-2026-1.webp }
+    - {
+        src: media/cards/jug-milano-2026-2.webp,
+        alt: 'Michele Giacobazzi presenting at JUG Milano, next to his slide "Gli utenti tipo"',
+        stage: true,
+        credit: { by: Luigi Di Stefano },
+      }
+    - {
+        src: media/cards/jug-milano-2026-3.webp,
+        alt: 'The room at JUG Milano, hosted by eDreams ODIGEO, with Michele Giacobazzi at the lectern',
+        stage: true,
+        credit: { by: Luigi Di Stefano },
+      }
   talk: from-kubernetes-to-kilowatts
   sessionTitle: 'Scaling smart energy: building a cloud-native platform for renewable communities'
   resources:

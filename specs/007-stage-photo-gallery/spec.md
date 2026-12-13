@@ -26,8 +26,8 @@ picture viewer, mixed with badges and announcements.
 - The work ships in PR #20.
 - At most two stage photos per appearance. The gallery starts with Devoxx Belgium 2026 (mic
   shot, Robot Games finalists), Better Software 2026 (open hand, next to the slide), DevFest
-  Milano 2026 (two shots) and Cloud Day 2026 (on stage with the co-speaker, by Luigi Di
-  Stefano).
+  Milano 2026 (two shots), Cloud Day 2026 (on stage with the co-speaker, by Luigi Di
+  Stefano) and JUG Milano 2026 (at the slide, and the room; by Luigi Di Stefano).
 
 ## User stories
 

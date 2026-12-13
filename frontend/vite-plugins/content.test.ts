@@ -62,6 +62,7 @@ describe('loadContent', () => {
       expect.arrayContaining([
         ['devfest-milano-2026', 4],
         ['cloud-day-2026', 3],
+        ['jug-milano-2026', 3],
         ['coffeetech', 1],
         ['crafted-software', 1],
         ['devoxx-belgium-2026', 2],
@@ -83,6 +84,8 @@ describe('loadContent', () => {
       (a.cards ?? []).filter((c) => c.stage === true).map((c) => [a.id, path.basename(c.url)])
     )
     expect(stage).toEqual([
+      ['jug-milano-2026', 'jug-milano-2026-2.webp'],
+      ['jug-milano-2026', 'jug-milano-2026-3.webp'],
       ['devoxx-belgium-2026', 'devoxx-belgium-2026-1.webp'],
       ['devoxx-belgium-2026', 'devoxx-belgium-2026-2.webp'],
       ['devfest-milano-2026', 'devfest-milano-2026-3.webp'],

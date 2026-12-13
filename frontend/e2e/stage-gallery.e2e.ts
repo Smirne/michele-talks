@@ -35,7 +35,7 @@ for (const path of ['/talks', '/on-stage', '/contact']) {
     const shown = dialog.locator('img')
     await expect(shown).toBeVisible()
     expect(await shown.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
-    await expect(dialog.getByText(/^\d+ of 7$/)).toBeVisible()
+    await expect(dialog.getByText(/^\d+ of 9$/)).toBeVisible()
     await expect(dialog.getByText(/ · \d{1,2} \w{3} \d{4}$/)).toBeVisible()
     const first = await shown.getAttribute('src')
     await dialog.getByRole('button', { name: 'Next picture' }).click()
