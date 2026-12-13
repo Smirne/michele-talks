@@ -39,19 +39,41 @@
   padding-bottom: var(--space-2);
 }
 
+/* The wordmark: a round die-cut sticker with the initials, then the name on the sheet. */
 .wordmark {
   display: inline-flex;
   align-items: center;
+  gap: 20px;
   min-height: 44px;
-  padding: 10px 16px;
-  border-radius: 12px;
-  background: var(--ink);
-  color: var(--mint);
-  font-family: var(--font-display);
-  font-size: 24px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 800;
   line-height: 1.1;
   text-decoration: none;
-  transform: rotate(-2deg);
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow:
+    0 0 0 5px var(--white),
+    4px 4px 0 5px var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  transform: rotate(-8deg);
+}
+
+.wordmark:hover .name {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
 }
 
 .main {
@@ -140,8 +162,14 @@
   }
 
   .wordmark {
-    padding: 8px 12px;
-    font-size: 20px;
+    gap: 16px;
+    font-size: 17px;
+  }
+
+  .monogram {
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
   }
 
   .main {

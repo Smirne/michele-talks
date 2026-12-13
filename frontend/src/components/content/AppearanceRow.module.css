@@ -1,15 +1,17 @@
+/* One appearance lying flat on the sheet: a rule above it, its event card a sticker. */
 .row {
   display: grid;
   grid-template-columns: 130px 1fr 220px;
   gap: 0 var(--space-3);
   align-items: start;
-  margin-bottom: var(--space-3);
-  padding: var(--space-3);
-  border: 3px solid var(--ink);
-  border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: var(--shadow-hard);
+  margin: 0;
+  padding: var(--space-3) 0;
+  border-top: var(--rule);
   list-style: none;
+}
+
+.row:last-child {
+  border-bottom: var(--rule);
 }
 
 .date {

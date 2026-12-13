@@ -1,4 +1,6 @@
-/* Design tokens: Sticker Sheet look (specs/005-sticker-sheet-adoption).
+/* Design tokens: Sticker Sheet look (specs/005-sticker-sheet-adoption), sharpened as
+   "Laptop lid" (2026-12-14): stickers only for what you pick (talks, the invite, event cards);
+   lists lie flat on the sheet; the stage record is a graphite laptop lid.
    Components reference these custom properties; no hex literals outside this file. */
 :root {
   --mint: #ffd93b;
@@ -36,4 +38,17 @@
   --shadow-hard: 5px 5px 0 var(--ink);
   --focus-ring: 4px solid var(--ink);
   --focus-offset: 2px;
+
+  /* Laptop lid: the stage record's surface. Text on it is white (15.1:1), headings banana
+     (10.9:1), English dots pink (5.2:1). */
+  --lid: #26262b;
+  --lid-detail: #3b3b42;
+  --lid-ink: var(--white);
+  --lid-accent: var(--mint);
+  --shadow-lid: 8px 8px 0 var(--ink);
+  /* An event card as a die-cut sticker: a white edge, then an ink outline. */
+  --sticker-edge: 4px solid var(--white);
+  --sticker-outline: 0 0 0 2px var(--ink);
+  /* A rule between rows lying flat on the sheet. */
+  --rule: 3px solid var(--ink);
 }

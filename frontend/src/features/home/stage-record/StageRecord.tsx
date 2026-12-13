@@ -68,6 +68,20 @@ const Dot = ({ dot, height, at }: { dot: StripDot; height: number; at: number })
   )
 }
 
+/** How many event cards the lid carries, most recent first. */
+const LID_STICKERS = 5
+
+/** The first card of each past appearance that has one, most recent first. */
+const lidStickers = (appearances: readonly Appearance[], now: Date) =>
+  appearances
+    .filter((a) => new Date(a.date) < now && a.cards !== undefined && a.cards.length > 0)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, LID_STICKERS)
+    .flatMap((a) => {
+      const card = a.cards?.[0]
+      return card === undefined ? [] : [{ id: a.id, card }]
+    })
+
 /**
  * The talks graph (spike 006), Home size: one strip since the totals' first year, a dot per
  * appearance stacked by month (shape and colour give the language), and the totals an
@@ -78,6 +92,7 @@ export const StageRecord = ({ talks, appearances, now }: Props) => {
   if (strip === null) return null
   const { years } = strip
   const at = centres(strip.widths)
+  const stickers = lidStickers(appearances, now)
   const gridStyle = {
     '--columns': strip.widths.map((w) => `minmax(0, ${String(w)}fr)`).join(' '),
     '--height': strip.height,
@@ -113,6 +128,25 @@ export const StageRecord = ({ talks, appearances, now }: Props) => {
           </>
         )}
       </p>
+
+      {/* The laptop lid's stickers: decorative, as the dots below name every appearance. */}
+      {stickers.length > 0 && (
+        <ul className={styles.stickers} aria-hidden="true">
+          {stickers.map(({ id, card }) => (
+            <li key={id} className={styles.sticker}>
+              <img
+                src={card.thumb?.url ?? card.url}
+                width={card.thumb?.width ?? card.width}
+                height={card.thumb?.height ?? card.height}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className={styles.stickerImage}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div className={styles.chart} style={gridStyle}>
         <ul
