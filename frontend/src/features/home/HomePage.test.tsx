@@ -120,7 +120,17 @@ describe('Home', () => {
   it('has the primary call to action to the talks page, with the talk count', async () => {
     await renderHome()
     expect(screen.getByRole('link', { name: 'Open the talks' }).getAttribute('href')).toBe('/talks')
-    expect(screen.getByText(/2 talks with abstract/)).toBeTruthy()
+    expect(screen.getByText(/2 sessions available: 2 talks\./)).toBeTruthy()
+  })
+
+  it('names workshops apart from talks in the count', async () => {
+    await renderHome({
+      content: {
+        ...content,
+        talks: [talk, { ...talk, slug: 'w', title: 'Workshop', format: 'workshop' }],
+      },
+    })
+    expect(screen.getByText(/2 sessions available: 1 talk and 1 workshop\./)).toBeTruthy()
   })
 
   it('has a contact path: a link to /contact and the email as a mailto link', async () => {
@@ -188,7 +198,7 @@ describe('Home', () => {
         talks: [talk, { ...talk, slug: 'retired', title: 'Retired', offered: false }],
       },
     })
-    expect(screen.getByText(/1 talks/)).toBeTruthy()
+    expect(screen.getByText(/1 session available: 1 talk\./)).toBeTruthy()
   })
 
   it('orders the content intro, invite, graph, upcoming, browse link, as on a phone', async () => {

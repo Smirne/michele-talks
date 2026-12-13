@@ -8,6 +8,24 @@ import { splitAppearances } from '@/lib/schedule'
 import styles from './HomePage.module.css'
 import { StageRecord } from './stage-record'
 
+const countOf = (kind: 'session' | 'talk' | 'workshop', count: number): string =>
+  count === 1 ? t(`home.talks.${kind}.one`) : t(`home.talks.${kind}.other`, { count })
+
+/** "5 sessions available: 4 talks and 1 workshop." — a kind with none is left out. */
+const sessionsLine = (offered: readonly Content['talks'][number][]): string => {
+  const workshops = offered.filter((talk) => talk.format === 'workshop').length
+  const talks = offered.length - workshops
+  const parts = [
+    ...(talks > 0 ? [countOf('talk', talks)] : []),
+    ...(workshops > 0 ? [countOf('workshop', workshops)] : []),
+  ]
+  const kinds =
+    parts.length === 2
+      ? t('home.talks.and', { head: parts[0] ?? '', last: parts[1] ?? '' })
+      : (parts[0] ?? '')
+  return t('home.talks.body', { sessions: countOf('session', offered.length), kinds })
+}
+
 const TEASER_COUNT = 3
 
 type Props = {
@@ -111,9 +129,7 @@ export const HomeView = ({ now = new Date(), content = defaultContent }: Props) 
           <p className={styles.label}>{t('home.talks.label')}</p>
           <div>
             <h2 className={styles.heading}>{t('home.talks.title')}</h2>
-            <p className={styles.text}>
-              {t('home.talks.body', { count: talks.filter((talk) => talk.offered).length })}
-            </p>
+            <p className={styles.text}>{sessionsLine(talks.filter((talk) => talk.offered))}</p>
             <ButtonLink to="/talks">{t('home.talks.cta')}</ButtonLink>
           </div>
         </section>

@@ -9,7 +9,12 @@ export const homeStrings = {
   talks: {
     label: 'Talks',
     title: 'Browse the talks',
-    body: '{count} talks with abstract, level and format. Pick one for your event.',
+    /** "{count} sessions available: 4 talks and 1 workshop." Workshops are named apart. */
+    body: '{sessions} available: {kinds}. Pick one for your event.',
+    session: { one: '1 session', other: '{count} sessions' },
+    talk: { one: '1 talk', other: '{count} talks' },
+    workshop: { one: '1 workshop', other: '{count} workshops' },
+    and: '{head} and {last}',
     cta: 'Open the talks',
   },
   contact: {
