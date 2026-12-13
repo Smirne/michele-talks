@@ -28,11 +28,6 @@
   margin-bottom: var(--space-1);
 }
 
-.welld a {
-  color: var(--ink);
-  font-weight: 700;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;

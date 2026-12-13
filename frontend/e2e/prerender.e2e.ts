@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 // What a link previewer or a crawler that runs no JavaScript gets: the page itself, with its
 // own head. (Not found is served by the host as 404.html; vite preview falls back to Home.)
 const PAGES = [
-  ['/', 'Michele Giacobazzi', 'Michele Talks'],
+  ['/', 'Michele Giacobazzi', 'Michele Giacobazzi — talks and speaker profile'],
   ['/profile', 'Michele Giacobazzi', 'Profile | Michele Talks'],
   ['/talks', 'Talks', 'Talks | Michele Talks'],
   ['/talks/lego4scrum', 'Lego4Scrum', 'Lego4Scrum | Michele Talks'],

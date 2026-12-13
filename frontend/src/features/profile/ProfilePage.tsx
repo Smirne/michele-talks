@@ -1,7 +1,6 @@
 import defaultContent from 'virtual:content'
 import { ButtonLink } from '@/components/content'
 import { PageHeader } from '@/components/layout'
-import { WELLD_URL } from '@/components/layout/SiteLayout'
 import { ProfilePhoto } from '@/components/profile-photo'
 import type { Profile } from '@/content/schema'
 import { t } from '@/i18n/t'
@@ -36,10 +35,6 @@ export const ProfileView = ({ profile }: { profile: Profile }) => (
             <li key={topic}>{topic}</li>
           ))}
         </ul>
-        <p className={styles.welld}>
-          {t('profile.welld.prefix')} <a href={WELLD_URL}>{t('profile.welld.link')}</a>
-          {t('profile.welld.suffix')}
-        </p>
         <div className={styles.actions}>
           <ButtonLink to="/talks">{t('profile.closing.talks')}</ButtonLink>
           <ButtonLink variant="secondary" to="/contact">

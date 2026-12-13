@@ -111,7 +111,7 @@ export const pageMetas = (content: Content, siteUrl: string): PageMeta[] => {
   return [
     site({
       path: '/',
-      title: t('common.siteName'),
+      title: t('common.homeTitle', { name }),
       shareTitle: t('seo.home.shareTitle', { name }),
       description: t('seo.home.description', { name }),
       jsonLd: [

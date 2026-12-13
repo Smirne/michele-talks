@@ -34,14 +34,14 @@ export const HomeView = ({ now = new Date(), content = defaultContent }: Props) 
       <PageHeader
         title={profile.name}
         subtitle={t('home.tagline')}
-        documentTitle={t('common.siteName')}
+        documentTitle={t('common.homeTitle', { name: profile.name })}
       />
       <div className={styles.board}>
         <section className={[styles.slot, styles.intro].join(' ')}>
           <p className={styles.label}>{t('home.intro.label')}</p>
           <div>
             <h2 className={styles.heading}>{t('home.intro.title')}</h2>
-            <p className={styles.text}>{profile.bioShort}</p>
+            <p className={styles.text}>{profile.homeIntro ?? profile.bioShort}</p>
             <p className={styles.where}>
               <LanguageBadge language="en" /> <LanguageBadge language="it" />{' '}
               <span>{t('home.intro.where')}</span>

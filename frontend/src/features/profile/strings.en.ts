@@ -15,11 +15,6 @@ export const profileStrings = {
     download: 'Download photo',
     fileInfo: '{format}, {width} × {height} px',
   },
-  welld: {
-    prefix: 'Michele is CTO and co-founder of',
-    link: 'WellD',
-    suffix: ', a software company in Italy and Switzerland.',
-  },
   closing: {
     talks: 'Browse the talks',
     contact: 'Get in touch',

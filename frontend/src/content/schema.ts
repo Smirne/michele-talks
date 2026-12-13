@@ -33,6 +33,8 @@ export const profileSchema = z.object({
   /** Path relative to the content folder, like `photo`: the full-size JPEG organisers download. */
   photoDownload: nonEmpty,
   bioShort: nonEmpty,
+  /** Home's intro, in the first person (Home speaks as the speaker); bioShort when absent. */
+  homeIntro: nonEmpty.optional(),
   bios: z.object({ en: bioVersions, it: bioVersions }),
   /** Phrases of the English extended bio that Profile highlights. Copy bio stays plain. */
   bioHighlights: z.array(nonEmpty).optional(),

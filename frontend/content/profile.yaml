@@ -3,6 +3,9 @@ name: Michele Giacobazzi
 photo: media/michele-giacobazzi.jpg
 photoAlt: Portrait of Michele Giacobazzi
 
+# Home speaks in the first person; the bios (Profile, organiser kit) stay in the third.
+homeIntro: "I'm a Java developer at heart, and CTO and co-founder of WellD. I work on cloud-native systems on Kubernetes, with a particular eye on JVM and container optimisation, and I'm bringing AI agents into my teams, always with quality and craftsmanship in mind."
+
 bioShort: "A Java developer at heart, Michele Giacobazzi is CTO and co-founder of WellD. He works on cloud-native systems on Kubernetes, with a particular eye on JVM and container optimisation, and is bringing AI agents into his teams, always with quality and craftsmanship in mind."
 
 # Official bios, as supplied by the speaker. Profile shows en.extended; Home uses bioShort.

@@ -105,7 +105,9 @@ export const TalkDetailView = ({
           // Collapsed: the titles it was given under at events; the rows below repeat them, hence closed.
           <details className={styles.section}>
             <summary className={styles.summary}>
-              {t('talks.detail.alsoGivenAs', { count: alsoGivenAs.length })}
+              {alsoGivenAs.length === 1
+                ? t('talks.detail.alsoGivenAs.one')
+                : t('talks.detail.alsoGivenAs.other', { count: alsoGivenAs.length })}
             </summary>
             <ul className={styles.also}>
               {alsoGivenAs.map((a) => (
