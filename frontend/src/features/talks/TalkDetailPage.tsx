@@ -68,6 +68,15 @@ export const TalkDetailView = ({
       <div className={styles.body}>
         {talk.note !== undefined && <p className={styles.note}>{talk.note}</p>}
 
+        {talk.audience !== undefined && (
+          <section className={styles.section} aria-labelledby="talk-audience">
+            <h2 id="talk-audience" className={styles.sectionHeading}>
+              {t('talks.detail.audience')}
+            </h2>
+            <p className={styles.audience}>{talk.audience}</p>
+          </section>
+        )}
+
         <section className={styles.section} aria-labelledby="talk-abstract">
           <h2 id="talk-abstract" className={styles.sectionHeading}>
             {t('talks.detail.abstract')}

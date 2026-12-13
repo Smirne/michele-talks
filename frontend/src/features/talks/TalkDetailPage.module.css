@@ -58,6 +58,11 @@
   gap: 6px;
 }
 
+.audience {
+  max-width: 68ch;
+  margin: 0;
+}
+
 .note {
   max-width: 68ch;
   margin: 0 0 var(--space-3);
