@@ -59,8 +59,10 @@ As a visitor, I want the On stage photo to say which conference and date it is f
 
 **Acceptance criteria:**
 
-- AC-2.1: The On stage header photo shows "<event> · <date>" under the photo, taken from
-  the appearance it belongs to, above its credit line.
+- AC-2.1: The header photos on On stage, Talks and Contact name "<event> · <date>" in a
+  tooltip, taken from the appearance each belongs to; only the credit line sits under the
+  photo. (Amended 2026-12-14, owner's call: the caption under the photo left too much empty
+  space in the header. The gallery the photo opens still shows the line.)
 - AC-2.2: A cropped page photo links its full, uncropped original in the caption
   ("Full photo").
 
