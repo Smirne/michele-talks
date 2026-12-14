@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { CreditLine } from '@/components/credit'
 import type { Credit } from '@/content/schema'
 import { t } from '@/i18n/t'
@@ -44,6 +44,16 @@ export const CardViewer = ({ cards, label, start = 0, children, triggerClassName
   const [open, setOpen] = useState(false)
   const first = cards[0]
   const current = cards[index] ?? first
+
+  // Fetch the neighbours while a card is shown, so previous/next swap photo and caption together.
+  useEffect(() => {
+    if (!open || cards.length < 2) return
+    for (const delta of [1, -1]) {
+      const card = cards[(index + delta + cards.length) % cards.length]
+      if (card !== undefined) new Image().src = card.url
+    }
+  }, [open, index, cards])
+
   if (first === undefined || current === undefined) return null
 
   const show = (delta: number) => {
@@ -77,16 +87,29 @@ export const CardViewer = ({ cards, label, start = 0, children, triggerClassName
         className={styles.dialog}
         aria-label={label}
         onKeyDown={(event) => {
-          if (event.key !== 'Escape') return
-          event.preventDefault()
-          dialogRef.current?.close()
+          if (event.key === 'Escape') {
+            event.preventDefault()
+            dialogRef.current?.close()
+          } else if (cards.length > 1 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+            event.preventDefault()
+            show(event.key === 'ArrowRight' ? 1 : -1)
+          }
         }}
         onClose={() => {
           setOpen(false)
           thumbRef.current?.focus()
         }}
       >
-        {open && <img src={current.url} alt={current.alt} className={styles.full} {...dims(current)} />}
+        {/* Keyed by url: a new element, so the previous photo never shows under the next caption. */}
+        {open && (
+          <img
+            key={current.url}
+            src={current.url}
+            alt={current.alt}
+            className={styles.full}
+            {...dims(current)}
+          />
+        )}
         {open && current.caption !== undefined && (
           <p className={styles.caption}>{current.caption}</p>
         )}

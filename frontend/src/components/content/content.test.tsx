@@ -359,6 +359,55 @@ describe('CardViewer on AppearanceRow', () => {
     expect(shown()).toBe('/b.webp')
   })
 
+  it('steps with the arrow keys, wrapping, and ignores them with one card', async () => {
+    await renderWithRouter(inList(<AppearanceRow appearance={two} />))
+    fireEvent.click(screen.getByRole('button', { name: 'First card' }))
+    const dialog = document.querySelector('dialog') as HTMLDialogElement
+    const shown = () => dialog.querySelector('img')?.getAttribute('src')
+    fireEvent.keyDown(dialog, { key: 'ArrowRight' })
+    expect(shown()).toBe('/b.webp')
+    fireEvent.keyDown(dialog, { key: 'ArrowRight' })
+    expect(shown()).toBe('/a.webp')
+    fireEvent.keyDown(dialog, { key: 'ArrowLeft' })
+    expect(shown()).toBe('/b.webp')
+    expect(dialog.hasAttribute('open')).toBe(true)
+    cleanup()
+
+    await renderWithRouter(inList(<AppearanceRow appearance={one} />))
+    fireEvent.click(screen.getByRole('button', { name: 'Social card for JUG Milano' }))
+    const single = document.querySelector('dialog') as HTMLDialogElement
+    fireEvent.keyDown(single, { key: 'ArrowRight' })
+    expect(single.querySelector('img')?.getAttribute('src')).toBe('/a.webp')
+  })
+
+  it('shows each card in a new img, so the old photo never sits under the new caption', async () => {
+    await renderWithRouter(inList(<AppearanceRow appearance={two} />))
+    fireEvent.click(screen.getByRole('button', { name: 'First card' }))
+    const dialog = document.querySelector('dialog') as HTMLDialogElement
+    const before = dialog.querySelector('img')
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Next picture' }))
+    expect(dialog.querySelector('img')).not.toBe(before)
+  })
+
+  it('preloads the next and previous cards while one is shown', async () => {
+    const loaded: string[] = []
+    const original = globalThis.Image
+    globalThis.Image = class {
+      set src(url: string) {
+        loaded.push(url)
+      }
+    } as unknown as typeof Image
+    try {
+      const three = { ...appearance, cards: [{ url: '/a.webp' }, { url: '/b.webp' }, { url: '/c.webp' }] }
+      await renderWithRouter(inList(<AppearanceRow appearance={three} />))
+      expect(loaded).toEqual([])
+      fireEvent.click(screen.getByRole('button', { name: 'Social card for JUG Milano' }))
+      expect(loaded).toEqual(['/b.webp', '/c.webp'])
+    } finally {
+      globalThis.Image = original
+    }
+  })
+
   it('passes axe with the dialog open', async () => {
     const { container } = await renderWithRouter(inList(<AppearanceRow appearance={two} />))
     fireEvent.click(screen.getByRole('button', { name: 'First card' }))
