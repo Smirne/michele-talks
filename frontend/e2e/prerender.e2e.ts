@@ -22,7 +22,7 @@ test.describe('without JavaScript', () => {
       await expect(page).toHaveTitle(title)
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        `https://michele-talks.vercel.app${path}`
+        `https://giacobazzi.dev${path}`
       )
     })
   }
@@ -33,7 +33,7 @@ test.describe('without JavaScript', () => {
   }) => {
     await page.goto('/talks/from-kubernetes-to-kilowatts')
     const image = await page.locator('meta[property="og:image"]').getAttribute('content')
-    expect(image).toBe('https://michele-talks.vercel.app/og/talks/from-kubernetes-to-kilowatts.png')
+    expect(image).toBe('https://giacobazzi.dev/og/talks/from-kubernetes-to-kilowatts.png')
     const response = await request.get('/og/talks/from-kubernetes-to-kilowatts.png')
     expect(response.status()).toBe(200)
     expect(response.headers()['content-type']).toBe('image/png')

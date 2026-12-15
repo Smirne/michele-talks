@@ -24,7 +24,7 @@ pnpm = "10"
 # Override locally in .mise.local.toml (gitignored), never by re-creating a dotenv file.
 # Every var here is PUBLIC: Vite inlines VITE_* into the browser bundle. Secrets never.
 VITE_API_BASE_URL = "http://localhost:3000"
-VITE_APP_NAME     = "Michele Talks"
+VITE_APP_NAME     = "Michele Giacobazzi"
 
 # ── Worktree isolation — see docs/adr/20260920-per-worktree-databases.md (wellforge repo) ──
 # A git worktree isolates the CHECKOUT and nothing else. Without this block two worktrees

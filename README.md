@@ -1,7 +1,8 @@
-# Michele Talks
+# giacobazzi.dev
 
 The personal speaker website of Michele Giacobazzi: profile, available talks, every appearance on
-stage, a talks graph, and the way to get in touch. Live at https://michele-talks.vercel.app.
+stage, a talks graph, and the way to get in touch. Live at https://giacobazzi.dev (the repository keeps
+its original name, `michele-talks`).
 
 **A static site with no runtime backend.** Content lives as typed YAML in `frontend/content/`,
 validated at build time and prerendered to one HTML page per route. There is no contact form,
@@ -100,8 +101,8 @@ problems if the content does not validate.
 
 ## Not set up
 
-- **Custom domain**: the site is on `michele-talks.vercel.app`. A custom domain means changing
-  `SITE_URL` in `frontend/vite.config.ts` and adding the domain in Vercel, so canonical URLs, share
-  images and the sitemap follow.
+- **Domain**: `giacobazzi.dev`, set as `SITE_URL` in `frontend/vite.config.ts` (canonical URLs,
+  share images, sitemap). The domain and the redirect from `michele-talks.vercel.app` are
+  configured in the Vercel project.
 - **Google Search Console**: not verified yet.
 - **groma CI action** (`MrLesk/groma.md-action`): optional, not added.
