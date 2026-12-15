@@ -122,33 +122,6 @@
   links:
     - { label: Play Devoxx After Dark, url: 'https://devoxx-after-dark.vercel.app/3d.html' }
 
-- slug: what-the-aot-cache-actually-costs
-  hidden: true
-  title: What the AOT Cache Actually Costs
-  summary: >-
-    Startup −32% is what everyone reports. The bill — image size, memory per replica,
-    scheduler headroom — is what nobody does. Here it is, measured.
-  abstract:
-    - >-
-      Every JVM startup optimisation is paid for in a different currency, and the exchange
-      rate is never published. On a production Spring Boot platform on GKE we stacked JDK 25,
-      AppCDS and the Leyden AOT cache and cut startup by about a third. Then we measured the
-      bill: the last few seconds cost a 96 MB larger image and about 86 MiB more resident
-      memory per replica, memory that turned out to be dirty and unreclaimable, and a third of
-      the process invisible to the JVM's own metrics.
-    - >-
-      This talk walks through the measurements, the method mistakes we made on the way
-      (confounded memory arms, two baselines that disagreed, a cache that can be silently
-      ignored), and a decision rule with the arithmetic: when the cache pays off, as in
-      scaling from zero to fifty pods, and when it does not, as with three fixed replicas
-      restarting weekly.
-  durationMinutes: 50
-  level: advanced
-  format: talk
-  audience: "Java and platform engineers who tune Spring Boot startup and container footprint in production."
-  languages: [en, it]
-  topics: [Java / JVM performance, Containers, Kubernetes resource management, Benchmarking]
-
 - slug: rls-on-timescaledb-hypertables
   hidden: true
   title: Row-Level Security on TimescaleDB Hypertables

@@ -12,7 +12,7 @@ const ROUTES = [
   ['Contact', '/contact'],
   ['404', '/no-such-page'],
   // AC-4.4: a hidden talk's address must be indistinguishable from an unknown one.
-  ['Hidden talk', '/talks/what-the-aot-cache-actually-costs'],
+  ['Hidden talk', '/talks/rls-on-timescaledb-hypertables'],
 ] as const
 
 // Wait until the lazy route has rendered its h1.
@@ -22,7 +22,7 @@ const ready = async (page: Page, path: string) => {
 }
 
 test('hidden talk address renders Page not found (AC-4.4)', async ({ page }) => {
-  await ready(page, '/talks/what-the-aot-cache-actually-costs')
+  await ready(page, '/talks/rls-on-timescaledb-hypertables')
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible()
 })
 
