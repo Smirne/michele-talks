@@ -174,7 +174,7 @@ describe('the official bios in the real content', () => {
       'He speaks at developer conferences in Italy and abroad and sits on the Voxxed Days Ticino programme committee.'
     )
     expect(bios.it.short[2]).toBe(
-      "Interviene come speaker a conferenze per sviluppatori in Italia e all'estero e fa parte del comitato di programma di Voxxed Days Ticino."
+      "Interviene come speaker a conferenze per sviluppatori in Italia e all'estero e fa parte del programme committee di Voxxed Days Ticino."
     )
     expect(bios.en.extended[1]).toContain('SPARklE')
     expect(bios.it.extended[2]).toMatch(
