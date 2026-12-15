@@ -19,6 +19,12 @@ export default defineConfig({
     fontPreloadPlugin({ fonts: ['dela-gothic-one-latin-400-normal', 'figtree-latin-400-normal'] }),
     prerenderPlugin({ siteUrl: SITE_URL, contentDir }),
   ],
+  build: {
+    // One stylesheet, linked from every prerendered page's <head>. Split per route, a page's CSS
+    // arrived only after the JS loaded it, so the prerendered markup painted unstyled first and
+    // then jumped into place (CLS up to 0.64). All the CSS together is about 25 KB.
+    cssCodeSplit: false,
+  },
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
