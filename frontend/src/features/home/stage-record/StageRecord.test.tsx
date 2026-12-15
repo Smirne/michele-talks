@@ -94,6 +94,19 @@ describe('StageRecord', () => {
     expect(within(dotItem('none')).queryByRole('link')).toBeNull()
   })
 
+  it('marks an Italian event title as Italian and the catalogue title as English', async () => {
+    await render([
+      at('it-title', '2026-05-01', { talk: 'green', sessionTitle: 'Energia verde: le CER' }),
+      at('en-title', '2026-05-02', { talk: 'green', language: 'en' }),
+    ])
+    const italian = within(dotItem('it-title')).getByRole('link', {
+      name: 'Energia verde: it-title, 1 May 2026, in Italian',
+    })
+    expect(within(italian).getByText('Energia verde:').getAttribute('lang')).toBe('it')
+    const english = within(dotItem('en-title')).getByRole('link')
+    expect(within(english).getByText('Title green:').getAttribute('lang')).toBe('en')
+  })
+
   it('leaves facilitated sessions out', async () => {
     await render([at('talkA', '2026-05-01'), at('table', '2026-05-02', { facilitation: true })])
     expect(screen.queryByText(/table, /)).toBeNull()

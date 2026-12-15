@@ -209,7 +209,7 @@
         credit: { by: Luigi Di Stefano },
       }
   talk: from-kubernetes-to-kilowatts
-  sessionTitle: 'Da Kubernetes al kilowatt: architettura cloud-native per le CER'
+  sessionTitle: 'Da Kubernetes al Kilowatt: architettura cloud-native per le CER'
   note: Recorded; the video will be published on Improove Play.
   eventUrl: 'https://sessionize.com/cloud-day-2026/'
   resources:
@@ -269,7 +269,7 @@
   eventUrl: 'https://vdz27.voxxeddays.ch/'
   talk: agents-built-the-graphics
   cards:
-    - { src: media/cards/voxxed-days-zurich-2027-1.webp, alt: 'Voxxed Days Zürich 2027: From developer to builder, Tuesday 9 March 2027, Arena Cinemas Sihlcity, Zürich' }
+    - { src: media/cards/voxxed-days-zurich-2027-1.webp, alt: 'Voxxed Days Zurich 2027: From developer to builder, Tuesday 9 March 2027, Arena Cinemas Sihlcity, Zurich' }
 
 - id: voxxed-days-ticino-2015
   event: Voxxed Days Ticino 2015
