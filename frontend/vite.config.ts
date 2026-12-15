@@ -2,6 +2,7 @@ import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { contentPlugin } from './vite-plugins/content.ts'
+import { fontPreloadPlugin } from './vite-plugins/font-preload.ts'
 import { prerenderPlugin } from './vite-plugins/prerender.ts'
 import { seoPlugin } from './vite-plugins/seo.ts'
 
@@ -14,6 +15,8 @@ export default defineConfig({
     react(),
     contentPlugin({ dir: contentDir }),
     seoPlugin({ siteUrl: SITE_URL, contentDir }),
+    // The two faces of the first screen: the display headline and the body text.
+    fontPreloadPlugin({ fonts: ['dela-gothic-one-latin-400-normal', 'figtree-latin-400-normal'] }),
     prerenderPlugin({ siteUrl: SITE_URL, contentDir }),
   ],
   resolve: {

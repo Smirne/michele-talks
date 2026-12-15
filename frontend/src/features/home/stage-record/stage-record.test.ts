@@ -70,13 +70,19 @@ describe('buildStageStrip', () => {
       [talk('a', { title: 'From Kubernetes to Kilowatts: Shipping a Platform' })],
       [
         at('x', '2025-02-01', { talk: 'a' }),
-        at('y', '2025-03-01', { talk: 'a', sessionTitle: 'Da Kubernetes al kilowatt: le CER' }),
+        at('y', '2025-03-01', {
+          talk: 'a',
+          sessionTitle: 'Da Kubernetes al Kilowatt: le CER',
+          language: 'it',
+        }),
       ],
       now
     )
     const titleOf = (id: string) => r?.dots.find((d) => d.id === id)?.talk?.title
     expect(titleOf('x')).toBe('From Kubernetes to Kilowatts')
-    expect(titleOf('y')).toBe('Da Kubernetes al kilowatt')
+    expect(titleOf('y')).toBe('Da Kubernetes al Kilowatt')
+    const langOf = (id: string) => r?.dots.find((d) => d.id === id)?.talk?.lang
+    expect([langOf('x'), langOf('y')]).toEqual(['en', 'it'])
     expect(r?.top?.title).toBe('From Kubernetes to Kilowatts')
   })
 
@@ -109,7 +115,7 @@ describe('buildStageStrip', () => {
     )
     expect(r?.top).toEqual({ slug: 'b', title: 'Title b', count: 2 })
     const talkOf = (id: string) => r?.dots.find((d) => d.id === id)?.talk
-    expect(talkOf('b1')).toEqual({ slug: 'b', title: 'Title b' })
+    expect(talkOf('b1')).toEqual({ slug: 'b', title: 'Title b', lang: 'en' })
     expect(talkOf('h1')).toBeNull()
   })
 

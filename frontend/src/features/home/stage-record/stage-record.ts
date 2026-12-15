@@ -18,8 +18,9 @@ export type StripDot = {
   language: Appearance['language']
   upcoming: boolean
   /** The published catalogue talk given, if any (hidden talks are not linked), titled short,
-   * as it was named at that event when it was given under another title. */
-  talk: { slug: string; title: string } | null
+   * as it was named at that event when it was given under another title. `lang` is the language
+   * of that title: the appearance's for an event title, English for the catalogue's. */
+  talk: { slug: string; title: string; lang: Appearance['language'] } | null
   /** 0-based month column inside the window. */
   column: number
   /** 0-based height in the column's stack (same month, by date), from the bottom. */
@@ -86,11 +87,12 @@ export const buildStageStrip = (
   }
 
   const shown = new Map(talks.filter((t) => !t.hidden).map((t) => [t.slug, t.title]))
-  const talkOf = (slug: string | undefined, sessionTitle: string | undefined) => {
-    const title = slug === undefined ? undefined : shown.get(slug)
-    return slug === undefined || title === undefined
-      ? null
-      : { slug, title: shortTitle(sessionTitle ?? title) }
+  const talkOf = (a: Appearance): StripDot['talk'] => {
+    const title = a.talk === undefined ? undefined : shown.get(a.talk)
+    if (a.talk === undefined || title === undefined) return null
+    return a.sessionTitle === undefined
+      ? { slug: a.talk, title: shortTitle(title), lang: 'en' }
+      : { slug: a.talk, title: shortTitle(a.sessionTitle), lang: a.language }
   }
   const perColumn = new Map<number, number>()
   const dots: StripDot[] = sorted
@@ -105,7 +107,7 @@ export const buildStageStrip = (
         date: a.date,
         language: a.language,
         upcoming: isUpcoming(a.date, now),
-        talk: talkOf(a.talk, a.sessionTitle),
+        talk: talkOf(a),
         column,
         stack,
       }

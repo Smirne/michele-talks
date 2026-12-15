@@ -38,11 +38,23 @@ const Dot = ({ dot, height, at }: { dot: StripDot; height: number; at: number })
     date: formatDate(dot.date),
     language: t(`content.language.${dot.language}`),
   })
+  // The talk's title keeps its own language, so a screen reader pronounces an Italian title in Italian.
   const label =
-    dot.talk === null ? details : t('home.stage.dotTalk', { talk: dot.talk.title, details })
+    dot.talk === null ? (
+      details
+    ) : (
+      <>
+        <span lang={dot.talk.lang}>{t('home.stage.dotTalk', { talk: dot.talk.title })}</span>{' '}
+        {details}
+      </>
+    )
   const tip = (
     <span className={[styles.tip, tipSide(at)].filter(Boolean).join(' ')} aria-hidden="true">
-      {dot.talk !== null && <strong className={styles.tipTalk}>{dot.talk.title}</strong>}
+      {dot.talk !== null && (
+        <strong className={styles.tipTalk} lang={dot.talk.lang}>
+          {dot.talk.title}
+        </strong>
+      )}
       {t('home.stage.tip', { event: dot.event, date: formatDate(dot.date) })}
     </span>
   )

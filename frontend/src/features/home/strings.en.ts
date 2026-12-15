@@ -38,7 +38,7 @@ export const homeStrings = {
     strip: 'Appearances from {from} to {to}, one dot each, by month',
     dot: '{event}, {date}, in {language}',
     dotUpcoming: '{event}, {date}, in {language}, upcoming',
-    dotTalk: '{talk}: {details}',
+    dotTalk: '{talk}:',
     tip: '{event} · {date}',
     legend: { upcoming: 'Upcoming' },
   },
