@@ -13,6 +13,7 @@ import { PageHeader } from '@/components/layout'
 import type { Appearance, Talk } from '@/content/schema'
 import { t } from '@/i18n/t'
 import { splitAppearances } from '@/lib/schedule'
+import { abstractBlocks } from './abstract-blocks'
 import { pickOtherTitles } from './other-titles'
 import { TalkAside } from './TalkAside'
 import styles from './TalkDetailPage.module.css'
@@ -104,11 +105,34 @@ export const TalkDetailView = ({
             {t('talks.detail.abstract')}
           </h2>
           <div className={styles.abstract} {...(italianOnly ? { lang: 'it' } : {})}>
-            {talk.abstract.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+            {talk.abstract.flatMap((paragraph, p) =>
+              abstractBlocks(paragraph).map((block, b) =>
+                block.kind === 'text' ? (
+                  <p key={`${String(p)}-${String(b)}`}>{block.text}</p>
+                ) : (
+                  <ul key={`${String(p)}-${String(b)}`} className={styles.abstractList}>
+                    {block.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )
+              )
+            )}
           </div>
         </section>
+
+        {talk.takeaways !== undefined && (
+          <section className={styles.section} aria-labelledby="talk-takeaways">
+            <h2 id="talk-takeaways" className={styles.sectionHeading}>
+              {t('talks.detail.takeaways')}
+            </h2>
+            <ul className={styles.takeaways} {...(italianOnly ? { lang: 'it' } : {})}>
+              {talk.takeaways.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {talk.links !== undefined && talk.links.length > 0 && (
           <section className={styles.section} aria-labelledby="talk-links">

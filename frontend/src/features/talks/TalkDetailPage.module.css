@@ -116,6 +116,18 @@
   max-width: 68ch;
 }
 
+.abstractList,
+.takeaways {
+  max-width: 68ch;
+  margin: 0;
+  padding-left: var(--space-3);
+}
+
+.abstractList li + li,
+.takeaways li + li {
+  margin-top: var(--space-1);
+}
+
 .summary {
   width: fit-content;
   font-family: var(--font-mono);

@@ -95,6 +95,12 @@ export const talkSchema = z.object({
   note: nonEmpty.optional(),
   /** Who should attend, in one sentence: shown on the talk page above the abstract. */
   audience: nonEmpty.optional(),
+  /** What attendees leave with, one line each: shown on the talk page under the abstract. */
+  takeaways: z
+    .array(nonEmpty)
+    .min(1, 'needs at least one takeaway')
+    .max(5, 'keep it to five takeaways at most')
+    .optional(),
   coHosts: coHosts.optional(),
   links: z.array(z.object({ label: nonEmpty, url: httpUrl })).optional(),
   /** Must be the url of a video of one of this talk's appearances (checked in validateContent). */
