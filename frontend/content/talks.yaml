@@ -134,6 +134,7 @@
   topics: [AI-assisted development, Agentic coding, Game development]
   links:
     - { label: Play Devoxx After Dark, url: 'https://devoxx-after-dark.vercel.app/3d.html' }
+    - { label: Robot Games results at Devoxx Belgium, url: 'https://game.devoxx.be/vote.html' }
 
 - slug: rls-on-timescaledb-hypertables
   hidden: true
