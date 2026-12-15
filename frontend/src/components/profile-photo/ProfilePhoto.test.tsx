@@ -11,6 +11,13 @@ describe('ProfilePhoto', () => {
     expect(img.getAttribute('src')).toBe('/p.jpg')
   })
 
+  it('asks for high fetch priority only when the photo is the priority image', () => {
+    render(<ProfilePhoto src="/p.jpg" alt="first" name="Ada Lovelace" priority />)
+    render(<ProfilePhoto src="/p.jpg" alt="second" name="Ada Lovelace" />)
+    expect(screen.getByRole('img', { name: 'first' }).getAttribute('fetchpriority')).toBe('high')
+    expect(screen.getByRole('img', { name: 'second' }).hasAttribute('fetchpriority')).toBe(false)
+  })
+
   it('reserves a fixed aspect ratio box (no layout shift)', () => {
     const { container } = render(<ProfilePhoto src="/p.jpg" alt="x" name="Ada Lovelace" />)
     expect(container.firstElementChild?.getAttribute('data-aspect')).toBe('4/5')

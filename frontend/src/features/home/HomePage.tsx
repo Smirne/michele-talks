@@ -77,6 +77,7 @@ export const HomeView = ({ now = new Date(), content = defaultContent }: Props) 
                   : { src: profile.photoSmall, width: profile.photoSmallWidth }
               }
               sizes="(max-width: 860px) 240px, 180px"
+              priority
               aspect="1/1"
             />
           </div>
