@@ -35,7 +35,7 @@ type Props = {
 }
 
 /**
- * Home as a sticker collage. DOM order is the mobile order: intro, upcoming, invite, talks
+ * Home as the sheet with a few stickers (Laptop lid look). DOM order is the mobile order: intro, upcoming, invite, talks
  * graph, browse the talks. At 861px and up the invite and the graph take the right column and
  * stay in view together (sticky).
  */

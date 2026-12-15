@@ -15,6 +15,14 @@ const footerProfiles = FOOTER_PROFILES.flatMap((label) =>
   content.profile.profiles.filter((p) => p.label === label)
 )
 
+/** The initials on the wordmark's sticker, from the profile name (e.g. "MG"). */
+const monogram = content.profile.name
+  .split(/\s+/)
+  .map((word) => word.charAt(0))
+  .join('')
+  .slice(0, 2)
+  .toUpperCase()
+
 export const SiteLayout = ({ children }: { children: ReactNode }) => {
   return (
     <div className={styles.shell}>
@@ -25,7 +33,11 @@ export const SiteLayout = ({ children }: { children: ReactNode }) => {
         <div className={styles.headerInner}>
           {/* Not a nav item: aria-current stays with the nav link for Home. */}
           <Link to="/" className={styles.wordmark} aria-current={undefined}>
-            {t('common.siteName')}
+            {/* Decorative: the link's name is the site name beside it. */}
+            <span className={styles.monogram} aria-hidden="true">
+              {monogram}
+            </span>
+            <span className={styles.name}>{t('common.siteName')}</span>
           </Link>
           <MainNav />
         </div>

@@ -1,7 +1,9 @@
-/* Home: a sticker collage. Left column: intro, upcoming, browse link; right column: the
-   invite and the talks graph, sticky together. Below 861px one column in page order: intro,
-   invite, graph, upcoming, browse link (who I am, then how to invite me). The markup follows
-   that order, so keyboard and screen-reader order match the screen at every width. */
+/* Home: the sheet with a few stickers (Laptop lid look). The intro and the upcoming list lie
+   flat on the sheet; the invite, the stage record's lid and "Browse the talks" are stickers.
+   Left column: intro, upcoming, browse link; right column: the invite and the talks graph,
+   sticky together. Below 861px one column in page order: intro, invite, graph, upcoming,
+   browse link (who I am, then how to invite me). The markup follows that order, so keyboard
+   and screen-reader order match the screen at every width. */
 .board {
   display: grid;
   grid-template-columns: 7fr 5fr;
@@ -55,16 +57,22 @@
   gap: var(--space-1) var(--space-2);
 }
 
+/* The intro lies flat on the sheet; only the photo is a sticker. */
 .intro {
   grid-area: intro;
-  grid-template-columns: 1fr 180px;
+  grid-template-columns: 1fr 200px;
   align-items: start;
+  padding: 0 0 var(--space-2);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 
 .photo {
   justify-self: end;
   width: 100%;
-  max-width: 180px;
+  max-width: 200px;
 }
 
 /* Browse the talks: the pink sticker, tilted (the page's main call to action). */
@@ -128,13 +136,9 @@
   outline-color: var(--white);
 }
 
+/* Upcoming lies flat on the sheet: rows between ink rules. */
 .next {
   grid-area: next;
-  padding: var(--space-3);
-  border: 3px solid var(--ink);
-  border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: var(--shadow-hard);
 }
 
 .nextHeading {
@@ -144,20 +148,11 @@
   font-weight: 700;
 }
 
-/* Rows inside a sticker go flat: a rule between them, no sticker in a sticker. */
+/* Rows lie flat (AppearanceRow): a rule above each, one under the last. */
 .rows {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.rows > li {
-  margin: 0;
-  padding: var(--space-2) 0;
-  border: 0;
-  border-top: 2px solid var(--ink);
-  border-radius: 0;
-  box-shadow: none;
 }
 
 .more {

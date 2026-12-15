@@ -45,3 +45,11 @@ It is drift: amend the spec/plan and re-sync tasks — do not quietly edit the c
 - default: footer logo 18px high, inline after "CTO and co-founder @" inside the WellD link, replacing the word — where: `SiteLayout.tsx`, `SiteLayout.module.css`
 - scope: T11 sweep in a new `e2e/sweep.e2e.ts` — where: `frontend/e2e/sweep.e2e.ts`
 - assumption: a pass of axe `color-contrast` is the AC-1.3 criterion; no Sticker Sheet CSS needed a fix — where: `frontend/e2e/sweep.e2e.ts`
+
+## Laptop lid · main loop · 2026-12-14
+- decision: owner picked direction A "Laptop lid" from three (A Laptop lid, B Kilowatt, C Speaker badge) after a reviewer asked for a more distinctive identity — why: keeps the Sticker Sheet the designer chose and fixes what read as template (every block the same white sticker) — where: canvas https://claude.ai/artifact/BhUEXL3aWaUhc8TH8tSbyx (private)
+- default: stickers only for what a visitor picks (talk cards, the invite, "Browse the talks", event cards, photos); intro and appearance rows lie flat on the sheet between `--rule` lines; nav is plain text links with a pink underline for the current page — where: `HomePage.module.css`, `AppearanceRow.module.css`, `MainNav.module.css`
+- default: signature is the stage record as a graphite laptop lid (`--lid` #26262b) with the five latest event cards stuck on it (four on phones), decorative (`aria-hidden`, `alt=""`) since the dots name every appearance — where: `StageRecord.tsx`, `StageRecord.module.css`, `tokens.css`
+- default: on the lid, white text (15.1:1), banana headings and Italian dots (10.9:1), pink English dots (5.2:1); tooltips white with ink text — where: `tokens.css`, `StageRecord.module.css`
+- default: wordmark gets a round pink "MG" sticker, initials derived from `profile.name`, beside the site name (#28) — where: `SiteLayout.tsx`
+- reinterpretation: stage strip e2e heights 288/302px → 360/370px for the sticker row; the lid's stickers are 56px tall so the sticky invite still fits at 1280×800 (AC-2.2) — where: `frontend/e2e/stage-strip.e2e.ts`

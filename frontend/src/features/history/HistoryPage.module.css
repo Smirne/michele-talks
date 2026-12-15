@@ -1,4 +1,4 @@
-/* Rows are stickers (AppearanceRow); groups are headed like Home's "Next". */
+/* Rows lie flat on the sheet (AppearanceRow); groups are headed like Home's "Next". */
 .group {
   padding-top: var(--space-2);
 }
