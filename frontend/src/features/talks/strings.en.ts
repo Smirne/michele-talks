@@ -18,6 +18,7 @@ export const talksStrings = {
     back: 'All talks',
     abstract: 'Abstract',
     audience: 'Who it is for',
+    takeaways: 'What you will take away',
     facts: {
       duration: 'Duration',
       level: 'Level',

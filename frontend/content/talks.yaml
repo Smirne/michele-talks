@@ -25,6 +25,10 @@
   level: [beginner, intermediate]
   format: talk
   audience: "Backend and platform engineers who run multi-tenant services on Kubernetes, and tech leads in the energy sector curious about what it takes to build for it."
+  takeaways:
+    - "How to isolate tenants with PostgreSQL Row-Level Security and a Keycloak realm per tenant, and the rule that stops cross-tenant leaks."
+    - "How to run GitOps with FluxCD when several partner companies each own part of the system."
+    - "What jlink, AppCDS and the JDK 25 AOT cache really buy in startup time, and what they cost in image size and memory."
   note: Length and technical depth adapt to the event, from an overview for energy-sector managers to a deep dive for developers.
   languages: [en, it]
   topics:
@@ -61,6 +65,10 @@
   level: beginner
   format: talk
   audience: "Developers, architects and engineering managers who want their software to waste less: no Kubernetes knowledge needed."
+  takeaways:
+    - "Why software that coordinates energy producers and consumers matters for the grid, explained without jargon."
+    - "How to tell the resources a service reserves from those it actually uses, and why the gap wastes energy."
+    - "Which changes cut that waste on a production platform, and which saved less than expected."
   languages: [en, it]
   topics: [Green software, Energy transition, Resource efficiency, Energy communities]
 
@@ -86,6 +94,10 @@
   level: beginner
   format: talk
   audience: "Tech leads, architects and developers whose team is starting to hand real work to AI agents and wants to keep humans in control."
+  takeaways:
+    - "How to run Architecture Decision Records with AI: alternatives and trade-offs made explicit, then an adversarial review by the team."
+    - "How Spec-Driven Development hands work to agents with human approval gates and verification."
+    - "What went wrong along the way, shown with real files from a production repository."
   languages: [en, it]
   topics:
     [
@@ -117,6 +129,10 @@
   level: beginner
   format: talk
   audience: "Developers curious about agentic coding beyond the demo, game developers, and anyone wondering where agents help and where they don't."
+  takeaways:
+    - "Why a dozen cheap prototypes find the game faster than building the first idea properly."
+    - "How a gauntlet loop of agents, judged against a concrete reference, took the graphics from 2.5D to convincing 3D."
+    - "Where agents fell short (gameplay, bugs, puzzle design) and the tools a human needed to step in."
   languages: [en, it]
   topics: [AI-assisted development, Agentic coding, Game development]
   links:
@@ -136,6 +152,9 @@
   level: advanced
   format: talk
   audience: "Backend engineers and DBAs building multi-tenant time-series storage on PostgreSQL."
+  takeaways:
+    - "How to isolate tenants with PostgreSQL Row-Level Security on TimescaleDB hypertables."
+    - "Why connection pooling forced PgBouncer into session mode, and what that costs."
   languages: [en, it]
   topics: [PostgreSQL, Multitenancy, TimescaleDB, Security]
 
@@ -160,6 +179,10 @@
   level: beginner
   format: workshop
   audience: "Teams of 10 to 25: analysts, project managers, product owners, designers, engineers and team leads, new to Agile or experienced. No technical knowledge needed."
+  takeaways:
+    - "What sprint planning, review and retrospective feel like when you run them, not just read about them."
+    - "How to adapt the plan when the customer changes their mind mid-sprint."
+    - "How short feedback cycles help a team and its stakeholders get more done together."
   languages: [en, it]
   topics: [Scrum, Agile, Teamwork, Product ownership]
   coHosts: [Matteo Codogno]
@@ -186,6 +209,10 @@
   level: intermediate
   format: quickie
   audience: "Java developers who write service layers that call remote back ends."
+  takeaways:
+    - "Why the boilerplate around remote calls (connections, exceptions, auditing) is worth removing."
+    - "What reflection, Callable tasks, functional interfaces and interceptors each cost in type safety, readability and logging."
+    - "A pattern that pairs a functional interface with an interceptor, so each method keeps only its own logic."
   languages: [en]
   topics: [Java, Clean code, Design patterns]
   offered: false

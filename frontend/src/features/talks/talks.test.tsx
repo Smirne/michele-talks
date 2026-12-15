@@ -165,6 +165,24 @@ describe('TalkDetailView', () => {
     expect(screen.queryByRole('region', { name: 'Who it is for' })).toBeNull()
   })
 
+  it('lists the takeaways in order when the talk has them', async () => {
+    await renderWithRouter(
+      <TalkDetailView
+        talk={{ ...talk, takeaways: ['First lesson.', 'Second lesson.'] }}
+        now={NOW}
+        appearances={[]}
+      />
+    )
+    const section = screen.getByRole('region', { name: 'What you will take away' })
+    const items = within(section).getAllByRole('listitem')
+    expect(items.map((li) => li.textContent)).toEqual(['First lesson.', 'Second lesson.'])
+  })
+
+  it('has no takeaways section when the talk names none', async () => {
+    await renderWithRouter(<TalkDetailView talk={talk} now={NOW} appearances={[]} />)
+    expect(screen.queryByRole('region', { name: 'What you will take away' })).toBeNull()
+  })
+
   it('shows only the groups that have entries, and a message when there are none', async () => {
     const { unmount } = await renderWithRouter(
       <TalkDetailView talk={talk} now={NOW} appearances={[appearance('p', '2026-01-10')]} />

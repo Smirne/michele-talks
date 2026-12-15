@@ -110,6 +110,19 @@ export const TalkDetailView = ({
           </div>
         </section>
 
+        {talk.takeaways !== undefined && (
+          <section className={styles.section} aria-labelledby="talk-takeaways">
+            <h2 id="talk-takeaways" className={styles.sectionHeading}>
+              {t('talks.detail.takeaways')}
+            </h2>
+            <ul className={styles.takeaways} {...(italianOnly ? { lang: 'it' } : {})}>
+              {talk.takeaways.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {talk.links !== undefined && talk.links.length > 0 && (
           <section className={styles.section} aria-labelledby="talk-links">
             <h2 id="talk-links" className={styles.sectionHeading}>
