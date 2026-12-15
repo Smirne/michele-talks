@@ -99,10 +99,13 @@ sets no cookies (see `/privacy`).
 To change content, edit `frontend/content/*.yaml` and open a PR: the build fails with a list of
 problems if the content does not validate.
 
+## Domain
+
+`giacobazzi.dev`, set as `SITE_URL` in `frontend/vite.config.ts` (canonical URLs, share images,
+sitemap). The domain and the 308 redirect from `michele-talks.vercel.app` are configured in the
+Vercel project; DNS is at Cloudflare.
+
 ## Not set up
 
-- **Domain**: `giacobazzi.dev`, set as `SITE_URL` in `frontend/vite.config.ts` (canonical URLs,
-  share images, sitemap). The domain and the redirect from `michele-talks.vercel.app` are
-  configured in the Vercel project.
 - **Google Search Console**: not verified yet.
 - **groma CI action** (`MrLesk/groma.md-action`): optional, not added.
