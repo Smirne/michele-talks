@@ -14,18 +14,18 @@
       companies under EU research funding, and now running in production.
     - |-
       This talk covers the three engineering choices that made it work:
-      * Multitenancy with PostgreSQL Row-Level Security and a Keycloak realm per tenant, including the cross-tenant leak we caused ourselves and the rule that now prevents it.
+      * Multitenancy with PostgreSQL Row-Level Security and a Keycloak realm per tenant.
       * GitOps with FluxCD when each partner owns parts of the system.
-      * Container diet and resource tuning. For Spring Boot services we used jlink, AppCDS and the JDK 25 AOT cache to take startup from 34 to 23 seconds on one CPU. We measured what that bought and what it cost in image size and memory per replica. Then we tuned Kubernetes requests and limits for faster startup and fewer wasted resources.
-    - Real production numbers, the mistakes included, and a live demo.
+      * Container diet and resource tuning. For Spring Boot services, jlink cut the image by a third, and we used class-data sharing plus the JDK 25 AOT cache to take startup from 38 to 28 seconds on a single CPU. We measured what that bought and what it cost in image size and memory per replica. Then we tuned Kubernetes requests and limits for faster startup and fewer wasted resources.
+    - Real measured numbers, the mistakes included, and a live demo.
   durationMinutes: { min: 30, max: 45 }
   level: [beginner, intermediate]
   format: talk
   audience: "Backend and platform engineers who run multi-tenant services on Kubernetes, and tech leads and developers in the energy sector or curious about what it takes to build for it."
   takeaways:
-    - "How to isolate tenants with PostgreSQL Row-Level Security and a Keycloak realm per tenant, and the rule that stops cross-tenant leaks."
+    - "How to isolate tenants with PostgreSQL Row-Level Security and a Keycloak realm per tenant."
     - "How to run GitOps with FluxCD when several partner companies each own part of the system."
-    - "What jlink, AppCDS and the JDK 25 AOT cache really buy in startup time, and what they cost in image size and memory."
+    - "What jlink really saves in image size, what class-data sharing and the JDK 25 AOT cache buy in startup time, and what they cost."
   note: 'Length and technical depth adapt to the event, from an overview for energy-sector managers to a deep dive for developers. The deep dive varies by event: GitOps, Row-Level Security, TimescaleDB or Kubernetes resource tuning.'
   languages: [en, it]
   topics:
@@ -43,7 +43,7 @@
 - slug: clean-code-for-clean-energy
   title: Clean Code for Clean Energy
   summary: >-
-    Software for the energy transition should not waste energy itself: a production
+    Software for the energy transition should not waste energy itself: a real
     platform, measured, and the resources it reserved but never used.
   abstract:
     - >-
@@ -55,10 +55,9 @@
       Starting from the domain (how Renewable Energy Communities share locally produced
       energy, how flexibility rewards shifting consumption to when the grid needs it, and why
       both are growing fast), this talk shows how SPARklE, a platform that optimises those
-      shared resources, runs in production, then turns the measuring tape on our own platform:
-      services that reserved far more CPU than they ever used at rest, images where the
-      application code was under 1% of the bytes shipped, and what changing that did and did
-      not save. The examples run on Kubernetes, but no deep knowledge of it is needed.
+      shared resources, runs in production. Then it turns the measuring tape on our own
+      platform: services that reserved far more CPU than they ever used at rest, application
+      code that made up under 1% of the image, and what changing that did and did not save. The examples run on Kubernetes, but no deep knowledge of it is needed.
     - With a full live demo.
   durationMinutes: { min: 30, max: 45 }
   level: beginner
@@ -67,7 +66,7 @@
   takeaways:
     - "Why software that coordinates energy producers and consumers matters for the grid, explained without jargon."
     - "How to tell the resources a service reserves from those it actually uses, and why the gap wastes energy."
-    - "Which changes cut that waste on a production platform, and which saved less than expected."
+    - "Which changes cut that waste on a real platform, and which saved less than expected."
   languages: [en, it]
   topics: [Green software, Energy transition, Resource efficiency, Energy communities]
 
