@@ -148,17 +148,18 @@
       Recognising them, or noticing their absence, in the code in front of you is a different
       skill.
     - >-
-      In this talk I apply them one by one to a real platform in production: the one we build for
-      Renewable Energy Communities. It holds consumption data for identifiable households, it
-      calculates incentives paid in real money, and four companies share the same cluster. Each
-      principle gets a concrete case and a verdict, including the ones where we got it wrong.
+      In this talk I apply them one by one to a real production case: a platform built for
+      Renewable Energy Communities that holds consumption data and calculates incentives paid in
+      real money.
+    - >-
+      Each principle gets a concrete case and a verdict, including the ones where we got it wrong.
     - >-
       You will see tenant isolation moved into the database as a second line of defence, the
       bypass we built ourselves and that any session could switch on, and a cluster that accepts
       changes only from Git and reverted mine in nine minutes.
     - >-
-      We close with practice: how to turn these principles into questions you can ask of a design
-      or a pull request, and how to check that the answers keep holding as the system changes.
+      We close with practice: how to turn these principles into ways to investigate a design or a
+      pull request, and how to check that the answers keep holding as the system changes.
   durationMinutes: { min: 30, max: 45 }
   level: intermediate
   format: talk
