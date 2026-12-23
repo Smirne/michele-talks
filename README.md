@@ -84,7 +84,7 @@ spec-driven development workflow.
 | CI secrets / variables | none needed yet | `gh secret list` (empty) |
 | MCP servers (playwright, context-hub) | connected (plugin-provided, no project `.mcp.json`) | `/mcp` in a session |
 | Environments | connected (no DB; public `VITE_*` defaults in `mise.toml`) | `mise env \| grep VITE_` |
-| Architecture map (groma.md 0.6.6) | connected: first scan, not yet curated | `npx -y --package=groma.md@0.6.6 --package=groma.md-darwin-arm64@0.6.6 groma view --plain` |
+| Architecture map (groma.md 0.6.6) | connected: curated (actors, external systems, containers, components, two flows) | `npx -y --package=groma.md@0.6.6 --package=groma.md-darwin-arm64@0.6.6 groma view --plain` |
 
 Local setup per clone: `git config merge.ff only && git config pull.rebase true`.
 

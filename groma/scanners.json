@@ -49,5 +49,13 @@
         "coverage/"
       ]
     }
+  ],
+  "exclude": [
+    "/frontend/e2e/",
+    "/backend/src/test/",
+    "**/vitest.config.ts",
+    "**/playwright.config.ts",
+    "**/test-utils.tsx",
+    "/frontend/scripts/"
   ]
 }
