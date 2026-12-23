@@ -148,8 +148,8 @@
       Recognising them, or noticing their absence, in the code in front of you is a different
       skill.
     - >-
-      In this talk I apply them one by one to a real production case: a platform built for
-      Renewable Energy Communities that holds consumption data and calculates incentives paid in
+      In this talk I apply them one by one to a real production case: the platform we built
+      for Renewable Energy Communities that holds consumption data and calculates incentives paid in
       real money.
     - >-
       Each principle gets a concrete case and a verdict, including the ones where we got it wrong.
