@@ -135,6 +135,41 @@
     - { label: Play Devoxx After Dark, url: 'https://devoxx-after-dark.vercel.app/3d.html' }
     - { label: Robot Games results at Devoxx Belgium, url: 'https://game.devoxx.be/vote.html' }
 
+- slug: six-security-principles
+  title: "Six Security Principles, One Real Project: What Held and What Didn't"
+  summary: >-
+    Six security principles every developer has heard, applied one by one to a platform in
+    production: a concrete case and a verdict for each, including the ones we got wrong.
+  abstract:
+    - >-
+      Least privilege, defense in depth, fail-safe defaults, fail securely, secure by default,
+      design for updating. Every developer has heard these, and the EU Cyber Resilience Act is
+      turning some of them into obligations. Three sound almost identical. Knowing them is easy.
+      Recognising them, or noticing their absence, in the code in front of you is a different
+      skill.
+    - >-
+      In this talk I apply them one by one to a real platform in production: the one we build for
+      Renewable Energy Communities. It holds consumption data for identifiable households, it
+      calculates incentives paid in real money, and four companies share the same cluster. Each
+      principle gets a concrete case and a verdict, including the ones where we got it wrong.
+    - >-
+      You will see tenant isolation moved into the database as a second line of defence, the
+      bypass we built ourselves and that any session could switch on, and a cluster that accepts
+      changes only from Git and reverted mine in nine minutes.
+    - >-
+      We close with practice: how to turn these principles into questions you can ask of a design
+      or a pull request, and how to check that the answers keep holding as the system changes.
+  durationMinutes: { min: 30, max: 45 }
+  level: intermediate
+  format: talk
+  audience: "Developers, architects and tech leads who design or review code and want to use security principles, not just name them. No security background needed."
+  takeaways:
+    - "A working definition of each principle, and how to tell apart the three that get confused."
+    - "One real case per principle, with what worked and what did not."
+    - "A set of review questions to apply to your own project."
+  languages: [en, it]
+  topics: [Security, Secure by design, Cyber Resilience Act, Multitenancy, GitOps / FluxCD]
+
 - slug: rls-on-timescaledb-hypertables
   hidden: true
   title: Row-Level Security on TimescaleDB Hypertables
