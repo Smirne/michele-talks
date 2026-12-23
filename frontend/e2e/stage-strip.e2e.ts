@@ -15,9 +15,10 @@ const linkDots = (page: Page) => strip(page).locator('ul a')
 const tipOf = (dot: ReturnType<Page['locator']>) =>
   dot.locator('xpath=..').locator('> span[aria-hidden="true"]')
 
+// The laptop lid adds a row of event-card stickers above the strip (Laptop lid look).
 const sizes = [
-  { width: 1280, height: 800, stripHeight: 288 },
-  { width: 375, height: 812, stripHeight: 302 },
+  { width: 1280, height: 800, stripHeight: 360 },
+  { width: 375, height: 812, stripHeight: 370 },
 ]
 
 for (const { width, height, stripHeight } of sizes) {

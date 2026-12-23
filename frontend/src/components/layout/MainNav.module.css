@@ -1,60 +1,52 @@
 .list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--space-1) var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Plain text links on the sheet: the header stays quiet so the page's stickers lead. */
 .link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 var(--space-2);
-  border: 3px solid var(--ink);
-  border-radius: 999px;
-  background: var(--white);
-  box-shadow: 3px 3px 0 var(--ink);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 800;
+  font-size: 17px;
+  font-weight: 700;
   text-decoration: none;
+  text-underline-offset: 8px;
 }
 
 .link:hover {
-  background: var(--mint);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
 }
 
-/* Current page: pink fill; the nav also carries aria-current, so colour is not alone. */
+/* Current page: a thick pink underline; the nav also carries aria-current, so colour is
+   not alone (the underline itself is the cue). */
 .link[aria-current='page'] {
-  background: var(--pink);
-  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 5px;
 }
 
-/* Phones: the five links on one row, smaller but still 44px tall to tap. Below about 330px
-   wide they wrap again, as on wider screens. */
+/* Phones: the five links on one row, each still 44px tall to tap. Below about 330px wide
+   they wrap again, as on wider screens. */
 @media (max-width: 480px) {
   .nav {
     width: 100%;
   }
 
   .list {
+    justify-content: space-between;
     gap: 4px;
   }
 
-  .list > li {
-    flex: 1 1 auto;
-  }
-
   .link {
-    justify-content: center;
-    width: 100%;
-    padding: 0 6px;
-    border-width: 2px;
-    box-shadow: 2px 2px 0 var(--ink);
-    font-size: 14px;
+    font-size: 15px;
     white-space: nowrap;
   }
 }

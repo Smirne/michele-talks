@@ -1,14 +1,18 @@
+/* The thumbnail is a die-cut sticker: white edge, ink outline, hard shadow, tilted. */
 .thumb {
   display: block;
   margin-top: var(--space-1);
   padding: 0;
-  border: 3px solid var(--ink);
+  border: var(--sticker-edge);
   border-radius: 12px;
   background: var(--white);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow:
+    var(--sticker-outline),
+    4px 4px 0 2px var(--ink);
   line-height: 0;
   overflow: hidden;
   cursor: zoom-in;
+  transform: rotate(-3deg);
 }
 
 .thumbImage {
